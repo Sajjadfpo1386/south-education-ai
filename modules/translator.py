@@ -1,3 +1,4 @@
+```python
 import re
 import time
 import html
@@ -15,13 +16,13 @@ from config import (
 
 logger = logging.getLogger(__name__)
 
-VERSION = "5.14"
+VERSION = "6.1"
 
 GOOGLE_URL = "https://translate.googleapis.com/translate_a/single"
 MYMEMORY_URL = "https://api.mymemory.translated.net/get"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 SouthEducationAI/5.14"
+    "User-Agent": "Mozilla/5.0 SouthEducationAI/6.1"
 }
 
 SESSION = requests.Session()
@@ -33,6 +34,8 @@ SESSION.headers.update(HEADERS)
 # =====================================================
 
 GLOSSARY = {
+
+    # هوش مصنوعی
     "Large Language Models": "مدل‌های زبانی بزرگ",
     "Large Language Model": "مدل زبانی بزرگ",
     "Diffusion Language Models": "مدل‌های زبانی مبتنی بر انتشار",
@@ -58,9 +61,86 @@ GLOSSARY = {
     "Masking": "ماسک‌گذاری",
     "Loss Function": "تابع زیان",
     "Objective Function": "تابع هدف",
+    "Prompt Engineering": "مهندسی پرامپت",
+    "Generative AI": "هوش مصنوعی مولد",
+    "Artificial Neural Network": "شبکه عصبی مصنوعی",
+    "Backpropagation": "پس‌انتشار خطا",
     "Dataset": "مجموعه داده",
-    "Algorithm": "الگوریتم",
+
+    # مهندسی برق و الکترونیک
+    "Electrical Engineering": "مهندسی برق",
+    "Electronics": "الکترونیک",
+    "Circuit Analysis": "تحلیل مدار",
+    "Circuit Design": "طراحی مدار",
+    "Electric Circuit": "مدار الکتریکی",
+    "Analog Electronics": "الکترونیک آنالوگ",
+    "Digital Electronics": "الکترونیک دیجیتال",
+    "Power Electronics": "الکترونیک قدرت",
+    "Control Systems": "سیستم‌های کنترل",
+    "Signal Processing": "پردازش سیگنال",
+    "Microcontroller": "میکروکنترلر",
+    "Embedded Systems": "سیستم‌های نهفته",
+    "Semiconductor": "نیمه‌رسانا",
+    "Operational Amplifier": "تقویت‌کننده عملیاتی",
+    "Op Amp": "آپ‌امپ",
+    "Kirchhoff's Laws": "قوانین کیرشهف",
+    "Ohm's Law": "قانون اهم",
+    "Voltage": "ولتاژ",
+    "Current": "جریان الکتریکی",
+    "Resistance": "مقاومت",
+    "Capacitance": "ظرفیت خازنی",
+    "Inductance": "اندوکتانس",
+    "Power Supply": "منبع تغذیه",
+    "Frequency Response": "پاسخ فرکانسی",
+    "Fourier Transform": "تبدیل فوریه",
+    "Digital Signal Processing": "پردازش سیگنال دیجیتال",
+    "Direct Current": "جریان مستقیم",
+    "Alternating Current": "جریان متناوب",
+    "Voltage Source": "منبع ولتاژ",
+    "Current Source": "منبع جریان",
+    "Resistor": "مقاومت",
+    "Capacitor": "خازن",
+    "Inductor": "سلف",
+    "Impedance": "امپدانس",
+    "Admittance": "ادمیتانس",
+    "Power Factor": "ضریب توان",
+    "Maximum Power Transfer": "انتقال حداکثر توان",
+    "Thevenin's Theorem": "قضیه تونن",
+    "Norton's Theorem": "قضیه نورتون",
+    "Kirchhoff's Current Law": "قانون جریان کیرشهف",
+    "Kirchhoff's Voltage Law": "قانون ولتاژ کیرشهف",
+    "Mesh Analysis": "تحلیل مش",
+    "Nodal Analysis": "تحلیل گره‌ای",
+    "Operational Amplifiers": "تقویت‌کننده‌های عملیاتی",
+    "Integrated Circuit": "مدار مجتمع",
+    "Printed Circuit Board": "برد مدار چاپی",
+
+    # علوم کامپیوتر
+    "Computer Science": "علوم کامپیوتر",
+    "Data Structure": "ساختمان داده",
+    "Operating System": "سیستم عامل",
+    "Software Engineering": "مهندسی نرم‌افزار",
+    "Computer Architecture": "معماری کامپیوتر",
+    "Distributed Systems": "سیستم‌های توزیع‌شده",
+    "Programming Language": "زبان برنامه‌نویسی",
+    "Source Code": "کد منبع",
     "Open Source": "متن‌باز",
+    "Database": "پایگاه داده",
+    "Algorithm": "الگوریتم",
+
+    # ریاضیات و فیزیک
+    "Linear Algebra": "جبر خطی",
+    "Differential Equation": "معادله دیفرانسیل",
+    "Partial Differential Equation": "معادله دیفرانسیل جزئی",
+    "Calculus": "حساب دیفرانسیل و انتگرال",
+    "Probability Theory": "نظریه احتمال",
+    "Statistics": "آمار",
+    "Optimization": "بهینه‌سازی",
+    "Quantum Mechanics": "مکانیک کوانتومی",
+    "Electromagnetism": "الکترومغناطیس",
+    "Thermodynamics": "ترمودینامیک",
+
+    # اصطلاحات عمومی آموزشی
     "Introduction": "مقدمه",
     "Conclusion": "جمع‌بندی",
     "Discussion": "بحث و بررسی",
@@ -69,15 +149,19 @@ GLOSSARY = {
     "Derivation": "استخراج ریاضی",
     "Inference": "استنتاج",
     "Training": "آموزش",
-    "Lecture": "جلسه",
+    "Lecture": "جلسه آموزشی",
     "Autumn": "پاییز",
     "Fall": "پاییز",
     "Spring": "بهار",
     "Summer": "تابستان",
     "Winter": "زمستان",
+
+    # دانشگاه‌ها و منابع
     "Stanford University": "دانشگاه استنفورد",
     "Stanford": "استنفورد",
     "MIT OpenCourseWare": "آموزش آزاد دانشگاه MIT",
+    "MIT": "مؤسسه فناوری ماساچوست",
+    "IBM Technology": "فناوری IBM",
     "CME295": "درس CME295",
 }
 
@@ -116,7 +200,9 @@ def clean_text(text):
     if not text:
         return ""
 
-    text = html.unescape(str(text))
+    text = html.unescape(
+        str(text)
+    )
 
     text = re.sub(
         r"<br\s*/?>",
@@ -138,8 +224,15 @@ def clean_text(text):
         text
     )
 
-    text = text.replace("\r\n", "\n")
-    text = text.replace("\r", "\n")
+    text = text.replace(
+        "\r\n",
+        "\n"
+    )
+
+    text = text.replace(
+        "\r",
+        "\n"
+    )
 
     text = re.sub(
         r"[ \t]+",
@@ -166,11 +259,17 @@ def is_persian(text):
         return False
 
     persian_count = len(
-        re.findall(r"[\u0600-\u06FF]", text)
+        re.findall(
+            r"[\u0600-\u06FF]",
+            text
+        )
     )
 
     latin_count = len(
-        re.findall(r"[A-Za-z]", text)
+        re.findall(
+            r"[A-Za-z]",
+            text
+        )
     )
 
     return (
@@ -185,11 +284,17 @@ def is_mostly_persian(text):
         return False
 
     persian_count = len(
-        re.findall(r"[\u0600-\u06FF]", text)
+        re.findall(
+            r"[\u0600-\u06FF]",
+            text
+        )
     )
 
     latin_count = len(
-        re.findall(r"[A-Za-z]", text)
+        re.findall(
+            r"[A-Za-z]",
+            text
+        )
     )
 
     return (
@@ -242,6 +347,7 @@ def split_text(text, max_length=300):
     )
 
     chunks = []
+
     current = ""
 
     for sentence in sentences:
@@ -315,6 +421,7 @@ def translate_google(text):
     data = response.json()
 
     if not data or not data[0]:
+
         raise ValueError(
             "Google returned invalid response"
         )
@@ -327,6 +434,7 @@ def translate_google(text):
             translated += item[0]
 
     if not translated.strip():
+
         raise ValueError(
             "Google returned empty translation"
         )
@@ -358,20 +466,25 @@ def translate_mymemory(text):
     data = response.json()
 
     translated = data.get(
-        "responseData", {}
+        "responseData",
+        {}
     ).get(
         "translatedText",
         ""
     )
 
-    translated = clean_text(translated)
+    translated = clean_text(
+        translated
+    )
 
     if not translated:
+
         raise ValueError(
             "MyMemory returned empty translation"
         )
 
     if "MYMEMORY WARNING" in translated.upper():
+
         raise ValueError(
             "MyMemory warning"
         )
@@ -392,10 +505,20 @@ def translate_chunk(text):
 
     last_error = None
 
+    retry_count = max(
+        0,
+        int(RETRY_COUNT)
+    )
+
+    retry_delay = max(
+        1,
+        int(RETRY_DELAY)
+    )
+
     for engine_name, engine in engines:
 
         for attempt in range(
-            max(0, int(RETRY_COUNT)) + 1
+            retry_count + 1
         ):
 
             try:
@@ -403,6 +526,7 @@ def translate_chunk(text):
                 translated = engine(text)
 
                 if not translated.strip():
+
                     raise ValueError(
                         "Empty translation"
                     )
@@ -425,11 +549,10 @@ def translate_chunk(text):
                     error
                 )
 
-                if attempt < int(RETRY_COUNT):
+                if attempt < retry_count:
 
                     time.sleep(
-                        max(1, int(RETRY_DELAY))
-                        * (attempt + 1)
+                        retry_delay * (attempt + 1)
                     )
 
     raise RuntimeError(
@@ -446,12 +569,16 @@ def translate_plain_segment(text):
     if not text.strip():
         return text
 
-    text = apply_glossary(text)
+    text = apply_glossary(
+        text
+    )
 
     if is_mostly_persian(text):
         return text
 
-    chunks = split_text(text)
+    chunks = split_text(
+        text
+    )
 
     translated_chunks = []
 
@@ -460,7 +587,9 @@ def translate_plain_segment(text):
         if not chunk.strip():
             continue
 
-        translated = translate_chunk(chunk)
+        translated = translate_chunk(
+            chunk
+        )
 
         translated_chunks.append(
             translated
@@ -468,7 +597,9 @@ def translate_plain_segment(text):
 
         time.sleep(0.3)
 
-    return " ".join(translated_chunks)
+    return " ".join(
+        translated_chunks
+    )
 
 
 # =====================================================
@@ -478,6 +609,7 @@ def translate_plain_segment(text):
 def translate_preserving_items(text):
 
     parts = []
+
     last_position = 0
 
     for match in PRESERVE_PATTERN.finditer(text):
@@ -489,22 +621,30 @@ def translate_preserving_items(text):
         ]
 
         if normal_text:
+
             parts.append(
-                translate_plain_segment(normal_text)
+                translate_plain_segment(
+                    normal_text
+                )
             )
 
-        # زمان، لینک یا ایمیل بدون تغییر باقی می‌ماند.
+        # لینک، زمان و ایمیل حفظ می‌شوند.
         parts.append(
             match.group(0)
         )
 
         last_position = end
 
-    remaining = text[last_position:]
+    remaining = text[
+        last_position:
+    ]
 
     if remaining:
+
         parts.append(
-            translate_plain_segment(remaining)
+            translate_plain_segment(
+                remaining
+            )
         )
 
     return "".join(parts)
@@ -516,7 +656,9 @@ def translate_preserving_items(text):
 
 def translate_text(text):
 
-    text = clean_text(text)
+    text = clean_text(
+        text
+    )
 
     if not text:
         return ""
@@ -538,11 +680,14 @@ def translate_text(text):
             translated
         )
 
-    result = "\n".join(translated_lines)
+    result = "\n".join(
+        translated_lines
+    )
 
-    result = to_persian_digits(result)
+    result = to_persian_digits(
+        result
+    )
 
-    # جلوگیری از خروجی ناقص
     if re.search(
         r"ZXQ(?:KEEP|TERM)",
         result,
@@ -582,6 +727,7 @@ def validate_translation(original, translated):
         translated,
         flags=re.IGNORECASE
     ):
+
         return False
 
     return True
@@ -598,9 +744,9 @@ def translate_title(video):
     )
 
     if not title:
-        video["title_translation_status"] = (
-            "not_available"
-        )
+
+        video["title_translation_status"] = "not_available"
+
         return False
 
     try:
@@ -611,7 +757,9 @@ def translate_title(video):
 
         else:
 
-            translated = translate_text(title)
+            translated = translate_text(
+                title
+            )
 
         if not validate_translation(
             title,
@@ -624,9 +772,7 @@ def translate_title(video):
 
         video["persian_title"] = translated
 
-        video["title_translation_status"] = (
-            "completed"
-        )
+        video["title_translation_status"] = "completed"
 
         video["title_translation_error"] = None
 
@@ -634,9 +780,7 @@ def translate_title(video):
 
     except Exception as error:
 
-        video["title_translation_status"] = (
-            "failed"
-        )
+        video["title_translation_status"] = "failed"
 
         video["title_translation_error"] = str(error)
 
@@ -660,9 +804,7 @@ def translate_description(video):
 
     if not description:
 
-        video["description_translation_status"] = (
-            "not_available"
-        )
+        video["description_translation_status"] = "not_available"
 
         video["description_translation_error"] = None
 
@@ -678,7 +820,9 @@ def translate_description(video):
 
         else:
 
-            translated = translate_text(description)
+            translated = translate_text(
+                description
+            )
 
         if not validate_translation(
             description,
@@ -691,9 +835,7 @@ def translate_description(video):
 
         video["persian_description"] = translated
 
-        video["description_translation_status"] = (
-            "completed"
-        )
+        video["description_translation_status"] = "completed"
 
         video["description_translation_error"] = None
 
@@ -701,9 +843,7 @@ def translate_description(video):
 
     except Exception as error:
 
-        video["description_translation_status"] = (
-            "failed"
-        )
+        video["description_translation_status"] = "failed"
 
         video["description_translation_error"] = str(error)
 
@@ -721,13 +861,30 @@ def translate_description(video):
 
 def translate_video(video):
 
-    title_success = translate_title(video)
+    # ویدئوی مسدودشده ترجمه نمی‌شود.
+    if video.get("permission_status") == "blocked":
 
-    description_success = translate_description(video)
+        video["translation_status"] = "blocked_by_user"
+
+        logger.info(
+            "Translation skipped for blocked video: %s",
+            video.get("id")
+        )
+
+        return video
+
+    title_success = translate_title(
+        video
+    )
+
+    description_success = translate_description(
+        video
+    )
 
     video["translation_version"] = VERSION
+
     video["translation_engine"] = (
-        "South Translator 5.14"
+        "South Translator 6.1"
     )
 
     if title_success and description_success:
@@ -748,12 +905,18 @@ def translate_video(video):
         errors = []
 
         if not title_success:
-            errors.append("Title translation failed")
+            errors.append(
+                "Title translation failed"
+            )
 
         if not description_success:
-            errors.append("Description translation failed")
+            errors.append(
+                "Description translation failed"
+            )
 
-        video["translation_error"] = "; ".join(errors)
+        video["translation_error"] = "; ".join(
+            errors
+        )
 
         logger.warning(
             "Partial translation: %s",
@@ -772,7 +935,9 @@ def translate_pending(videos):
     pending = [
         video
         for video in videos
-        if video.get("translation_status") not in (
+        if isinstance(video, dict)
+        and video.get("permission_status") != "blocked"
+        and video.get("translation_status") not in (
             "completed",
             "approved"
         )
@@ -803,8 +968,22 @@ def translate_pending(videos):
             video.get("title", "Untitled")
         )
 
-        translate_video(video)
+        try:
+
+            translate_video(
+                video
+            )
+
+        except Exception:
+
+            logger.exception(
+                "Translation failed for %s",
+                video.get("id")
+            )
+
+            video["translation_status"] = "failed"
 
         time.sleep(2)
 
     return videos
+```
