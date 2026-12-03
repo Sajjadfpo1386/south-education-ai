@@ -11,6 +11,20 @@ from config import (
 
 logger = logging.getLogger(__name__)
 
+VERSION = "6.1"
+
+MANUAL_STATUSES = {
+    "approved",
+    "blocked"
+}
+
+
+def current_time():
+
+    return datetime.now(
+        timezone.utc
+    ).isoformat()
+
 
 def load_json(path, default=None):
 
@@ -28,18 +42,18 @@ def load_json(path, default=None):
             encoding="utf-8"
         ) as file:
 
-            data = json.load(file)
+            return json.load(file)
 
-            return data
-
-    except (json.JSONDecodeError, OSError):
+    except (json.JSONDecodeError, OSError) as error:
 
         logger.exception(
             "Could not read file: %s",
             path
         )
 
-        return default
+        raise RuntimeError(
+            f"Database could not be read: {path}"
+        ) from error
 
 
 def save_json(path, data):
@@ -78,48 +92,104 @@ def load_archive():
     )
 
     if not isinstance(archive, list):
-        return []
+
+        raise ValueError(
+            "Archive database must contain a list."
+        )
 
     return archive
 
 
+def merge_archive_record(old_record, new_record):
+
+    merged = {
+        **old_record,
+        **new_record
+    }
+
+    old_status = old_record.get(
+        "permission_status"
+    )
+
+    new_status = new_record.get(
+        "permission_status"
+    )
+
+    # Preserve previous manual decisions
+    # unless a new manual decision is supplied.
+    if (
+        old_status in MANUAL_STATUSES
+        and new_status not in MANUAL_STATUSES
+    ):
+
+        merged["permission_status"] = old_status
+
+        protected_fields = [
+            "license_verified",
+            "license_name",
+            "license_source_url",
+            "license_reviewed_at",
+            "license_review_status",
+            "license_review_note",
+            "commercial_use_allowed",
+            "redistribution_allowed"
+        ]
+
+        for field in protected_fields:
+
+            if field in old_record:
+                merged[field] = old_record[field]
+
+    # Keep the original archive date.
+    merged["archived_at"] = old_record.get(
+        "archived_at",
+        current_time()
+    )
+
+    return merged
+
+
 def archive_video(video):
 
-    archive = load_archive()
+    if not isinstance(video, dict):
+        return False
 
     video_id = video.get("id")
 
     if not video_id:
         return False
 
-    existing_ids = {
-        item.get("id")
-        for item in archive
-        if isinstance(item, dict)
-    }
+    archive = load_archive()
+
+    for index, item in enumerate(archive):
+
+        if not isinstance(item, dict):
+            continue
+
+        if item.get("id") == video_id:
+
+            archive[index] = merge_archive_record(
+                item,
+                video
+            )
+
+            save_json(
+                ARCHIVE_DATABASE,
+                archive
+            )
+
+            logger.info(
+                "Archive record updated: %s",
+                video_id
+            )
+
+            return True
 
     record = dict(video)
 
-    record["archived_at"] = datetime.now(
-        timezone.utc
-    ).isoformat()
+    record["archived_at"] = current_time()
 
-    if video_id in existing_ids:
-
-        for index, item in enumerate(archive):
-
-            if item.get("id") == video_id:
-
-                archive[index] = {
-                    **item,
-                    **record
-                }
-
-                break
-
-    else:
-
-        archive.append(record)
+    archive.append(record)
 
     save_json(
         ARCHIVE_DATABASE,
@@ -150,6 +220,8 @@ def archive_all(videos):
             logger.exception(
                 "Archiving failed: %s",
                 video.get("id")
+                if isinstance(video, dict)
+                else "unknown"
             )
 
     return count
@@ -175,22 +247,38 @@ def get_archive_statistics():
 
     translated = sum(
         1 for item in archive
-        if item.get("translation_status") == "completed"
+        if isinstance(item, dict)
+        and item.get("translation_status") == "completed"
     )
 
     classified = sum(
         1 for item in archive
-        if item.get("classification_status") == "completed"
+        if isinstance(item, dict)
+        and item.get("classification_status") == "completed"
     )
 
     summarized = sum(
         1 for item in archive
-        if item.get("summary_status") == "completed"
+        if isinstance(item, dict)
+        and item.get("summary_status") == "completed"
     )
 
     permission_review = sum(
         1 for item in archive
-        if item.get("permission_status") == "needs_review"
+        if isinstance(item, dict)
+        and item.get("permission_status") == "needs_review"
+    )
+
+    approved = sum(
+        1 for item in archive
+        if isinstance(item, dict)
+        and item.get("permission_status") == "approved"
+    )
+
+    blocked = sum(
+        1 for item in archive
+        if isinstance(item, dict)
+        and item.get("permission_status") == "blocked"
     )
 
     return {
@@ -203,6 +291,10 @@ def get_archive_statistics():
 
         "summarized": summarized,
 
-        "permission_review": permission_review
+        "permission_review": permission_review,
+
+        "approved": approved,
+
+        "blocked": blocked
 
     }
