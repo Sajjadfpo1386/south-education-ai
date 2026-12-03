@@ -10,3 +10,8 @@ python main.py
 ```
 
 YouTube transcript availability may vary in hosted CI environments. A failed transcript download is recorded as unavailable; it does not authorize bypassing platform restrictions.
+
+
+## English-only mode (6.6)
+
+The pipeline preserves source titles, descriptions, and original English subtitles. Automatic text and subtitle translation are disabled. Summaries, key points, and educational content are generated in English. Educational content generation requires a manually recorded `approved` permission status; `needs_review` and `blocked` are never publishable.

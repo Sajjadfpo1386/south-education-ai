@@ -1,6 +1,6 @@
 # =====================================================
 # SOUTH EDUCATION AI
-# VERSION 6.2
+# VERSION 6.6
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
@@ -82,17 +82,14 @@ MAX_SUBTITLE_TRANSLATIONS_PER_RUN = 0
 # TRANSLATION
 # =====================================================
 
+AUTOMATIC_TRANSLATION = False
+AUTOMATIC_TITLE_TRANSLATION = False
+AUTOMATIC_DESCRIPTION_TRANSLATION = False
+AUTOMATIC_SUBTITLE_TRANSLATION = False
+
+# Translation is not part of the English-only pipeline.
 TRANSLATION_ENGINE = None
-
 TRANSLATION_FALLBACK_ENGINE = None
-
-TRANSLATION_API = (
-    "https://translate.googleapis.com/translate_a/single"
-)
-
-TRANSLATION_FALLBACK_API = (
-    "https://api.mymemory.translated.net/get"
-)
 
 MAX_TRANSLATIONS_PER_RUN = 0
 

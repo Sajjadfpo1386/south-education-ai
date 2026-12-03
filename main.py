@@ -1,7 +1,7 @@
 # =====================================================
 # SOUTH EDUCATION AI
 # MAIN CONTROLLER
-# VERSION 6.4
+# VERSION 6.6
 # =====================================================
 
 import os
@@ -287,23 +287,34 @@ def get_active_videos(videos):
 
 
 def capture_manual_statuses(videos):
+    """Capture manual decisions from the live database and archive.
+
+    The live database takes precedence. The archive is a recovery source
+    when a record has lost its manual status during a merge or restore.
+    """
 
     statuses = {}
 
     for video in videos:
-
         video_id = video.get("id")
-
-        status = video.get(
-            "permission_status"
-        )
-
-        if (
-            video_id
-            and status in MANUAL_STATUSES
-        ):
-
+        status = video.get("permission_status")
+        if video_id and status in MANUAL_STATUSES:
             statuses[video_id] = status
+
+    # Recover a missing manual decision from the archive without
+    # overwriting a current manual decision in videos.json.
+    try:
+        archived = load_json(ARCHIVE_DATABASE, [])
+        if isinstance(archived, list):
+            for item in archived:
+                if not isinstance(item, dict):
+                    continue
+                video_id = item.get("id")
+                status = item.get("permission_status")
+                if video_id and status in MANUAL_STATUSES:
+                    statuses.setdefault(video_id, status)
+    except Exception:
+        logger.exception("Could not recover manual decisions from archive.")
 
     return statuses
 
@@ -657,6 +668,9 @@ def run_translation(
     manual_statuses
 ):
 
+    logger.info("Translation is permanently disabled in English-only mode.")
+    return videos
+
     if not getattr(
         config,
         "AUTOMATIC_TRANSLATION",
@@ -865,6 +879,9 @@ def run_subtitle_translation(
     videos,
     manual_statuses
 ):
+
+    logger.info("Subtitle translation is disabled; original English subtitles are retained.")
+    return videos
 
     if not getattr(
         config,
