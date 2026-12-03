@@ -1,8 +1,25 @@
-import json
+```python
 import os
+import json
+import time
+import logging
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
+
 from datetime import datetime, timezone
+
+# =====================================================
+# SOUTH EDUCATION AI
+# Version 1.0
+# =====================================================
+
+PROJECT_NAME = "South Education AI"
+VERSION = "1.0"
+
+BASE_DIR = "data"
+DATABASE_FILE = os.path.join(BASE_DIR, "videos.json")
+LOG_FILE = os.path.join(BASE_DIR, "system.log")
 
 CHANNELS = {
     "stanford": {
@@ -19,100 +36,122 @@ CHANNELS = {
     }
 }
 
-DATABASE = "data/videos.json"
+NAMESPACES = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+    "media": "http://search.yahoo.com/mrss/"
+}
+
+# =====================================================
+# INITIALIZATION
+# =====================================================
+
+os.makedirs(BASE_DIR, exist_ok=True)
+
+logging.basicConfig(
+    filename=LOG_FILE,
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    encoding="utf-8"
+)
+
+# =====================================================
+# DATABASE
+# =====================================================
 
 def load_database():
-    os.makedirs("data", exist_ok=True)
 
-    if os.path.exists(DATABASE):
-        with open(DATABASE, "r", encoding="utf-8") as file:
-            return json.load(file)
+    if not os.path.exists(DATABASE_FILE):
+        return {
+            "project": PROJECT_NAME,
+            "version": VERSION,
+            "videos": {},
+            "channels": {},
+            "last_update": None
+        }
 
-    return {}
+    try:
+        with open(
+            DATABASE_FILE,
+            "r",
+            encoding="utf-8"
+        ) as file:
 
-def save_database(data):
-    with open(DATABASE, "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
+            data = json.load(file)
+
+        if not isinstance(data, dict):
+            raise ValueError("Invalid database format")
+
+        data.setdefault("videos", {})
+        data.setdefault("channels", {})
+
+        return data
+
+    except (json.JSONDecodeError, ValueError):
+
+        logging.exception("Database could not be read")
+
+        raise RuntimeError(
+            "Database is damaged. Backup required."
+        )
+
+
+def save_database(database):
+
+    database["last_update"] = datetime.now(
+        timezone.utc
+    ).isoformat()
+
+    temporary_file = DATABASE_FILE + ".tmp"
+
+    with open(
+        temporary_file,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            database,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    os.replace(
+        temporary_file,
+        DATABASE_FILE
+    )
+
+# =====================================================
+# YOUTUBE RSS
+# =====================================================
 
 def fetch_channel(channel):
+
     channel_id = channel["id"]
 
     url = (
         "https://www.youtube.com/feeds/videos.xml"
-        f"?channel_id={channel_id}"
+        "?channel_id="
+        + urllib.parse.quote(channel_id)
     )
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "SouthEducationAI/1.0"}
+        headers={
+            "User-Agent": "SouthEducationAI/1.0"
+        }
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(
+        request,
+        timeout=40
+    ) as response:
+
         content = response.read()
 
     root = ET.fromstring(content)
 
-    namespace = {
-        "atom": "http://www.w3.org/2005/Atom",
-        "yt": "http://www.youtube.com/xml/schemas/2015"
-    }
-
     videos = []
 
-    for entry in root.findall("atom:entry", namespace):
-
-        video_id = entry.findtext("yt:videoId", "", namespace)
-
-        video = {
-            "id": video_id,
-            "title": entry.findtext(
-                "atom:title", "", namespace
-            ),
-            "url": f"https://www.youtube.com/watch?v={video_id}",
-            "published": entry.findtext(
-                "atom:published", "", namespace
-            ),
-            "channel": channel["name"],
-            "status": "discovered",
-            "discovered_at": datetime.now(
-                timezone.utc
-            ).isoformat()
-        }
-
-        if video_id:
-            videos.append(video)
-
-    return videos
-
-def main():
-    database = load_database()
-
-    for key, channel in CHANNELS.items():
-
-        print(f"\nChecking {channel['name']}...")
-
-        try:
-            videos = fetch_channel(channel)
-
-            new_count = 0
-
-            for video in videos:
-
-                video_key = f"{key}_{video['id']}"
-
-                if video_key not in database:
-                    database[video_key] = video
-                    new_count += 1
-
-            print(f"New videos: {new_count}")
-
-        except Exception as error:
-            print(f"Error: {error}")
-
-    save_database(database)
-
-    print("\nSouth Education AI finished.")
-    print(f"Total registered videos: {len(database)}")
-
-if __name__ == "__main__":
-    main()
+    entries
