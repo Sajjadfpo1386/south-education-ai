@@ -10,13 +10,13 @@
     "published": "2026-12-01T18:00:31+00:00",
     "collected_at": "2026-12-03T09:31:32.904879+00:00",
     "content_type": "video",
-    "translation_status": "failed",
+    "translation_status": "partial",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Title translation failed.",
+    "translation_error": "Some translation sections are incomplete.",
     "persian_title": "استنفورد CME295 ترنسفورمرs و LLM-ها | پاییز 2026 | جلسه 8 - LLM-های انتشار",
     "category": "هوش مصنوعی",
     "related_categories": [
@@ -39,7 +39,10 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
-    "content_creation_status": "waiting_for_summary"
+    "content_creation_status": "waiting_for_summary",
+    "title_translation_status": "completed",
+    "description_translation_status": "failed",
+    "description_translation_error": "Description translation failed."
   },
   {
     "id": "9a464a5011094d97",
@@ -52,13 +55,13 @@
     "published": "2026-12-01T16:00:33+00:00",
     "collected_at": "2026-12-03T09:31:32.904898+00:00",
     "content_type": "video",
-    "translation_status": "failed",
+    "translation_status": "partial",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Title translation failed.",
+    "translation_error": "Some translation sections are incomplete.",
     "persian_title": "ایمنی عامل هوش مصنوعی: تزریق پرامپت و سازوکارهای حفاظتی | درس ۱۴ دوره CS329Z استنفورد با دی‌یی یانگ",
     "category": "هوش مصنوعی",
     "related_categories": [
@@ -83,7 +86,10 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
-    "content_creation_status": "waiting_for_summary"
+    "content_creation_status": "waiting_for_summary",
+    "title_translation_status": "completed",
+    "description_translation_status": "failed",
+    "description_translation_error": "Description translation failed."
   },
   {
     "id": "c5eaa8426c98f77f",
@@ -96,13 +102,13 @@
     "published": "2026-11-30T20:00:20+00:00",
     "collected_at": "2026-12-03T09:31:32.904903+00:00",
     "content_type": "video",
-    "translation_status": "failed",
+    "translation_status": "partial",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Title translation failed.",
+    "translation_error": "Some translation sections are incomplete.",
     "persian_title": "تیزی، لبه پایداری و حداقل‌های تخت | درس ۶ دوره CS312 استنفورد با سوهاس کوتا",
     "category": "یادگیری عمیق",
     "related_categories": [
@@ -127,7 +133,10 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
-    "content_creation_status": "waiting_for_summary"
+    "content_creation_status": "waiting_for_summary",
+    "title_translation_status": "completed",
+    "description_translation_status": "failed",
+    "description_translation_error": "Description translation failed."
   },
   {
     "id": "b70ec09998078b52",
@@ -140,13 +149,13 @@
     "published": "2026-11-30T17:51:10+00:00",
     "collected_at": "2026-12-03T09:31:32.904907+00:00",
     "content_type": "video",
-    "translation_status": "failed",
+    "translation_status": "partial",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Title translation failed.",
+    "translation_error": "Some translation sections are incomplete.",
     "persian_title": "نحوه ساخت SWE-bench | سخنرانی مهمان CS329Z استنفورد با کارلوس خیمنز، الکس وتیگ و جان یانگ",
     "category": "علوم کامپیوتر",
     "related_categories": [
@@ -169,7 +178,10 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
-    "content_creation_status": "waiting_for_summary"
+    "content_creation_status": "waiting_for_summary",
+    "title_translation_status": "completed",
+    "description_translation_status": "failed",
+    "description_translation_error": "Description translation failed."
   },
   {
     "id": "722facc396808f02",
@@ -182,13 +194,13 @@
     "published": "2026-11-29T20:00:02+00:00",
     "collected_at": "2026-12-03T09:31:32.904911+00:00",
     "content_type": "video",
-    "translation_status": "failed",
+    "translation_status": "partial",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Title translation failed.",
+    "translation_error": "Some translation sections are incomplete.",
     "persian_title": "منظره‌های تابع زیان: حوضه‌ها، دره‌های رودخانه و نقاط زین‌مانند | درس 5 دوره CS312 استنفورد با سوهاس کوتا",
     "category": "یادگیری عمیق",
     "related_categories": [
@@ -213,7 +225,10 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
-    "content_creation_status": "waiting_for_summary"
+    "content_creation_status": "waiting_for_summary",
+    "title_translation_status": "completed",
+    "description_translation_status": "failed",
+    "description_translation_error": "Description translation failed."
   },
   {
     "id": "d541d7c050a67c4d",
