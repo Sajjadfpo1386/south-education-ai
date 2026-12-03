@@ -13,13 +13,12 @@ from datetime import datetime, timezone
 
 # =====================================================
 # SOUTH EDUCATION AI
-# VERSION 2.2
+# VERSION 2.3
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
-VERSION = "2.2"
-
-TRANSLATION_VERSION = "2.2"
+VERSION = "2.3"
+TRANSLATION_VERSION = "2.3"
 
 BASE_DIR = "data"
 
@@ -30,7 +29,6 @@ TRANSLATION_API = "https://api.mymemory.translated.net/get"
 
 MAX_TRANSLATION_BYTES = 450
 MAX_DESCRIPTION_CHARS = 1800
-
 MAX_TRANSLATIONS_PER_RUN = 5
 
 
@@ -39,6 +37,7 @@ MAX_TRANSLATIONS_PER_RUN = 5
 # =====================================================
 
 CHANNELS = {
+
     "stanford": {
         "name": "Stanford Online",
         "id": "UCBa5G_ESCn8Yd4vw5U-gIcg"
@@ -53,6 +52,7 @@ CHANNELS = {
         "name": "IBM Technology",
         "id": "UCKWaEZ-_VweaEx1j62do_vQ"
     }
+
 }
 
 
@@ -61,9 +61,13 @@ CHANNELS = {
 # =====================================================
 
 NAMESPACES = {
+
     "atom": "http://www.w3.org/2005/Atom",
+
     "yt": "http://www.youtube.com/xml/schemas/2015",
+
     "media": "http://search.yahoo.com/mrss/"
+
 }
 
 
@@ -79,7 +83,10 @@ CATEGORIES = {
         "deep learning",
         "neural network",
         "generative ai",
+        "large language model",
         "llm",
+        "prompt engineering",
+        "computer vision",
         "هوش مصنوعی",
         "یادگیری ماشین",
         "شبکه عصبی"
@@ -95,7 +102,7 @@ CATEGORIES = {
         "مهندسی برق",
         "الکترونیک",
         "مدار",
-        "نیمه هادی",
+        "نیمه رسانا",
         "پردازش سیگنال"
     ],
 
@@ -107,6 +114,7 @@ CATEGORIES = {
         "java",
         "algorithm",
         "database",
+        "computer network",
         "برنامه نویسی",
         "علوم کامپیوتر",
         "الگوریتم",
@@ -119,6 +127,7 @@ CATEGORIES = {
         "quantum",
         "relativity",
         "cosmology",
+        "astrophysics",
         "فیزیک",
         "نجوم",
         "کوانتوم",
@@ -131,6 +140,7 @@ CATEGORIES = {
         "algebra",
         "statistics",
         "probability",
+        "geometry",
         "ریاضیات",
         "حساب دیفرانسیل",
         "جبر",
@@ -144,6 +154,7 @@ CATEGORIES = {
         "medical",
         "genetics",
         "biotechnology",
+        "neuroscience",
         "پزشکی",
         "زیست شناسی",
         "ژنتیک",
@@ -155,6 +166,7 @@ CATEGORIES = {
         "chemical engineering",
         "materials science",
         "nanotechnology",
+        "polymer",
         "شیمی",
         "مهندسی شیمی",
         "علوم مواد",
@@ -166,6 +178,7 @@ CATEGORIES = {
         "civil engineering",
         "thermodynamics",
         "fluid mechanics",
+        "structural engineering",
         "مکانیک",
         "مهندسی عمران",
         "ترمودینامیک",
@@ -190,6 +203,7 @@ CATEGORIES = {
         "geology",
         "earth science",
         "sustainability",
+        "environmental science",
         "محیط زیست",
         "تغییرات اقلیمی",
         "زمین شناسی"
@@ -201,6 +215,7 @@ CATEGORIES = {
         "business",
         "finance",
         "marketing",
+        "accounting",
         "اقتصاد",
         "مدیریت",
         "کسب و کار",
@@ -214,6 +229,7 @@ CATEGORIES = {
         "philosophy",
         "history",
         "political science",
+        "linguistics",
         "روانشناسی",
         "جامعه شناسی",
         "فلسفه",
@@ -226,6 +242,7 @@ CATEGORIES = {
         "university",
         "education",
         "tutorial",
+        "academic",
         "آموزش",
         "دانشگاه",
         "درس",
@@ -239,11 +256,13 @@ CATEGORIES = {
         "cybersecurity",
         "cloud computing",
         "quantum computing",
+        "internet of things",
         "فناوری",
         "نوآوری",
         "بلاکچین",
         "امنیت سایبری"
     ]
+
 }
 
 
@@ -253,6 +272,8 @@ CATEGORIES = {
 
 GLOSSARY = {
 
+    # Artificial Intelligence
+
     "artificial intelligence": "هوش مصنوعی",
     "machine learning": "یادگیری ماشین",
     "deep learning": "یادگیری عمیق",
@@ -261,6 +282,26 @@ GLOSSARY = {
     "natural language processing": "پردازش زبان طبیعی",
     "computer vision": "بینایی ماشین",
     "reinforcement learning": "یادگیری تقویتی",
+    "large language model": "مدل زبانی بزرگ",
+    "large language models": "مدل‌های زبانی بزرگ",
+    "prompt engineering": "مهندسی پرامپت",
+    "prompt injection": "تزریق پرامپت",
+    "guardrails": "سازوکارهای حفاظتی",
+    "agent safety": "ایمنی عامل هوشمند",
+    "AI agent": "عامل هوش مصنوعی",
+    "AI agents": "عامل‌های هوش مصنوعی",
+    "generative AI": "هوش مصنوعی مولد",
+    "hyperparameter": "ابرپارامتر",
+    "hyperparameters": "ابرپارامترها",
+    "optimization": "بهینه‌سازی",
+    "prediction": "پیش‌بینی",
+    "predictions": "پیش‌بینی‌ها",
+    "invariant": "ناوردا",
+    "invariants": "ناورداها",
+    "transformer": "ترنسفورمر",
+    "transformers": "ترنسفورمرها",
+
+    # Electrical Engineering
 
     "electrical engineering": "مهندسی برق",
     "electronic engineering": "مهندسی الکترونیک",
@@ -271,6 +312,10 @@ GLOSSARY = {
     "semiconductors": "نیمه‌رساناها",
     "integrated circuit": "مدار مجتمع",
     "integrated circuits": "مدارهای مجتمع",
+    "electric circuit": "مدار الکتریکی",
+    "electric circuits": "مدارهای الکتریکی",
+
+    # Computer Science
 
     "computer science": "علوم کامپیوتر",
     "software engineering": "مهندسی نرم‌افزار",
@@ -279,30 +324,40 @@ GLOSSARY = {
     "database": "پایگاه داده",
     "algorithm": "الگوریتم",
     "algorithms": "الگوریتم‌ها",
-
-    "quantum computing": "رایانش کوانتومی",
-    "quantum mechanics": "مکانیک کوانتومی",
     "data science": "علم داده",
     "big data": "کلان‌داده",
     "cloud computing": "رایانش ابری",
     "cybersecurity": "امنیت سایبری",
+    "computer network": "شبکه کامپیوتری",
+
+    # Robotics
 
     "robotics": "رباتیک",
     "automation": "اتوماسیون",
     "mechatronics": "مکاترونیک",
     "autonomous systems": "سیستم‌های خودمختار",
 
+    # Science
+
+    "quantum computing": "رایانش کوانتومی",
+    "quantum mechanics": "مکانیک کوانتومی",
     "physics": "فیزیک",
     "mathematics": "ریاضیات",
     "statistics": "آمار",
     "chemistry": "شیمی",
     "biology": "زیست‌شناسی",
     "engineering": "مهندسی",
+    "thermodynamics": "ترمودینامیک",
+    "fluid mechanics": "مکانیک سیالات",
+
+    # Names and Brands
 
     "Stanford University": "دانشگاه استنفورد",
+    "Stanford": "استنفورد",
     "MIT OpenCourseWare": "دروس آزاد دانشگاه MIT",
     "Massachusetts Institute of Technology": "مؤسسه فناوری ماساچوست",
     "IBM Technology": "فناوری IBM",
+    "IBM": "آی‌بی‌ام",
     "YouTube": "یوتیوب",
     "GitHub": "گیت‌هاب",
     "Python": "پایتون",
@@ -310,7 +365,15 @@ GLOSSARY = {
     "TensorFlow": "تنسورفلو",
     "PyTorch": "پای‌تورچ",
     "ChatGPT": "چت‌جی‌پی‌تی",
-    "API": "رابط برنامه‌نویسی کاربردی"
+    "API": "رابط برنامه‌نویسی کاربردی",
+
+    # Academic Codes and Names
+
+    "CME295": "CME295",
+    "CS329Z": "CS329Z",
+    "Diyi Yang": "Diyi Yang",
+    "Tatsunori Hashimoto": "Tatsunori Hashimoto"
+
 }
 
 
@@ -335,11 +398,17 @@ logging.basicConfig(
 def empty_database():
 
     return {
+
         "project": PROJECT_NAME,
+
         "version": VERSION,
+
         "videos": {},
+
         "channels": {},
+
         "last_update": None
+
     }
 
 
@@ -362,17 +431,23 @@ def load_database():
     if "videos" not in data:
 
         old_data = data
+
         data = empty_database()
 
         for key, value in old_data.items():
 
             if isinstance(value, dict) and "video_id" in value:
+
                 data["videos"][key] = value
 
     data.setdefault("project", PROJECT_NAME)
+
     data.setdefault("version", VERSION)
+
     data.setdefault("videos", {})
+
     data.setdefault("channels", {})
+
     data.setdefault("last_update", None)
 
     if not isinstance(data["videos"], dict):
@@ -427,12 +502,14 @@ def detect_categories(title, description):
 
     for category, keywords in CATEGORIES.items():
 
-        score = sum(
-            1 for keyword in keywords
-            if keyword.lower() in text
-        )
+        score = 0
 
-        if score:
+        for keyword in keywords:
+
+            if keyword.lower() in text:
+                score += 1
+
+        if score > 0:
             results[category] = score
 
     sorted_results = sorted(
@@ -444,17 +521,26 @@ def detect_categories(title, description):
     if not sorted_results:
 
         return {
+
             "primary": "دسته بندی نشده",
+
             "related": [],
+
             "scores": {}
+
         }
 
     return {
+
         "primary": sorted_results[0][0],
+
         "related": [
-            item[0] for item in sorted_results[1:]
+            item[0]
+            for item in sorted_results[1:]
         ],
+
         "scores": dict(sorted_results)
+
     }
 
 
@@ -470,6 +556,7 @@ def clean_text(text):
     text = html.unescape(text)
 
     # Remove URLs
+
     text = re.sub(
         r"https?://\S+|www\.\S+",
         "",
@@ -477,13 +564,44 @@ def clean_text(text):
     )
 
     # Remove HTML tags
+
     text = re.sub(
         r"<[^>]+>",
         " ",
         text
     )
 
-    # Normalize whitespace
+    # Remove timestamps from lines
+
+    cleaned_lines = []
+
+    for line in text.splitlines():
+
+        line = line.strip()
+
+        if not line:
+            continue
+
+        if re.match(
+            r"^(?:\d{1,2}:)?\d{1,2}:\d{2}(?:\s+.*)?$",
+            line
+        ):
+            continue
+
+        cleaned_lines.append(line)
+
+    text = " ".join(cleaned_lines)
+
+    # Remove timestamps inside text
+
+    text = re.sub(
+        r"\b(?:\d{1,2}:)?\d{1,2}:\d{2}\b",
+        "",
+        text
+    )
+
+    # Remove repeated whitespace
+
     text = re.sub(
         r"\s+",
         " ",
@@ -493,19 +611,20 @@ def clean_text(text):
     return text.strip()
 
 
+# =====================================================
+# PERSIAN TEXT NORMALIZATION
+# =====================================================
+
 def normalize_persian(text):
 
     if not text:
         return ""
 
-    text = text.replace("ي", "ی")
-    text = text.replace("ك", "ک")
+    text = html.unescape(text)
 
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    )
+    text = text.replace("ي", "ی")
+
+    text = text.replace("ك", "ک")
 
     text = re.sub(
         r"\s+([،؛.!؟:])",
@@ -516,6 +635,12 @@ def normalize_persian(text):
     text = re.sub(
         r"([،؛.!؟:])(?=\S)",
         r"\1 ",
+        text
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
         text
     )
 
@@ -577,7 +702,10 @@ def restore_glossary(text, protected):
 # TEXT SPLITTER
 # =====================================================
 
-def split_text(text, max_bytes=MAX_TRANSLATION_BYTES):
+def split_text(
+    text,
+    max_bytes=MAX_TRANSLATION_BYTES
+):
 
     sentences = re.split(
         r'(?<=[.!?])\s+',
@@ -598,7 +726,9 @@ def split_text(text, max_bytes=MAX_TRANSLATION_BYTES):
                 current + " " + word
             ).strip()
 
-            if len(candidate.encode("utf-8")) > max_bytes:
+            if len(
+                candidate.encode("utf-8")
+            ) > max_bytes:
 
                 if current:
                     chunks.append(current)
@@ -606,10 +736,13 @@ def split_text(text, max_bytes=MAX_TRANSLATION_BYTES):
                 current = word
 
             else:
+
                 current = candidate
 
         if current:
+
             chunks.append(current)
+
             current = ""
 
     return chunks
@@ -622,17 +755,25 @@ def split_text(text, max_bytes=MAX_TRANSLATION_BYTES):
 def translate_chunk(chunk):
 
     params = urllib.parse.urlencode({
+
         "q": chunk,
+
         "langpair": "en|fa"
+
     })
 
     url = TRANSLATION_API + "?" + params
 
     request = urllib.request.Request(
+
         url,
+
         headers={
-            "User-Agent": "SouthEducationAI/2.2"
+
+            "User-Agent": "SouthEducationAI/2.3"
+
         }
+
     )
 
     for attempt in range(3):
@@ -648,7 +789,7 @@ def translate_chunk(chunk):
                     response.read().decode("utf-8")
                 )
 
-            if result.get("responseStatus") != 200:
+            if int(result.get("responseStatus", 0)) != 200:
 
                 raise RuntimeError(
                     "Translation API error: "
@@ -656,11 +797,18 @@ def translate_chunk(chunk):
                 )
 
             translated = result.get(
-                "responseData", {}
-            ).get("translatedText", "")
+                "responseData",
+                {}
+            ).get(
+                "translatedText",
+                ""
+            )
 
             if not translated:
-                raise RuntimeError("Empty translation")
+
+                raise RuntimeError(
+                    "Empty translation"
+                )
 
             return html.unescape(translated)
 
@@ -669,11 +817,13 @@ def translate_chunk(chunk):
             if attempt == 2:
                 raise
 
-            time.sleep(2 * (attempt + 1))
+            time.sleep(
+                2 * (attempt + 1)
+            )
 
 
 # =====================================================
-# SOUTH TRANSLATION ENGINE 2.2
+# SOUTH TRANSLATION ENGINE 2.3
 # =====================================================
 
 def translate_text(text):
@@ -684,30 +834,45 @@ def translate_text(text):
         return ""
 
     # Protect scientific terminology
-    protected_text, protected_terms = protect_glossary(text)
 
-    chunks = split_text(protected_text)
+    protected_text, protected_terms = protect_glossary(
+        text
+    )
+
+    chunks = split_text(
+        protected_text
+    )
 
     translated_chunks = []
 
     for chunk in chunks:
 
-        translated = translate_chunk(chunk)
+        translated = translate_chunk(
+            chunk
+        )
 
-        translated_chunks.append(translated)
+        translated_chunks.append(
+            translated
+        )
 
         time.sleep(1)
 
-    result = " ".join(translated_chunks)
+    result = " ".join(
+        translated_chunks
+    )
 
     # Restore scientific terminology
+
     result = restore_glossary(
         result,
         protected_terms
     )
 
-    # Final Persian formatting
-    result = normalize_persian(result)
+    # Normalize Persian text
+
+    result = normalize_persian(
+        result
+    )
 
     return result
 
@@ -718,14 +883,12 @@ def translate_text(text):
 
 def translate_video(video):
 
-    # Re-translate old versions
-    if video.get("translation_engine_version") != TRANSLATION_VERSION:
+    if (
+        video.get("translation_status") == "completed"
+        and video.get("translation_engine_version")
+        == TRANSLATION_VERSION
+    ):
 
-        video["persian_title"] = None
-        video["persian_description"] = None
-        video["translation_status"] = "pending"
-
-    if video.get("translation_status") == "completed":
         return True
 
     try:
@@ -735,25 +898,42 @@ def translate_video(video):
             video.get("title", "")
         )
 
-        title = video.get("title", "")
+        original_title = clean_text(
+            video.get("title", "")
+        )
 
-        description = video.get("description", "")
+        original_description = clean_text(
+            video.get("description", "")
+        )
 
-        video["persian_title"] = translate_text(title)
+        # Translate title
+
+        video["persian_title"] = translate_text(
+            original_title
+        )
+
+        # Translate description
 
         video["persian_description"] = translate_text(
-            description[:MAX_DESCRIPTION_CHARS]
+            original_description[:MAX_DESCRIPTION_CHARS]
         )
+
+        # Translation metadata
 
         video["translation_status"] = "completed"
 
-        video["translation_engine_version"] = TRANSLATION_VERSION
+        video["translation_engine_version"] = (
+            TRANSLATION_VERSION
+        )
 
         video["translated_at"] = datetime.now(
             timezone.utc
         ).isoformat()
 
-        video.pop("translation_error", None)
+        video.pop(
+            "translation_error",
+            None
+        )
 
         print(
             "Translation completed:",
@@ -788,11 +968,12 @@ def translate_video(video):
 def translate_pending_videos(database):
 
     print()
-    print("=" * 50)
-    print("SOUTH TRANSLATION ENGINE 2.2")
+
     print("=" * 50)
 
-    translated_count = 0
+    print("SOUTH TRANSLATION ENGINE 2.3")
+
+    print("=" * 50)
 
     pending = []
 
@@ -800,7 +981,8 @@ def translate_pending_videos(database):
 
         if (
             video.get("translation_status") != "completed"
-            or video.get("translation_engine_version") != TRANSLATION_VERSION
+            or video.get("translation_engine_version")
+            != TRANSLATION_VERSION
         ):
 
             pending.append(video)
@@ -810,14 +992,20 @@ def translate_pending_videos(database):
         len(pending)
     )
 
-    selected = pending[:MAX_TRANSLATIONS_PER_RUN]
+    selected = pending[
+        :MAX_TRANSLATIONS_PER_RUN
+    ]
+
+    translated_count = 0
 
     for video in selected:
 
         if translate_video(video):
+
             translated_count += 1
 
-        # Save progress after every video
+        # Save progress after each video
+
         save_database(database)
 
     print()
@@ -829,7 +1017,10 @@ def translate_pending_videos(database):
 
     print(
         "Remaining:",
-        max(0, len(pending) - len(selected))
+        max(
+            0,
+            len(pending) - len(selected)
+        )
     )
 
     print("=" * 50)
@@ -850,10 +1041,15 @@ def fetch_channel(channel):
     )
 
     request = urllib.request.Request(
+
         url,
+
         headers={
-            "User-Agent": "SouthEducationAI/2.2"
+
+            "User-Agent": "SouthEducationAI/2.3"
+
         }
+
     )
 
     with urllib.request.urlopen(
@@ -933,11 +1129,18 @@ def fetch_channel(channel):
 # VIDEO PROCESSING
 # =====================================================
 
-def process_video(video, channel_key, channel_name):
+def process_video(
+    video,
+    channel_key,
+    channel_name
+):
 
     categories = detect_categories(
+
         video["title"],
+
         video["description"]
+
     )
 
     return {
@@ -993,9 +1196,14 @@ def process_video(video, channel_key, channel_name):
 # CHANNEL MANAGER
 # =====================================================
 
-def update_channel(database, channel_key, channel):
+def update_channel(
+    database,
+    channel_key,
+    channel
+):
 
     print()
+
     print("=" * 50)
 
     print(
@@ -1007,7 +1215,9 @@ def update_channel(database, channel_key, channel):
 
     try:
 
-        videos = fetch_channel(channel)
+        videos = fetch_channel(
+            channel
+        )
 
         new_count = 0
 
@@ -1025,9 +1235,13 @@ def update_channel(database, channel_key, channel):
                 continue
 
             processed = process_video(
+
                 video,
+
                 channel_key,
+
                 channel["name"]
+
             )
 
             database["videos"][video_id] = processed
@@ -1068,9 +1282,13 @@ def update_channel(database, channel_key, channel):
         )
 
         logging.info(
+
             "%s checked successfully. New videos: %s",
+
             channel["name"],
+
             new_count
+
         )
 
     except Exception as error:
@@ -1109,6 +1327,7 @@ def update_channel(database, channel_key, channel):
 def show_statistics(database):
 
     print()
+
     print("=" * 50)
 
     print("SOUTH EDUCATION AI STATISTICS")
@@ -1141,7 +1360,8 @@ def show_statistics(database):
 
         if (
             video.get("translation_status") == "completed"
-            and video.get("translation_engine_version") == TRANSLATION_VERSION
+            and video.get("translation_engine_version")
+            == TRANSLATION_VERSION
         ):
 
             translation_completed += 1
@@ -1151,12 +1371,17 @@ def show_statistics(database):
             translation_pending += 1
 
     print()
+
     print("Category statistics:")
 
     for category, count in sorted(
+
         category_counts.items(),
+
         key=lambda item: item[1],
+
         reverse=True
+
     ):
 
         print(
@@ -1177,6 +1402,8 @@ def show_statistics(database):
         translation_pending
     )
 
+    print()
+
     print("=" * 50)
 
 
@@ -1187,6 +1414,7 @@ def show_statistics(database):
 def main():
 
     print()
+
     print("=" * 50)
 
     print(PROJECT_NAME)
@@ -1202,27 +1430,42 @@ def main():
     for channel_key, channel in CHANNELS.items():
 
         update_channel(
+
             database,
+
             channel_key,
+
             channel
+
         )
 
     # Step 2: Translation
 
-    translate_pending_videos(database)
+    translate_pending_videos(
+        database
+    )
 
-    # Step 3: Save
+    # Step 3: Save database
 
-    save_database(database)
+    save_database(
+        database
+    )
 
     # Step 4: Statistics
 
-    show_statistics(database)
+    show_statistics(
+        database
+    )
 
     print()
-    print("Database saved successfully.")
 
-    print("South Education AI finished.")
+    print(
+        "Database saved successfully."
+    )
+
+    print(
+        "South Education AI finished."
+    )
 
 
 # =====================================================
