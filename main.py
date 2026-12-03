@@ -26,7 +26,7 @@ PROJECT_NAME = getattr(
     "South Education AI"
 )
 
-VERSION = "6.6"
+VERSION = "6.7"
 
 DATA_DIR = getattr(
     config,
@@ -1217,8 +1217,27 @@ def migrate_legacy_records(videos):
         if not video.get("transcript_text") and not video.get("description"):
             video["summary_status"] = "waiting_for_english_text"
         # Old Persian category labels are invalid in the English edition.
-        if video.get("category") in {"هوش مصنوعی", "یادگیری ماشین", "یادگیری عمیق", "رباتیک", "مهندسی برق و الکترونیک", "علوم کامپیوتر", "امنیت سایبری", "ریاضیات", "فیزیک", "آموزش دانشگاهی", "سایر موضوعات"}:
+        category = video.get("category")
+        if isinstance(category, str) and not category.isascii():
+            video["category"] = None
             video["classification_status"] = "pending"
+
+        # Discard legacy non-English summaries from the active English pipeline,
+        # while retaining them separately for reference.
+        summary = video.get("summary")
+        if isinstance(summary, str) and re.search(r"[\u0600-\u06ff]", summary):
+            video["legacy_non_english_summary"] = summary
+            video.pop("summary", None)
+            video["summary_status"] = "pending"
+
+        points = video.get("key_points")
+        if isinstance(points, list) and any(
+            isinstance(point, str) and re.search(r"[\u0600-\u06ff]", point)
+            for point in points
+        ):
+            video["legacy_non_english_key_points"] = points
+            video.pop("key_points", None)
+            video["summary_status"] = "pending"
     return videos
 
 
