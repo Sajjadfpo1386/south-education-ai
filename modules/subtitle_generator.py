@@ -1,166 +1,382 @@
+import os
 import re
 import logging
-from pathlib import Path
+import tempfile
 
 from modules.translator import translate_text
 
 logger = logging.getLogger(__name__)
 
+VERSION = "6.0"
+
+
+# =====================================================
+# تنظیمات
+# =====================================================
+
+SUBTITLE_DIRECTORY = "data/subtitles"
 
 TIMESTAMP_PATTERN = re.compile(
-    r"(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*"
-    r"(\d{2}:\d{2}:\d{2},\d{3})"
+    r"^\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+"
+    r"\d{2}:\d{2}:\d{2},\d{3}"
 )
 
 
+# =====================================================
+# خواندن فایل
+# =====================================================
+
+def read_srt(file_path):
+
+    with open(
+        file_path,
+        "r",
+        encoding="utf-8-sig"
+    ) as file:
+
+        return file.read()
+
+
+# =====================================================
+# تجزیه فایل SRT
+# =====================================================
+
 def parse_srt(content):
-    """Parse SRT content into subtitle entries."""
+
+    content = content.replace("\r\n", "\n")
+    content = content.replace("\r", "\n")
 
     blocks = re.split(
         r"\n\s*\n",
         content.strip()
     )
 
-    entries = []
+    subtitles = []
 
     for block in blocks:
 
-        lines = block.strip().splitlines()
+        lines = block.split("\n")
 
         if len(lines) < 3:
             continue
 
-        timestamp_index = None
+        number = lines[0].strip()
+        timestamp = lines[1].strip()
 
-        for index, line in enumerate(lines):
-
-            if TIMESTAMP_PATTERN.search(line):
-                timestamp_index = index
-                break
-
-        if timestamp_index is None:
+        if not number.isdigit():
             continue
 
-        match = TIMESTAMP_PATTERN.search(
-            lines[timestamp_index]
-        )
+        if not TIMESTAMP_PATTERN.match(timestamp):
+            continue
 
-        start_time = match.group(1)
-        end_time = match.group(2)
-
-        text = "\n".join(
-            lines[timestamp_index + 1:]
-        ).strip()
+        text = "\n".join(lines[2:]).strip()
 
         if not text:
             continue
 
-        entries.append({
-            "start": start_time,
-            "end": end_time,
+        subtitles.append({
+            "number": number,
+            "timestamp": timestamp,
             "text": text
         })
 
-    return entries
+    return subtitles
 
 
-def generate_persian_srt(english_srt):
+# =====================================================
+# اعتبارسنجی زمان
+# =====================================================
 
-    if not english_srt:
-        return None
+def validate_timestamp(timestamp):
 
-    entries = parse_srt(english_srt)
+    if not TIMESTAMP_PATTERN.match(timestamp):
+        return False
 
-    if not entries:
-        logger.warning("No valid SRT entries found.")
-        return None
+    return True
+
+
+# =====================================================
+# ترجمه هر زیرنویس
+# =====================================================
+
+def translate_subtitle(subtitle):
+
+    original = subtitle["text"]
+
+    try:
+
+        translated = translate_text(original)
+
+        if not translated.strip():
+            raise ValueError(
+                "Empty subtitle translation"
+            )
+
+        if re.search(
+            r"ZXQ(?:KEEP|TERM)",
+            translated,
+            flags=re.IGNORECASE
+        ):
+
+            raise ValueError(
+                "Internal placeholder detected"
+            )
+
+        subtitle["translated_text"] = translated
+        subtitle["translation_status"] = "completed"
+
+    except Exception as error:
+
+        subtitle["translated_text"] = ""
+        subtitle["translation_status"] = "failed"
+        subtitle["translation_error"] = str(error)
+
+        logger.error(
+            "Subtitle translation failed: %s",
+            error
+        )
+
+    return subtitle
+
+
+# =====================================================
+# ترجمه مجموعه زیرنویس‌ها
+# =====================================================
+
+def translate_subtitles(subtitles):
+
+    translated = []
+
+    for index, subtitle in enumerate(
+        subtitles,
+        start=1
+    ):
+
+        logger.info(
+            "Translating subtitle %s/%s",
+            index,
+            len(subtitles)
+        )
+
+        result = translate_subtitle(subtitle)
+
+        translated.append(result)
+
+    return translated
+
+
+# =====================================================
+# ساخت محتوای SRT
+# =====================================================
+
+def build_srt(subtitles):
 
     output = []
 
-    for index, entry in enumerate(entries, start=1):
+    for subtitle in subtitles:
 
-        translated = translate_text(
-            entry["text"]
-        )
-
-        if not translated:
-
-            logger.warning(
-                "Subtitle translation failed at entry %s",
-                index
+        if subtitle.get("translation_status") != "completed":
+            raise ValueError(
+                "Cannot export incomplete subtitles"
             )
 
-            return None
+        number = subtitle["number"]
+        timestamp = subtitle["timestamp"]
+        text = subtitle["translated_text"]
+
+        if not validate_timestamp(timestamp):
+            raise ValueError(
+                "Invalid timestamp detected"
+            )
 
         output.append(
-            str(index)
+            f"{number}\n{timestamp}\n{text}"
         )
 
-        output.append(
-            f"{entry['start']} --> {entry['end']}"
+    return "\n\n".join(output) + "\n"
+
+
+# =====================================================
+# ذخیره امن فایل
+# =====================================================
+
+def save_srt(content, output_path):
+
+    directory = os.path.dirname(output_path)
+
+    if directory:
+        os.makedirs(
+            directory,
+            exist_ok=True
         )
 
-        output.append(
-            translated
+    temp_path = None
+
+    try:
+
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8-sig",
+            newline="\n",
+            dir=directory or ".",
+            delete=False
+        ) as temp_file:
+
+            temp_file.write(content)
+            temp_path = temp_file.name
+
+        os.replace(
+            temp_path,
+            output_path
         )
 
-        output.append("")
+    except Exception:
 
-    return "\n".join(output).strip() + "\n"
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
+
+        raise
 
 
-def save_persian_srt(video_id, english_srt):
+# =====================================================
+# تولید نام فایل خروجی
+# =====================================================
 
-    persian_srt = generate_persian_srt(
-        english_srt
+def make_output_path(input_path):
+
+    base, _ = os.path.splitext(input_path)
+
+    return base + ".fa.srt"
+
+
+# =====================================================
+# پردازش فایل زیرنویس
+# =====================================================
+
+def process_srt_file(input_path, output_path=None):
+
+    if not os.path.exists(input_path):
+        raise FileNotFoundError(
+            f"Subtitle file not found: {input_path}"
+        )
+
+    if output_path is None:
+        output_path = make_output_path(input_path)
+
+    logger.info(
+        "Processing subtitle file: %s",
+        input_path
     )
 
-    if not persian_srt:
-        return None
+    content = read_srt(input_path)
 
-    output_dir = Path("data/subtitles")
+    subtitles = parse_srt(content)
 
-    output_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    if not subtitles:
+        raise ValueError(
+            "No valid subtitles found"
+        )
 
-    output_file = output_dir / f"{video_id}.fa.srt"
+    translated = translate_subtitles(subtitles)
 
-    output_file.write_text(
-        persian_srt,
-        encoding="utf-8"
+    failed = [
+        item
+        for item in translated
+        if item.get("translation_status") != "completed"
+    ]
+
+    if failed:
+        raise RuntimeError(
+            f"{len(failed)} subtitle segments failed"
+        )
+
+    result = build_srt(translated)
+
+    save_srt(
+        result,
+        output_path
     )
 
     logger.info(
-        "Persian subtitle saved: %s",
-        output_file
+        "Persian subtitle created: %s",
+        output_path
     )
 
-    return str(output_file)
+    return {
+        "status": "completed",
+        "input": input_path,
+        "output": output_path,
+        "subtitle_count": len(translated),
+        "version": VERSION
+    }
 
 
-def process_video_subtitle(video, english_srt=None):
+# =====================================================
+# پردازش زیرنویس ویدئو با شناسه
+# =====================================================
 
-    if not english_srt:
+def process_video_subtitle(video_id, input_path):
 
-        video["subtitle_status"] = "waiting_for_transcript"
-
-        return video
-
-    output_file = save_persian_srt(
-        video.get("id", "unknown"),
-        english_srt
+    os.makedirs(
+        SUBTITLE_DIRECTORY,
+        exist_ok=True
     )
 
-    if output_file:
+    output_path = os.path.join(
+        SUBTITLE_DIRECTORY,
+        f"{video_id}.fa.srt"
+    )
 
-        video["subtitle_status"] = "completed"
+    return process_srt_file(
+        input_path,
+        output_path
+    )
 
-        video["persian_subtitle_file"] = output_file
 
-    else:
+# =====================================================
+# پردازش گروهی فایل‌ها
+# =====================================================
 
-        video["subtitle_status"] = "failed"
+def process_subtitle_directory(directory):
 
-    return video
+    if not os.path.isdir(directory):
+        return []
+
+    results = []
+
+    for filename in os.listdir(directory):
+
+        if not filename.lower().endswith(".srt"):
+            continue
+
+        if filename.lower().endswith(".fa.srt"):
+            continue
+
+        input_path = os.path.join(
+            directory,
+            filename
+        )
+
+        try:
+
+            result = process_srt_file(
+                input_path
+            )
+
+            results.append(result)
+
+        except Exception as error:
+
+            logger.error(
+                "Subtitle processing failed for %s: %s",
+                filename,
+                error
+            )
+
+            results.append({
+                "status": "failed",
+                "input": input_path,
+                "error": str(error)
+            })
+
+    return results
