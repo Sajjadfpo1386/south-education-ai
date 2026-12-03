@@ -3,8 +3,42 @@ from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
+VERSION = "6.1"
+
 
 def create_educational_content(video):
+
+    if not isinstance(video, dict):
+        raise TypeError("Video must be a dictionary.")
+
+    permission_status = video.get(
+        "permission_status",
+        "needs_review"
+    )
+
+    # تصمیم مسدودسازی فقط توسط کاربر ثبت می‌شود.
+    if permission_status == "blocked":
+
+        video["content_creation_status"] = "blocked_by_user"
+
+        logger.info(
+            "Content creation skipped because video %s was manually blocked.",
+            video.get("id")
+        )
+
+        return video
+
+    # تا زمان تأیید مجوز، محتوا برای انتشار آماده نمی‌شود.
+    if permission_status != "approved":
+
+        video["content_creation_status"] = "waiting_for_license_approval"
+
+        logger.info(
+            "Content creation waiting for manual license approval: %s",
+            video.get("id")
+        )
+
+        return video
 
     title = video.get(
         "persian_title",
@@ -84,7 +118,9 @@ def create_educational_content(video):
         timezone.utc
     ).isoformat()
 
-    video["content_type_generated"] = "independent_educational_draft"
+    video["content_type_generated"] = (
+        "independent_educational_draft"
+    )
 
     logger.info(
         "Educational content created for %s",
@@ -98,13 +134,14 @@ def create_all_content(videos):
 
     for video in videos:
 
-        if video.get(
-            "content_creation_status"
-        ) == "completed":
-
-            continue
-
         try:
+
+            # محتوای تکمیل‌شده قبلی دوباره تولید نمی‌شود.
+            if video.get(
+                "content_creation_status"
+            ) == "completed":
+
+                continue
 
             create_educational_content(video)
 
