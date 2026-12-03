@@ -1,0 +1,40 @@
+name: South Education AI
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run South Education AI
+        run: python main.py
+
+      - name: Save Database
+        run: |
+          git config user.name "South Education AI"
+          git config user.email "actions@users.noreply.github.com"
+
+          git add data/videos.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update video database"
+            git push origin HEAD:main
+          fi
