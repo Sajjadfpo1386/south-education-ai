@@ -1,7 +1,7 @@
 # =====================================================
 # SOUTH EDUCATION AI
 # MAIN CONTROLLER
-# VERSION 6.6
+# VERSION 6.4
 # =====================================================
 
 import os
@@ -287,34 +287,23 @@ def get_active_videos(videos):
 
 
 def capture_manual_statuses(videos):
-    """Capture manual decisions from the live database and archive.
-
-    The live database takes precedence. The archive is a recovery source
-    when a record has lost its manual status during a merge or restore.
-    """
 
     statuses = {}
 
     for video in videos:
-        video_id = video.get("id")
-        status = video.get("permission_status")
-        if video_id and status in MANUAL_STATUSES:
-            statuses[video_id] = status
 
-    # Recover a missing manual decision from the archive without
-    # overwriting a current manual decision in videos.json.
-    try:
-        archived = load_json(ARCHIVE_DATABASE, [])
-        if isinstance(archived, list):
-            for item in archived:
-                if not isinstance(item, dict):
-                    continue
-                video_id = item.get("id")
-                status = item.get("permission_status")
-                if video_id and status in MANUAL_STATUSES:
-                    statuses.setdefault(video_id, status)
-    except Exception:
-        logger.exception("Could not recover manual decisions from archive.")
+        video_id = video.get("id")
+
+        status = video.get(
+            "permission_status"
+        )
+
+        if (
+            video_id
+            and status in MANUAL_STATUSES
+        ):
+
+            statuses[video_id] = status
 
     return statuses
 
@@ -391,7 +380,6 @@ def health_check():
 
         "modules/collector.py",
 
-        "modules/translator.py",
 
         "modules/classifier.py",
 
@@ -403,9 +391,7 @@ def health_check():
 
         "modules/archive_manager.py",
 
-        "modules/title_normalizer.py",
 
-        "modules/subtitle_generator.py",
 
         "modules/transcript_downloader.py",
 
@@ -663,64 +649,8 @@ def run_license_check(
 # TRANSLATION
 # =====================================================
 
-def run_translation(
-    videos,
-    manual_statuses
-):
-
-    logger.info("Translation is permanently disabled in English-only mode.")
-    return videos
-
-    if not getattr(
-        config,
-        "AUTOMATIC_TRANSLATION",
-        True
-    ):
-
-        logger.info(
-            "Automatic translation disabled."
-        )
-
-        return videos
-
-    module = load_module(
-        "modules.translator"
-    )
-
-    function = (
-        getattr(module, "translate_pending", None)
-        if module else None
-    )
-
-    if not callable(function):
-
-        logger.error(
-            "translator.translate_pending is unavailable."
-        )
-
-        return videos
-
-    try:
-
-        result = function(videos)
-
-        if isinstance(result, list):
-
-            videos = result
-
-        videos = enforce_permission_policy(
-            videos,
-            manual_statuses
-        )
-
-        save_videos(videos)
-
-    except Exception:
-
-        logger.exception(
-            "Translation process failed."
-        )
-
+def run_translation(videos, manual_statuses):
+    logger.info("Translation is disabled in English-only mode.")
     return videos
 
 
@@ -728,80 +658,8 @@ def run_translation(
 # TITLE NORMALIZATION
 # =====================================================
 
-def run_title_normalization(
-    videos,
-    manual_statuses
-):
-
-    if not getattr(
-        config,
-        "AUTOMATIC_TITLE_NORMALIZATION",
-        True
-    ):
-
-        logger.info(
-            "Automatic title normalization disabled."
-        )
-
-        return videos
-
-    module = load_module(
-        "modules.title_normalizer"
-    )
-
-    function = (
-        getattr(module, "normalize_videos", None)
-        if module else None
-    )
-
-    if not callable(function):
-
-        logger.error(
-            "title_normalizer.normalize_videos is unavailable."
-        )
-
-        return videos
-
-    try:
-
-        active = get_active_videos(videos)
-
-        result = function(active)
-
-        if isinstance(result, list):
-
-            by_id = {
-                item.get("id"): item
-                for item in result
-                if item.get("id")
-            }
-
-            for index, video in enumerate(videos):
-
-                updated = by_id.get(
-                    video.get("id")
-                )
-
-                if (
-                    updated is not None
-                    and not is_blocked(video)
-                ):
-
-                    videos[index] = updated
-
-        videos = enforce_permission_policy(
-            videos,
-            manual_statuses
-        )
-
-        save_videos(videos)
-
-    except Exception:
-
-        logger.exception(
-            "Title normalization failed."
-        )
-
+def run_title_normalization(videos, manual_statuses):
+    logger.info("Title normalization is disabled; original English titles are preserved.")
     return videos
 
 
@@ -875,180 +733,8 @@ def run_transcript_download(
 # SUBTITLE TRANSLATION
 # =====================================================
 
-def run_subtitle_translation(
-    videos,
-    manual_statuses
-):
-
+def run_subtitle_translation(videos, manual_statuses):
     logger.info("Subtitle translation is disabled; original English subtitles are retained.")
-    return videos
-
-    if not getattr(
-        config,
-        "AUTOMATIC_SUBTITLE_TRANSLATION",
-        True
-    ):
-
-        logger.info(
-            "Automatic subtitle translation disabled."
-        )
-
-        return videos
-
-    module = load_module(
-        "modules.subtitle_generator"
-    )
-
-    function = (
-        getattr(
-            module,
-            "process_video_subtitle",
-            None
-        )
-        if module else None
-    )
-
-    if not callable(function):
-
-        logger.error(
-            "subtitle_generator.process_video_subtitle is unavailable."
-        )
-
-        return videos
-
-    for video in videos:
-
-        if is_blocked(video):
-            continue
-
-        if (
-            video.get("subtitle_download_status")
-            != "completed"
-        ):
-
-            continue
-
-        original_path = video.get(
-            "original_subtitle_path"
-        )
-
-        video_id = video.get("id")
-
-        if (
-            not original_path
-            or not os.path.isfile(original_path)
-        ):
-
-            video["subtitle_translation_status"] = "failed"
-
-            video["subtitle_translation_error"] = (
-                "Original subtitle file not found."
-            )
-
-            continue
-
-        safe_id = safe_video_id(
-            video_id
-        )
-
-        if not safe_id:
-
-            video["subtitle_translation_status"] = "failed"
-
-            video["subtitle_translation_error"] = (
-                "Invalid video ID."
-            )
-
-            continue
-
-        output_path = os.path.join(
-            SUBTITLE_DIR,
-            f"{safe_id}.fa.srt"
-        )
-
-        if (
-            video.get("subtitle_translation_status")
-            == "completed"
-            and os.path.isfile(output_path)
-        ):
-
-            video["persian_subtitle_path"] = output_path
-
-            continue
-
-        try:
-
-            result = function(
-                video_id,
-                original_path
-            )
-
-            if (
-                not isinstance(result, dict)
-                or result.get("status") != "completed"
-            ):
-
-                raise RuntimeError(
-                    "Subtitle generator did not return a completed result."
-                )
-
-            actual_output = result.get(
-                "output"
-            )
-
-            if (
-                not actual_output
-                or not os.path.isfile(actual_output)
-            ):
-
-                raise RuntimeError(
-                    "Persian subtitle output was not found."
-                )
-
-            video.update({
-
-                "subtitle_translation_status": "completed",
-
-                "subtitle_status": "completed",
-
-                "persian_subtitle_path": actual_output,
-
-                "subtitle_translation_error": None,
-
-                "subtitle_count": result.get(
-                    "subtitle_count",
-                    0
-                ),
-
-                "subtitle_version": result.get(
-                    "version",
-                    "unknown"
-                ),
-
-                "subtitle_translated_at": current_time(),
-
-            })
-
-        except Exception as error:
-
-            video["subtitle_translation_status"] = "failed"
-
-            video["subtitle_translation_error"] = str(
-                error
-            )
-
-            logger.exception(
-                "Subtitle translation failed for %s",
-                video_id
-            )
-
-    videos = enforce_permission_policy(
-        videos,
-        manual_statuses
-    )
-
-    save_videos(videos)
-
     return videos
 
 
@@ -1221,19 +907,17 @@ def run_summarization(
         if is_blocked(video):
             continue
 
-        if (
-            video.get("summary_status") == "completed"
-            and video.get("summary")
-        ):
+        if video.get("summary_status") == "completed":
             continue
 
         try:
 
             has_text = (
-                video.get("transcript")
-                or video.get("english_transcript")
+
+                video.get("transcript_text")
+
                 or video.get("description")
-                or video.get("summary_source")
+
             )
 
             if not has_text:
@@ -1253,13 +937,14 @@ def run_summarization(
 
                     if extracted:
 
-                        video["english_transcript"] = extracted
+                        video["transcript_text"] = extracted
 
             has_text = (
-                video.get("transcript")
-                or video.get("english_transcript")
+
+                video.get("transcript_text")
+
                 or video.get("description")
-                or video.get("summary_source")
+
             )
 
             if not has_text:
@@ -1332,27 +1017,20 @@ def run_content_creation(
 
     for video in videos:
 
-        if is_blocked(video):
-
-            video["content_creation_status"] = (
-                "blocked_by_user"
-            )
-
-            continue
-
         if not is_approved(video):
-
-            video["content_creation_status"] = (
-                "waiting_for_license_approval"
-            )
-
+            try:
+                result = function(video)
+                if isinstance(result, dict):
+                    video.update(result)
+            except Exception:
+                logger.exception("Permission guard failed for %s", video.get("id"))
             continue
 
         if (
-            video.get("content_creation_status") == "completed"
-            and video.get("content_type_generated") == "approved_educational_content_en"
-            and video.get("educational_content")
+            video.get("content_creation_status")
+            == "completed"
         ):
+
             continue
 
         try:
@@ -1475,7 +1153,6 @@ def print_report(videos):
         statuses.get("blocked", 0)
     )
 
-    logger.info("Translation: disabled (English-only mode)")
 
     logger.info(
         "Downloaded subtitles: %s",
@@ -1485,7 +1162,6 @@ def print_report(videos):
         )
     )
 
-    logger.info("Subtitle translation: disabled (original English subtitles retained)")
 
     logger.info(
         "Summaries: %s",
@@ -1504,6 +1180,46 @@ def print_report(videos):
     )
 
     logger.info("=" * 55)
+
+
+def migrate_legacy_records(videos):
+    """Remove obsolete Persian workflow fields without changing permissions."""
+    legacy_fields = (
+        "persian_title", "persian_description", "persian_summary",
+        "persian_transcript", "persian_summary_source", "persian_subtitle_path",
+        "translation_status", "translation_error", "translation_engine",
+        "title_translation_status", "description_translation_status",
+        "description_translation_error", "subtitle_translation_status",
+        "subtitle_translation_error", "subtitle_translated_at"
+    )
+    for video in videos:
+        for field in legacy_fields:
+            video.pop(field, None)
+        if video.get("permission_status") != "approved":
+            old = video.pop("educational_content", None)
+            if old:
+                video.setdefault("unapproved_educational_content", old)
+            video["content_created_at"] = None
+            video["content_type_generated"] = None
+            video["content_creation_status"] = (
+                "blocked_by_user" if video.get("permission_status") == "blocked"
+                else "waiting_for_license_approval"
+            )
+        else:
+            # Old Persian draft is not valid English output; preserve it separately.
+            old = video.pop("educational_content", None)
+            if old and not video.get("content_type_generated", "").startswith("approved_english"):
+                video.setdefault("legacy_educational_content", old)
+                video["content_creation_status"] = "pending"
+        if not video.get("summary"):
+            video.pop("persian_summary", None)
+            video["summary_status"] = "pending"
+        if not video.get("transcript_text") and not video.get("description"):
+            video["summary_status"] = "waiting_for_english_text"
+        # Old Persian category labels are invalid in the English edition.
+        if video.get("category") in {"هوش مصنوعی", "یادگیری ماشین", "یادگیری عمیق", "رباتیک", "مهندسی برق و الکترونیک", "علوم کامپیوتر", "امنیت سایبری", "ریاضیات", "فیزیک", "آموزش دانشگاهی", "سایر موضوعات"}:
+            video["classification_status"] = "pending"
+    return videos
 
 
 # =====================================================
@@ -1551,6 +1267,7 @@ def main():
         videos,
         manual_statuses
     )
+    videos = migrate_legacy_records(videos)
 
     # 4. License checking
 
@@ -1559,9 +1276,19 @@ def main():
         manual_statuses
     )
 
-    # 5. Translation intentionally disabled (English-only mode).
+    # 5. Translation
 
-    # 6. Title normalization intentionally disabled (preserve source title).
+    videos = run_translation(
+        videos,
+        manual_statuses
+    )
+
+    # 6. Title normalization
+
+    videos = run_title_normalization(
+        videos,
+        manual_statuses
+    )
 
     # 7. Download original subtitles
 
@@ -1570,7 +1297,12 @@ def main():
         manual_statuses
     )
 
-    # 8. Subtitle translation intentionally disabled; keep original English SRT.
+    # 8. Translate subtitles
+
+    videos = run_subtitle_translation(
+        videos,
+        manual_statuses
+    )
 
     # 9. Classification
 

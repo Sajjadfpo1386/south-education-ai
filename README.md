@@ -1,17 +1,15 @@
-# South Education AI 6.6
+# South Education AI 6.6 — English-only
 
-English-only edition. Automatic translation and Persian subtitle generation are disabled. Original English titles, descriptions and subtitles are retained. Summaries and educational drafts are generated in English. Publishable educational content is generated only when `permission_status` is manually set to `approved`; `needs_review` is the default and `blocked` is a manual decision.
+Collects educational video metadata, downloads available original English transcripts, classifies and summarizes English text, preserves archive records, and creates educational drafts only after a manual `approved` permission decision.
 
-Run locally with Python 3.12+:
+## Permission states
+- `needs_review`: default; no publishable content is created.
+- `approved`: set only by a human after checking permission.
+- `blocked`: set only by a human; record remains archived and is not processed for publication.
 
-```bash
-pip install -r requirements.txt
-python main.py
-```
+License phrase detection is informational only and never grants permission. Automatic publishing is disabled.
 
-YouTube transcript availability may vary in hosted CI environments. A failed transcript download is recorded as unavailable; it does not authorize bypassing platform restrictions.
+## Run
+`pip install -r requirements.txt` then `python main.py`.
 
-
-## English-only mode (6.6)
-
-The pipeline preserves source titles, descriptions, and original English subtitles. Automatic text and subtitle translation are disabled. Summaries, key points, and educational content are generated in English. Educational content generation requires a manually recorded `approved` permission status; `needs_review` and `blocked` are never publishable.
+YouTube may restrict transcript retrieval from hosted CI IPs. Such failures are recorded per video and should not be treated as permission failures. Use an authorized transcript source or upload an English SRT manually.
