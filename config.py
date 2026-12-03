@@ -1,11 +1,11 @@
 # =====================================================
 # SOUTH EDUCATION AI
-# VERSION 5.10
+# VERSION 6.2
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
 
-VERSION = "5.10"
+VERSION = "6.2"
 
 LANGUAGE = "fa"
 
@@ -19,6 +19,7 @@ TARGET_LANGUAGE = "fa"
 # =====================================================
 
 CHANNELS = {
+
     "stanford": {
         "name": "Stanford Online",
         "id": "UCBa5G_ESCn8Yd4vw5U-gIcg"
@@ -33,6 +34,7 @@ CHANNELS = {
         "name": "IBM Technology",
         "id": "UCKWaEZ-_VweaEx1j62do_vQ"
     }
+
 }
 
 
@@ -52,18 +54,51 @@ LOG_FILE = "data/system.log"
 
 
 # =====================================================
+# SUBTITLE STORAGE
+# =====================================================
+
+SUBTITLE_DIRECTORY = "data/subtitles"
+
+ORIGINAL_SUBTITLE_DIRECTORY = (
+    "data/subtitles/original"
+)
+
+PERSIAN_SUBTITLE_DIRECTORY = (
+    "data/subtitles"
+)
+
+SUBTITLE_LANGUAGE = "fa"
+
+SOURCE_SUBTITLE_LANGUAGE = "en"
+
+SUBTITLE_FORMAT = "srt"
+
+SUBTITLE_ENCODING = "utf-8-sig"
+
+MAX_SUBTITLE_TRANSLATIONS_PER_RUN = 10
+
+
+# =====================================================
 # TRANSLATION
 # =====================================================
 
-TRANSLATION_ENGINE = "MyMemory"
+TRANSLATION_ENGINE = "Google"
+
+TRANSLATION_FALLBACK_ENGINE = "MyMemory"
 
 TRANSLATION_API = (
+    "https://translate.googleapis.com/translate_a/single"
+)
+
+TRANSLATION_FALLBACK_API = (
     "https://api.mymemory.translated.net/get"
 )
 
 MAX_TRANSLATIONS_PER_RUN = 5
 
 TRANSLATION_TIMEOUT = 30
+
+MAX_TRANSLATION_CHUNK_LENGTH = 4000
 
 
 # =====================================================
@@ -75,15 +110,6 @@ MAX_DESCRIPTION_LENGTH = 5000
 MAX_SUMMARY_LENGTH = 1200
 
 MAX_CONTENT_PER_RUN = 5
-
-
-# =====================================================
-# SUBTITLES
-# =====================================================
-
-SUBTITLE_LANGUAGE = "fa"
-
-SUBTITLE_FORMAT = "srt"
 
 
 # =====================================================
@@ -102,6 +128,8 @@ AUTOMATIC_ARCHIVING = True
 
 AUTOMATIC_CONTENT_CREATION = True
 
+# انتشار خودکار تا زمان ایجاد و بررسی
+# فرایند مجاز و مطمئن غیرفعال باقی می‌ماند.
 AUTOMATIC_PUBLISHING = False
 
 
@@ -111,7 +139,24 @@ AUTOMATIC_PUBLISHING = False
 
 REQUIRE_LICENSE_CHECK = True
 
+REQUIRE_MANUAL_LICENSE_APPROVAL = True
+
 ALLOW_UNAUTHORIZED_REUPLOAD = False
+
+# وضعیت‌های مجاز مجوز
+PERMISSION_STATUSES = [
+    "needs_review",
+    "approved",
+    "blocked"
+]
+
+# فقط کاربر می‌تواند این دو وضعیت را تعیین کند.
+MANUAL_PERMISSION_STATUSES = [
+    "approved",
+    "blocked"
+]
+
+DEFAULT_PERMISSION_STATUS = "needs_review"
 
 
 # =====================================================
@@ -125,3 +170,21 @@ RETRY_COUNT = 3
 RETRY_DELAY = 3
 
 LOG_LEVEL = "INFO"
+
+
+# =====================================================
+# SYSTEM SAFETY
+# =====================================================
+
+# در صورت خطای پایگاه داده، اطلاعات قبلی
+# نباید با فهرست خالی جایگزین شوند.
+PRESERVE_DATABASE_ON_ERROR = True
+
+# تصمیم‌های دستی مجوز باید حفظ شوند.
+PRESERVE_MANUAL_LICENSE_DECISIONS = True
+
+# محتوای تأییدنشده اجازه انتشار ندارد.
+BLOCK_UNAPPROVED_PUBLISHING = True
+
+# ویدئوهای مسدودشده در آرشیو باقی می‌مانند.
+KEEP_BLOCKED_VIDEOS_IN_ARCHIVE = True
