@@ -10,13 +10,13 @@
     "published": "2026-12-01T18:00:31+00:00",
     "collected_at": "2026-12-03T09:31:32.904879+00:00",
     "content_type": "video",
-    "translation_status": "partial",
+    "translation_status": "failed",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Description translation failed.",
+    "translation_error": "Title translation failed.",
     "persian_title": "استنفورد CME295 ترنسفورمرs و LLM-ها | پاییز 2026 | جلسه 8 - LLM-های انتشار",
     "category": "هوش مصنوعی",
     "related_categories": [
@@ -40,7 +40,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.339178+00:00"
+    "archived_at": "2026-12-03T09:41:20.051359+00:00"
   },
   {
     "id": "9a464a5011094d97",
@@ -53,13 +53,13 @@
     "published": "2026-12-01T16:00:33+00:00",
     "collected_at": "2026-12-03T09:31:32.904898+00:00",
     "content_type": "video",
-    "translation_status": "partial",
+    "translation_status": "failed",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Description translation failed.",
+    "translation_error": "Title translation failed.",
     "persian_title": "ایمنی عامل هوش مصنوعی: تزریق پرامپت و سازوکارهای حفاظتی | درس ۱۴ دوره CS329Z استنفورد با دی‌یی یانگ",
     "category": "هوش مصنوعی",
     "related_categories": [
@@ -85,7 +85,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.339753+00:00"
+    "archived_at": "2026-12-03T09:41:20.054183+00:00"
   },
   {
     "id": "c5eaa8426c98f77f",
@@ -98,13 +98,13 @@
     "published": "2026-11-30T20:00:20+00:00",
     "collected_at": "2026-12-03T09:31:32.904903+00:00",
     "content_type": "video",
-    "translation_status": "partial",
+    "translation_status": "failed",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Description translation failed.",
+    "translation_error": "Title translation failed.",
     "persian_title": "تیزی، لبه پایداری و حداقل‌های تخت | درس ۶ دوره CS312 استنفورد با سوهاس کوتا",
     "category": "یادگیری عمیق",
     "related_categories": [
@@ -130,7 +130,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.340288+00:00"
+    "archived_at": "2026-12-03T09:41:20.056839+00:00"
   },
   {
     "id": "b70ec09998078b52",
@@ -143,13 +143,13 @@
     "published": "2026-11-30T17:51:10+00:00",
     "collected_at": "2026-12-03T09:31:32.904907+00:00",
     "content_type": "video",
-    "translation_status": "partial",
+    "translation_status": "failed",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Description translation failed.",
+    "translation_error": "Title translation failed.",
     "persian_title": "نحوه ساخت SWE-bench | سخنرانی مهمان CS329Z استنفورد با کارلوس خیمنز، الکس وتیگ و جان یانگ",
     "category": "علوم کامپیوتر",
     "related_categories": [
@@ -173,7 +173,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.340865+00:00"
+    "archived_at": "2026-12-03T09:41:20.059484+00:00"
   },
   {
     "id": "722facc396808f02",
@@ -186,13 +186,13 @@
     "published": "2026-11-29T20:00:02+00:00",
     "collected_at": "2026-12-03T09:31:32.904911+00:00",
     "content_type": "video",
-    "translation_status": "partial",
+    "translation_status": "failed",
     "classification_status": "completed",
     "summary_status": "waiting_for_description",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
-    "translation_error": "Description translation failed.",
+    "translation_error": "Title translation failed.",
     "persian_title": "منظره‌های تابع زیان: حوضه‌ها، دره‌های رودخانه و نقاط زین‌مانند | درس 5 دوره CS312 استنفورد با سوهاس کوتا",
     "category": "یادگیری عمیق",
     "related_categories": [
@@ -218,7 +218,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.341503+00:00"
+    "archived_at": "2026-12-03T09:41:20.062142+00:00"
   },
   {
     "id": "d541d7c050a67c4d",
@@ -261,7 +261,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.342178+00:00"
+    "archived_at": "2026-12-03T09:41:20.064756+00:00"
   },
   {
     "id": "6c476c9d0f9e4a81",
@@ -303,7 +303,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.343151+00:00"
+    "archived_at": "2026-12-03T09:41:20.067371+00:00"
   },
   {
     "id": "781d2f32d7a8da54",
@@ -342,7 +342,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.344004+00:00"
+    "archived_at": "2026-12-03T09:41:20.069979+00:00"
   },
   {
     "id": "6de3e276081f1133",
@@ -385,7 +385,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.351570+00:00"
+    "archived_at": "2026-12-03T09:41:20.072612+00:00"
   },
   {
     "id": "7bddcca8bb495736",
@@ -428,7 +428,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.352824+00:00"
+    "archived_at": "2026-12-03T09:41:20.075221+00:00"
   },
   {
     "id": "61e1d619c725d68e",
@@ -471,7 +471,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.353992+00:00"
+    "archived_at": "2026-12-03T09:41:20.077825+00:00"
   },
   {
     "id": "85c2128218f41131",
@@ -514,7 +514,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.355289+00:00"
+    "archived_at": "2026-12-03T09:41:20.080457+00:00"
   },
   {
     "id": "ba8cd524fc448b46",
@@ -557,7 +557,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.356597+00:00"
+    "archived_at": "2026-12-03T09:41:20.083065+00:00"
   },
   {
     "id": "4e857db7f2a2ae19",
@@ -600,7 +600,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.357941+00:00"
+    "archived_at": "2026-12-03T09:41:20.085669+00:00"
   },
   {
     "id": "086766b1fd31526e",
@@ -643,7 +643,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.359377+00:00"
+    "archived_at": "2026-12-03T09:41:20.088295+00:00"
   },
   {
     "id": "677b80bfa0072500",
@@ -684,7 +684,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.360803+00:00"
+    "archived_at": "2026-12-03T09:41:20.090860+00:00"
   },
   {
     "id": "1f9211dbe084ebe8",
@@ -723,7 +723,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.362263+00:00"
+    "archived_at": "2026-12-03T09:41:20.093473+00:00"
   },
   {
     "id": "e3c3591d0f34a8a3",
@@ -762,7 +762,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.363789+00:00"
+    "archived_at": "2026-12-03T09:41:20.096103+00:00"
   },
   {
     "id": "2cce19d0c117dc17",
@@ -803,7 +803,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.365402+00:00"
+    "archived_at": "2026-12-03T09:41:20.098704+00:00"
   },
   {
     "id": "911361de6eb0b26f",
@@ -844,7 +844,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.366948+00:00"
+    "archived_at": "2026-12-03T09:41:20.101438+00:00"
   },
   {
     "id": "d9b76a24e3a1abf3",
@@ -888,7 +888,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.368640+00:00"
+    "archived_at": "2026-12-03T09:41:20.104071+00:00"
   },
   {
     "id": "9da3bf381bd87d4a",
@@ -929,7 +929,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.370317+00:00"
+    "archived_at": "2026-12-03T09:41:20.106665+00:00"
   },
   {
     "id": "58dbfca590012c91",
@@ -970,7 +970,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.372044+00:00"
+    "archived_at": "2026-12-03T09:41:20.109326+00:00"
   },
   {
     "id": "ff25d9a316dfe7cf",
@@ -1011,7 +1011,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.373785+00:00"
+    "archived_at": "2026-12-03T09:41:20.111940+00:00"
   },
   {
     "id": "3172b0b8055e6a49",
@@ -1052,7 +1052,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.375606+00:00"
+    "archived_at": "2026-12-03T09:41:20.114581+00:00"
   },
   {
     "id": "05a5584658f704ef",
@@ -1093,7 +1093,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.377481+00:00"
+    "archived_at": "2026-12-03T09:41:20.117245+00:00"
   },
   {
     "id": "16a0c3fbb0e3674e",
@@ -1134,7 +1134,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.379492+00:00"
+    "archived_at": "2026-12-03T09:41:20.119862+00:00"
   },
   {
     "id": "63c5f15592e793f2",
@@ -1175,7 +1175,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.381408+00:00"
+    "archived_at": "2026-12-03T09:41:20.122477+00:00"
   },
   {
     "id": "1e7b566712d9010d",
@@ -1216,7 +1216,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.383354+00:00"
+    "archived_at": "2026-12-03T09:41:20.125100+00:00"
   },
   {
     "id": "84d7be79e921a902",
@@ -1257,7 +1257,7 @@
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.387093+00:00"
+    "archived_at": "2026-12-03T09:41:20.127685+00:00"
   },
   {
     "id": "463d51a3803a17b9",
@@ -1296,7 +1296,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.390322+00:00"
+    "archived_at": "2026-12-03T09:41:20.130322+00:00"
   },
   {
     "id": "756b2f87f51998db",
@@ -1337,7 +1337,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.397520+00:00"
+    "archived_at": "2026-12-03T09:41:20.132946+00:00"
   },
   {
     "id": "dc30496487a1a833",
@@ -1376,7 +1376,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.401197+00:00"
+    "archived_at": "2026-12-03T09:41:20.135570+00:00"
   },
   {
     "id": "3ddac4eec5a0c6ab",
@@ -1415,7 +1415,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.404744+00:00"
+    "archived_at": "2026-12-03T09:41:20.138212+00:00"
   },
   {
     "id": "9025ea674e00ba64",
@@ -1456,7 +1456,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.408251+00:00"
+    "archived_at": "2026-12-03T09:41:20.141324+00:00"
   },
   {
     "id": "50dbc79a4c636763",
@@ -1497,7 +1497,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.411858+00:00"
+    "archived_at": "2026-12-03T09:41:20.143971+00:00"
   },
   {
     "id": "acf945580adb159e",
@@ -1536,7 +1536,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.414318+00:00"
+    "archived_at": "2026-12-03T09:41:20.146641+00:00"
   },
   {
     "id": "9353cb7d3d50423d",
@@ -1575,7 +1575,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.416829+00:00"
+    "archived_at": "2026-12-03T09:41:20.149323+00:00"
   },
   {
     "id": "5decf148ea987dea",
@@ -1614,7 +1614,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.419539+00:00"
+    "archived_at": "2026-12-03T09:41:20.151974+00:00"
   },
   {
     "id": "c71c08c00a8e03fd",
@@ -1653,7 +1653,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.422220+00:00"
+    "archived_at": "2026-12-03T09:41:20.154604+00:00"
   },
   {
     "id": "af6168ba6effcbe9",
@@ -1692,7 +1692,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.425012+00:00"
+    "archived_at": "2026-12-03T09:41:20.157248+00:00"
   },
   {
     "id": "c4e48b0f5c3b614c",
@@ -1731,7 +1731,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.427785+00:00"
+    "archived_at": "2026-12-03T09:41:20.159924+00:00"
   },
   {
     "id": "cebe3e04236b9c23",
@@ -1770,7 +1770,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.430600+00:00"
+    "archived_at": "2026-12-03T09:41:20.162534+00:00"
   },
   {
     "id": "1badc4f042231171",
@@ -1809,7 +1809,7 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.433443+00:00"
+    "archived_at": "2026-12-03T09:41:20.165151+00:00"
   },
   {
     "id": "740e397bf2039b64",
@@ -1848,6 +1848,6 @@
     "license_verified": false,
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
-    "archived_at": "2026-12-03T09:32:30.436303+00:00"
+    "archived_at": "2026-12-03T09:41:20.167750+00:00"
   }
 ]
