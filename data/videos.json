@@ -1,6 +1,6 @@
 {
   "project": "South Education AI",
-  "version": "2.0",
+  "version": "2.1",
   "videos": {
     "rkByitBwAQo": {
       "video_id": "rkByitBwAQo",
@@ -19,14 +19,15 @@
         "آموزش دانشگاهی": 3,
         "هوش مصنوعی و یادگیری ماشین": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "استنفورد CME295 ترانسفورماتورها و LLM-ها | پاییز 2026 | جلسه 8 - LLM-های انتشار",
+      "persian_description": "برای کسب اطلاعات بیشتر در مورد برنامه‌های تحصیلات تکمیلی استنفورد، به این آدرس مراجعه کنید: https://stanford.io/grad-ed-cme295-A2026 برای اطلاع از برنامه زمانی و سرفصل‌های دوره، به این آدرس مراجعه کنید: https://cme295.stanford.edu/syllabus/ فصل‌ها: 00:00:00 مقدمه 00:04:01 محدودیت‌های پارادایم رگرسیون خودکار 00:08:57 انگیزه پشت انتشار 00:20:20 انتشار پیوسته 00:34:14 انتشار گسسته 00:38:23 ماسک‌گذاری 00:48:55 هدف انتشار ماسک‌شده 01:01:37 مشتق‌گیری ELBO 01:09:24 مشتق‌گیری تابع زیان 01:22:39 آموزش 01:24:07 استنتاج 01:26:24 بحث 01:29:38 ماسک‌زدایی مجدد 01:33:24 سرعت استنتاج 01:42:38 سیگنال آموزش 01:46:50 نتیجه‌گیری Afshine Amidi استاد مدعو در دانشگاه استنفورد است. شروین امیدی استاد مدعو در دانشگاه استنفورد است. لیست پخش را دنبال کنید: https://youtube.com/playlist?list=PLakGfbKCei80&si=HF2tNywj7nXIQq8X",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.040201+00:00"
+      "discovered_at": "2026-12-03T08:31:43.040201+00:00",
+      "translated_at": "2026-12-03T08:35:07.887020+00:00"
     },
     "svGRZtwuUs4": {
       "video_id": "svGRZtwuUs4",
@@ -47,14 +48,15 @@
         "هوش مصنوعی و یادگیری ماشین": 1,
         "کامپیوتر و برنامه نویسی": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "ایمنی نماینده هوش مصنوعی: تزریق دستور و نرده‌های محافظ | درس 14 دوره CS329Z استنفورد با دی‌یی یانگ",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه هوش مصنوعی عاملی را مرور کنید: https://stanford.io/4AIRb2z وقتی عوامل هوش مصنوعی به ابزارها و داده‌های شما دسترسی پیدا می‌کنند، چه مشکلاتی می‌تواند پیش بیاید؟ در این سخنرانی Stanford CS329Z: مهندسی عوامل هوش مصنوعی، دی‌یی یانگ، استاد استنفورد، خطرات حریم خصوصی ناشی از دسترسی به ابزار، تزریق پرامپت (از جمله تزریق غیرمستقیم)، تیم‌بندی قرمز، سندباکس و مدل‌های مجوز، محافظ‌های خروجی، پیاده‌سازی مسئولانه و الگوهای طراحی انسان-در-حلقه را بررسی می‌کند. سوالات کلیدی که در این سخنرانی به آنها پاسخ داده شد: س: تزریق غیرمستقیم دستور در عامل‌های هوش مصنوعی چیست؟ الف: عامل، محتوای غیرقابل اعتمادی را که تحت کنترل مهاجم است، مانند یک صفحه وب یا ایمیل، می‌خواند. از آنجا که مدل همه چیز را به عنوان متن در یک زمینه می‌بیند، نمی‌تواند دستورالعمل‌های کاربر را از دستورالعمل‌های تزریقی به طور قابل اعتمادی تشخیص دهد. س: عوامل هوش مصنوعی چگونه باید طراحی شوند تا در برابر تزریق پرامپت مقاوم باشند؟ الف: دی‌یی توصیه می‌کند که سیستم را با طراحی محدود کنید، نه اینکه به دستورالعمل سیستم متکی باشید. در الگوی دو LLM، مدل دارای دسترسی به ابزار هرگز داده‌های غیرقابل اعتماد را نمی‌خواند و مدلی که آن را می‌خواند هیچ ابزاری ندارد. س: آیا سندباکس برای ایمن‌سازی یک عامل هوش مصنوعی کافی است؟ <x id=\"1\"/><bx id=\"2\"/>A: خیر.  استفاده از سندباکس‌ها ارزشمند و برای نظارت بر رفتار مفید است، اما عوامل می‌توانند راه‌هایی برای دور زدن آنها پیدا کنند و به گفته او، سندباکس معادل پیاده‌سازی در دنیای واقعی نیست. سوال: اعطای دسترسی به ابزار به کارمندان چه خطراتی برای حریم خصوصی دارد؟ الف: کارمندانی که به پیام‌ها و ایمیل‌ها دسترسی دارند، ممکن است در حین تلاش برای کمک‌رسانی، اطلاعات خصوصی را فاش کنند. مدل‌ها وقتی مستقیماً از آنها پرسیده شود، هنجارهای حریم خصوصی را تشخیص می‌دهند، اما اغلب در حین انجام کارها آنها را نقض می‌کنند؛ راهنمایی‌های متناسب با زمینه بهتر از فیلترهای بی‌پرده عمل می‌کنند. س: چه زمانی یک انسان باید در جریان اقدامات عامل باقی بماند؟ الف: پرسیدن از کاربر قبل از انجام اقدامات پرخطر مانند حذف، برای اقدامات منفرد مؤثر است، اما زمانی که یک نماینده هزار مرحله را انجام می‌دهد، دیگر کار نمی‌کند. دی‌یی، حضور انسان در حلقه را چشم‌اندازی خوب می‌داند که",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.040477+00:00"
+      "discovered_at": "2026-12-03T08:31:43.040477+00:00",
+      "translated_at": "2026-12-03T08:35:49.624172+00:00"
     },
     "Om_E0KNlXrE": {
       "video_id": "Om_E0KNlXrE",
@@ -75,14 +77,15 @@
         "هوش مصنوعی و یادگیری ماشین": 2,
         "کامپیوتر و برنامه نویسی": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "تیزی، لبه پایداری و حداقل‌های تخت | درس ۶ دوره CS312 استنفورد با سوهاس کوتا",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه یادگیری عمیق را مرور کنید: https://stanford.io/4zhLWFN چرا آموزش به جای اینکه از کنترل خارج شود، همچنان در مرز ثبات ادامه می‌یابد؟ در این سخنرانی با عنوان Stanford CS312: Deep Learning Alchemy، سوهاس کوتا به موضوعاتی مانند وضوح، خود تثبیت‌سازی و حداقل‌های تخت، از جمله پدیده لبه ثبات، جریان‌های مرکزی و مینیمایزاسیون با آگاهی از وضوح (SAM) می‌پردازد. سؤالاتی که در این سخنرانی مطرح می‌شود: - مرز پایداری در آموزش شبکه‌های عصبی چیست؟ - وقتی تیزهوشی بیش از حد زیاد می‌شود، گرادیان کاهشی چگونه خود را تثبیت می‌کند؟ - آیا حداقل‌های تخت بهتر از حداقل‌های تیز تعمیم می‌یابند؟ - کوچک‌سازی با توجه به وضوح (SAM) چیست؟ درباره سخنران: سوهاس کوتا دانشجوی دکتری علوم کامپیوتر در استنفورد است که تحت راهنمایی پرسی لیانگ و تاتسونوری‌هاشیموتو، در زمینه پیش‌تمرین مدل‌های زبانی، از جمله نحوه آموزش در شرایطی که محاسبات نسبت به داده‌ها فراوان است، تحقیق می‌کند. سوهاس در ایجاد دوره CS312: کیمیاگری یادگیری عمیق مشارکت داشته و قبلاً در دانشگاه کارنگی ملون تحصیل کرده است. مطالعات: - مرز پایداری: https://arxiv.org/abs/2103.00065 - جریان‌های مرکزی: https://arxiv.org/abs/2410.24206 - SAM: https://arxiv.org/abs/2010.01412 وب‌سایت دوره: https://deep-learning-alchemy.github.io/ لیست پخش کامل CS312 را تماشا کنید: https://www.youtube.com/playlist?list=PLXRTcAYPI4AU ضبط‌شده در 15 اکتبر 2026، در CS312: کیمیاگری یادگیری عمیق، دوره‌ای در دانشگاه استنفورد که توسط Tatsunori Hashimoto و Suhas Kotha تدریس می‌شود. #یادگیری_عمیق #بهینه‌سازی",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.040556+00:00"
+      "discovered_at": "2026-12-03T08:31:43.040556+00:00",
+      "translated_at": "2026-12-03T08:36:14.001356+00:00"
     },
     "heiGKFgvJvk": {
       "video_id": "heiGKFgvJvk",
@@ -103,14 +106,15 @@
         "کامپیوتر و برنامه نویسی": 2,
         "محیط زیست و علوم زمین": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "نحوه ساخت SWE-bench | سخنرانی مهمان CS329Z استنفورد با کارلوس خیمنز، الکس وتیگ و جان یانگ",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه هوش مصنوعی عاملی را مرور کنید: https://stanford.io/4AIRb2z چگونه می‌توان معیاری ایجاد کرد که نحوه سنجش عامل‌های کدنویسی در یک حوزه را تغییر دهد؟ در این سخنرانی مهمان در دوره Stanford CS329Z: مهندسی عوامل هوش مصنوعی، کارلوس خیمنز و الکساندر وتیگ، هم‌بنیانگذاران SWE-bench، به همراه جان یانگ، مدرس دوره و هم‌بنیانگذار، به بررسی تکامل ارزیابی‌های کدنویسی می‌پردازند: چرا مسائل GitHub و درخواست‌های ادغام به عنوان موارد آزمایشی طبیعی عمل می‌کنند، شروع با نمره بالای حدود 2 درصد، ایجاد محیط‌های اجرایی به صورت دستی، و اینکه چگونه SWE-agent و SWE-bench Verified به دنبال آن آمدند. آنها در پایان به آینده ارزیابی‌ها برای کدنویسی و فراتر از آن می‌پردازند، از ایجاد ارزیابی‌ها با عامل‌های کدنویسی گرفته تا تصمیم‌گیری درباره اینکه چه چیزی ارزش اندازه‌گیری بعدی را دارد. پاسخ به سؤالات کلیدی در این سخنرانی: سؤال: SWE-bench چگونه ایجاد شد؟ الف: کارلوس توضیح می‌دهد که مسائل GitHub همراه با درخواست‌های پول که آنها را برطرف کرده‌اند، جفت‌های برچسب مشکل طبیعی را تشکیل می‌دهند؛ این ایده به سرعت شکل گرفت و بیشتر کار صرف ایجاد محیط‌هایی برای آزمایش خروجی‌های مدل شد. س: آیا حفظ کردن بر نتایج SWE-bench تأثیر گذاشت؟ الف: الکس می‌گوید تیم نگران بود که مدل‌ها راه‌حل‌های حفظ‌شده را از داده‌های عمومی GitHub تکرار کنند، اما مدل‌ها در ابتدا عملکرد ضعیفی داشتند و بعداً به روش‌هایی غیر از بازتولید راه‌حل‌ها بهبود یافتند. س: چرا SWE-bench Verified ایجاد شد؟ الف: جان SWE-bench Verified را که با همکاری تیم آمادگی OpenAI و برچسب‌گذاران انسانی ساخته شده است، به عنوان یک بررسی همسویی توصیف می‌کند که مشخص می‌کند آیا هر کار، آنچه برای شما مهم است را آزمایش می‌کند یا خیر؛ این ابزار گزارش تقسیم‌بندی 500 کار توسط افراد را تولید کرد. س: چرا دسته‌سیم‌های عامل کدگذاری ساده‌تر شده‌اند؟ الف: کارلوس می‌گوید که SWE-agent اولیه به دستورات و محافظت‌های زیادی نیاز داشت تا بتواند مدل‌های چت را در یک ترمینال هدایت کند؛ زیرا مدل‌ها برای این کار آموزش دیده بودند، اغلب کمترین ابزارها بهترین انتخاب بودند. س: چگونه باید از عوامل کدنویسی برای ایجاد یک",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.040818+00:00"
+      "discovered_at": "2026-12-03T08:31:43.040818+00:00",
+      "translated_at": "2026-12-03T08:36:44.639735+00:00"
     },
     "yYdwC786e1A": {
       "video_id": "yYdwC786e1A",
@@ -131,14 +135,15 @@
         "هوش مصنوعی و یادگیری ماشین": 2,
         "کامپیوتر و برنامه نویسی": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "منظره‌های تابع زیان: حوضه‌ها، دره‌های رودخانه و نقاط زین‌مانند | درس 5 دوره CS312 استنفورد با سوهاس کوتا",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه یادگیری عمیق را مرور کنید: https://stanford.io/4zhLWFN چرا می‌توانید میانگین مدل‌های تنظیم‌شده را محاسبه کنید اما نمی‌توانید میانگین دو مدل پیش‌ آموزش‌دیده از ابتدا را محاسبه کنید؟ در این سخنرانی با عنوان Stanford CS312: Deep Learning Alchemy، دانشجوی دکتری، سوهاس کوتا، سه مدل ذهنی از چشم‌انداز تابع زیان را ارائه می‌دهد که شامل حوضه‌های زیان و اتصال حالت‌ها، از سوپ‌های مدل و محاسبات وظیفه گرفته تا زمانی که اجرای پیش‌تمرین قابل میانگین‌گیری می‌شود، و سپس یک دوره فشرده در مورد هسی و روش‌های مرتبه دوم ارائه می‌دهد. کوتا تصویر دره رودخانه را توضیح می‌دهد که چرا کاهش نرخ یادگیری WSD پیشرفت پنهان را آشکار می‌کند، و در پایان به نقاط زین و اینکه چرا گرادیان کاهشی به ندرت در ابعاد بالا گیر می‌کند، می‌پردازد. پاسخ به سؤالات کلیدی در این درس: س: چرا نمی‌توان میانگین وزن‌های دو مدل که به طور جداگانه پیش‌آموزش دیده‌اند را محاسبه کرد؟ A: دو اجرای d8 با مقادیر اولیه 42 و 43 هر کدام به حدود 2.93 افت می‌رسند، اما میانگین وزنی آنها اساساً بی‌معنی است، تقریباً مانند حدس زدن تصادفی، بنابراین در حوزه‌های مختلفی قرار می‌گیرند. کوتا توضیح تقارن جایگشت را تنها تا حدی قانع‌کننده می‌داند، زیرا میانگین‌گیری جفت‌شده همچنان از روش مجموعه‌سازی عقب است. س: مدل‌های ترکیبی چیست و چرا میانگین‌گیری از وزن‌ها برای تنظیم دقیق مؤثر است؟ الف: تنظیمات دقیق همان مدل از پیش آموزش‌دیده در یک حوضه مشترک قرار می‌گیرند، بنابراین میانگین‌گیری از وزن‌های آنها به سمت مرکز آن حرکت می‌کند. سوپ یکنواخت به بهترین مدل منفرد نزدیک است و در خارج از توزیع بهترین عملکرد را دارد؛ سوپ حریصانه بر هر مدل منفرد غلبه می‌کند و وقتی مدل‌ها از هم دورتر باشند، سود افزایش می‌یابد. س: آیا مجموعه‌سازی همان میانگین‌گیری وزنی است؟ <x id=\"1\"/><bx id=\"2\"/>A: خیر.  روش ترکیبی پیش‌بینی‌های میانگین را انجام می‌دهد و تقریباً همیشه حتی برای مدل‌های موجود در حوزه‌های مختلف مفید است، اما برای هر مدل یک پاس رو به جلو هزینه دارد؛ میانگین‌گیری از وزن‌ها یک مدل ایجاد می‌کند و فقط زمانی کار می‌کند که مدل‌ها در یک حوزه مشترک باشند. سؤال: منظره از دست‌رفته دره رودخانه چیست و چگونه W را توضیح می‌دهد؟",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.041025+00:00"
+      "discovered_at": "2026-12-03T08:31:43.041025+00:00",
+      "translated_at": "2026-12-03T08:37:18.679761+00:00"
     },
     "hpkd9OYyrXU": {
       "video_id": "hpkd9OYyrXU",
@@ -161,14 +166,15 @@
         "کامپیوتر و برنامه نویسی": 1,
         "ریاضیات و آمار": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "پیش‌بینی‌های ثابت ابرپارامتر بهینه‌سازی | مرور آزمون CS312 استنفورد تاتسونوری‌هاشیموتو",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه یادگیری عمیق را مرور کنید: https://stanford.io/4zhLWFN با تنظیم نادرست نرخ یادگیری ضربدر کاهش وزن، چقدر ضرر می‌کنید و چه زمانی شتاب دیگر اهمیتی ندارد؟ در این مرور آزمون Stanford CS312: Deep Learning Alchemy، دکتر تاتسونوری‌هاشیموتو، استادیار، آزمایش‌های بهینه‌سازی انجام شده را بررسی می‌کند و نشان می‌دهد که چگونه می‌توان به بسیاری از پاسخ‌ها رسید. او به طور مفصل به مقایسه µP با CompleteP، کاهش کسینوسی و یک قاعده کلی برای نرخ یادگیری و موازنه کاهش وزن، مومنتوم در اندازه‌های دسته کوچک و بزرگ، مقیاس‌بندی نرخ یادگیری Hyperball با عرض، و اینکه چرا مقیاس‌بندی کاهش وزن بهتر از مقیاس‌بندی نرخ یادگیری برای دسته‌های بزرگ است. پاسخ به سؤالات کلیدی در این جلسه: سؤال: µP عمیق در مقابل CompleteP: کدام یک با بلوک‌های پارامتر مشترک بهتر کار می‌کند؟ الف: CompleteP پس از پنج مرحله کمترین میزان افت را داشت. بلوک‌های مشترک کاملاً تراز هستند، بنابراین سهم‌ها به صورت خطی جمع می‌شوند و به مقیاس‌بندی 1/L نیاز دارند که CompleteP آن را فراهم می‌کند، در حالی که عمق µP مقیاس‌بندی جذر رندوم وزن‌ها را تصحیح می‌کند. س: با عدم تنظیم نرخ یادگیری ضربدر کاهش وزن، چقدر ضرر می‌کنید؟ الف: تلفات در امتداد قطر جایی که LR ضربدر WD ثابت است، کمترین مقدار را دارد و در خارج از قطر، جریمه تقریباً درجه دوم است: لگاریتم فاصله محصول از قطر را بگیرید، آن را به توان دو برسانید و در حدود 0.01 ضرب کنید. هاشیموتو از اینکه این قانون تجربی چقدر نزدیک به واقعیت بود، شگفت‌زده شد. سؤال: آیا مومنتوم در حجم‌های کم تولید اهمیت دارد؟ الف: در اندازه دسته 8، تابع زیان نسبت به مومنتوم نسبتاً حساس نیست و حذف آن حدود 0.02 هزینه دارد، در حالی که در اندازه دسته 256 یک افت شدید وجود دارد و حذف مومنتوم حدود 0.25 هزینه دارد که‌هاشیموتو آن را فاجعه‌بار می‌نامد. س: نرخ یادگیری بهینه Hyperball چگونه با عرض مدل مقیاس‌بندی می‌شود؟ A: Hyperball به‌روزرسانی‌ها را بر اساس نرم فروبنیوس وزن نرمال‌سازی می‌کند که مانند 1 بر جذر w عمل می‌کند.",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.041187+00:00"
+      "discovered_at": "2026-12-03T08:31:43.041187+00:00",
+      "translated_at": "2026-12-03T08:37:54.316175+00:00"
     },
     "J61-q-mk9y0": {
       "video_id": "J61-q-mk9y0",
@@ -189,14 +195,15 @@
         "کامپیوتر و برنامه نویسی": 2,
         "هوش مصنوعی و یادگیری ماشین": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "LLM به عنوان قاضی: نحوه نمره‌دهی به عوامل هوش مصنوعی | درس 13 دوره CS329Z استنفورد با جان یانگ",
+      "persian_description": "دوره‌های آنلاین استنفورد در زمینه هوش مصنوعی عاملی را مرور کنید: https://stanford.io/4AIRb2z آیا می‌توانید به یک LLM اعتماد کنید که به عامل هوش مصنوعی شما نمره دهد؟ در این سخنرانی استنفورد CS329Z: مهندسی عامل‌های هوش مصنوعی، جان یانگ سه نوع نمره‌دهنده، نحوه طراحی پرامپت‌های قضاوت‌کننده، سوگیری‌های شناخته‌شده قضاوت‌کننده LLM، مقایسه جفت‌جفتی در مقابل ارزیابی نقطه‌ای و اندازه‌گیری عدم‌تعیین با pass@k در مقابل قبول^k. پاسخ به سؤالات کلیدی در این سخنرانی: سؤال: LLM-as-a-judge چیست؟ الف: یک مدل زبانی جایگزین نمره‌دهندگان انسانی پرهزینه می‌شود و یا یک پاسخ را بر اساس یک معیار یا مرجع نمره‌دهی می‌کند یا دو پاسخ را مقایسه کرده و پاسخ بهتر را انتخاب می‌کند. س: داوران LLM چه سوگیری‌هایی دارند؟ الف: جان سوگیری موقعیت (ترجیح دادن اولین پاسخ نشان داده شده)، سوگیری طول (امتیاز بالاتر به پاسخ‌های طولانی تا زمانی که طول کنترل شود) و ترجیح شخصی (ترجیح دادن خروجی‌های مدل خود توسط داوران) را نام می‌برد. س: آیا ارزیابی LLM به صورت جفتی بهتر است یا نقطه‌ای؟ الف: جان می‌گوید که شواهد روشنی مبنی بر اینکه یک قالب بهتر است ندیده است. هر دو عمدتاً نشان می‌دهند که می‌توان ترجیحات را به اشکال مختلف برای آموزش پایین‌دستی جمع‌آوری کرد. س: تفاوت بین pass@k و pass^k چیست؟ الف: pass@k یک کار را در صورتی حل‌شده می‌داند که هر یک از k اجرای موفقیت‌آمیز باشد، که برای مسائل بسیار دشوار مناسب است. pass^k مستلزم موفقیت هر بار عرضه است، که برای محیط‌هایی مانند خدمات مشتری که در آن قابلیت اطمینان اهمیت دارد، مناسب است. س: محدودیت‌های آزمون‌های واحد برای ارزیابی عوامل هوش مصنوعی چیست؟ الف: تست‌های واحد ارزان، سریع و قطعی هستند، اما وقتی مدل‌ها از آنها عبور می‌کنند، ثابت می‌شوند، در مورد اینکه یک راه‌حل باید چگونه باشد تجویزکننده هستند و ممکن است کل فضای راه‌حل را پوشش ندهند. سؤال: آیا LLM می‌تواند قضاوت کند که آیا مسیر عامل موفق بوده است یا خیر؟ الف: جان گزارش می‌دهد که مدل‌ها به طور پیش‌فرض در تشخیص موفقیت یک عامل از روی مسیر حرکت چندان خوب عمل نمی‌کنند، بنابراین قضاوت مبتنی بر مسیر حرکت نیاز به ... دارد.",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.041414+00:00"
+      "discovered_at": "2026-12-03T08:31:43.041414+00:00",
+      "translated_at": "2026-12-03T08:38:37.275085+00:00"
     },
     "2tprCux3XqY": {
       "video_id": "2tprCux3XqY",
@@ -217,14 +224,15 @@
         "هوش مصنوعی و یادگیری ماشین": 1,
         "ریاضیات و آمار": 1
       },
-      "translation_status": "pending",
-      "persian_title": null,
-      "persian_description": null,
+      "translation_status": "completed",
+      "persian_title": "به راست بکشید، به چپ بکشید: نوع I در مقابل توضیح خطاهای نوع دوم توسط کریستین ساینانی و رجینا نوزو",
+      "persian_description": "یک مطالعه نتیجه خود را «از نظر آماری معنادار» می‌نامد یا یک داشبورد روندی را نشان می‌دهد. از کجا می‌دانید که واقعی است و هشدار کاذب نیست؟ در این کلیپ، کریستین ساینانی و رجینا نوزو از دانشگاه استنفورد، خطاهای نوع اول و نوع دوم در آزمون فرضیه را با تشبیه به یک اپلیکیشن دوستیابی توضیح می‌دهند: مثبت کاذب یعنی کشیدن انگشت به سمت راست روی فردی که قرار است با او قرار بگذارید اما در نهایت معلوم می‌شود که فرد مناسبی نیست، و منفی کاذب یعنی کشیدن انگشت به سمت چپ روی فردی که می‌توانست جفت روحی شما باشد. در کتاب «رمزگشایی داده‌ها: رویکردی مدرن برای درک آمار»، با استفاده از مطالعات موردی واقعی و توضیحات ساده به جای فرمول‌ها، یاد خواهید گرفت که منشأ داده‌ها را زیر سؤال ببرید، سوگیری و خطا را تشخیص دهید و ارزیابی کنید که آیا یک نتیجه‌گیری آماری قابل قبول است یا خیر. ثبت‌نام اکنون باز است! رمزگشایی داده‌ها: رویکردی مدرن برای درک آمار (SOM-XCHE0033) 🔗https://stanford.io/som-xche0033 ترم زمستانی کارشناسی ارشد 🔗https://stanford.io/Winter-2026 پاسخ به سؤالات کلیدی در این ویدئو: سؤال: خطای نوع I در آمار چیست؟ الف: نوزو آن را یک مثبت کاذب توصیف می‌کند: وقتی نباید فرضیه صفر را رد کنید، آن را رد می‌کنید، نتیجه می‌گیرید که تأثیری وجود دارد و آن را منتشر می‌کنید، اما در واقع اشتباه می‌کنید. س: خطای نوع II چیست؟ الف: منفی کاذب. یک اثر واقعی در داده‌های شما وجود دارد، اما شما نمی‌توانید آن را پیدا کنید زیرا به نتیجه‌ای از نظر آماری معنادار نمی‌رسید. س: چگونه یک اپلیکشن دوستیابی می‌تواند به شما کمک کند خطاهای نوع I و نوع II را به خاطر بسپارید؟ الف: خطای نوع اول مانند این است که به راست سوایپ کنید و به قرار ملاقاتی بروید که معلوم می‌شود یک شکست است. خطای نوع II مانند کشیدن انگشت به چپ روی کسی است که جفت روحی شما بوده است، بنابراین هرگز با هم ملاقات نمی‌کنید. درباره سخنرانان: کریستین ساینانی استاد دانشگاه استنفورد و نویسنده در زمینه سلامت و علوم است. او دارای مدرک کارشناسی ارشد در رشته آمار و دکترای اپیدمیولوژی از دانشگاه استنفورد است و در استنفورد آمار و نگارش تدریس کرده است.",
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.041573+00:00"
+      "discovered_at": "2026-12-03T08:31:43.041573+00:00",
+      "translated_at": "2026-12-03T08:39:15.567143+00:00"
     },
     "bZCbIoeY1fQ": {
       "video_id": "bZCbIoeY1fQ",
@@ -248,13 +256,14 @@
         "ریاضیات و آمار": 1
       },
       "translation_status": "pending",
-      "persian_title": null,
+      "persian_title": "µP و Muon: مقیاس‌بندی بهینه‌سازها تا عرض بی‌نهایت | درس 4 دوره CS312 استنفورد با تاتسونوری‌هاشیموتو",
       "persian_description": null,
       "summary_status": "pending",
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.041766+00:00"
+      "discovered_at": "2026-12-03T08:31:43.041766+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "aDHf1r6ZZRA": {
       "video_id": "aDHf1r6ZZRA",
@@ -282,7 +291,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.042016+00:00"
+      "discovered_at": "2026-12-03T08:31:43.042016+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "wdjnAOrS7f8": {
       "video_id": "wdjnAOrS7f8",
@@ -312,7 +322,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.042205+00:00"
+      "discovered_at": "2026-12-03T08:31:43.042205+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "_iVIugwpiUI": {
       "video_id": "_iVIugwpiUI",
@@ -340,7 +351,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.042442+00:00"
+      "discovered_at": "2026-12-03T08:31:43.042442+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "GaUI0MqNx-Q": {
       "video_id": "GaUI0MqNx-Q",
@@ -368,7 +380,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.042618+00:00"
+      "discovered_at": "2026-12-03T08:31:43.042618+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "y2cwbmOy12U": {
       "video_id": "y2cwbmOy12U",
@@ -396,7 +409,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.042837+00:00"
+      "discovered_at": "2026-12-03T08:31:43.042837+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "HbgZFwWj4vY": {
       "video_id": "HbgZFwWj4vY",
@@ -426,7 +440,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.043073+00:00"
+      "discovered_at": "2026-12-03T08:31:43.043073+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "FLadXppbuE0": {
       "video_id": "FLadXppbuE0",
@@ -449,7 +464,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.558632+00:00"
+      "discovered_at": "2026-12-03T08:31:43.558632+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "uqFwmaLoQcw": {
       "video_id": "uqFwmaLoQcw",
@@ -479,7 +495,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.558935+00:00"
+      "discovered_at": "2026-12-03T08:31:43.558935+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "QMt6FEuXz0s": {
       "video_id": "QMt6FEuXz0s",
@@ -500,7 +517,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.558963+00:00"
+      "discovered_at": "2026-12-03T08:31:43.558963+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "8hiGWBQ94WU": {
       "video_id": "8hiGWBQ94WU",
@@ -526,7 +544,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559037+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559037+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "MUn9aT8lOXA": {
       "video_id": "MUn9aT8lOXA",
@@ -549,7 +568,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559107+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559107+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "08v3PPgmL0E": {
       "video_id": "08v3PPgmL0E",
@@ -575,7 +595,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559182+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559182+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "FnNwGxlrt3U": {
       "video_id": "FnNwGxlrt3U",
@@ -598,7 +619,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559255+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559255+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "6q0qeDNrz6g": {
       "video_id": "6q0qeDNrz6g",
@@ -621,7 +643,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559329+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559329+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "ApjChL4yFZs": {
       "video_id": "ApjChL4yFZs",
@@ -644,7 +667,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559396+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559396+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "VIZJyt0eeBA": {
       "video_id": "VIZJyt0eeBA",
@@ -667,7 +691,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559458+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559458+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "5cwOeOKrA4A": {
       "video_id": "5cwOeOKrA4A",
@@ -693,7 +718,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559528+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559528+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "nrVaAz9KCms": {
       "video_id": "nrVaAz9KCms",
@@ -716,7 +742,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559597+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559597+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "wiLU4MMAS04": {
       "video_id": "wiLU4MMAS04",
@@ -739,7 +766,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559665+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559665+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "17hvcCboukw": {
       "video_id": "17hvcCboukw",
@@ -762,7 +790,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559748+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559748+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "5ZgnEiA4oj0": {
       "video_id": "5ZgnEiA4oj0",
@@ -785,7 +814,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.559817+00:00"
+      "discovered_at": "2026-12-03T08:31:43.559817+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "z154n4aT5bw": {
       "video_id": "z154n4aT5bw",
@@ -808,7 +838,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.597481+00:00"
+      "discovered_at": "2026-12-03T08:31:43.597481+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "RftbME3RVM4": {
       "video_id": "RftbME3RVM4",
@@ -831,7 +862,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.597633+00:00"
+      "discovered_at": "2026-12-03T08:31:43.597633+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "j04HOCQgRrA": {
       "video_id": "j04HOCQgRrA",
@@ -854,7 +886,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.597731+00:00"
+      "discovered_at": "2026-12-03T08:31:43.597731+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "sJf0dOU2JJs": {
       "video_id": "sJf0dOU2JJs",
@@ -880,7 +913,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.597788+00:00"
+      "discovered_at": "2026-12-03T08:31:43.597788+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "A4mVHSblhXM": {
       "video_id": "A4mVHSblhXM",
@@ -903,7 +937,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.597901+00:00"
+      "discovered_at": "2026-12-03T08:31:43.597901+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "iR4Cy-RURbo": {
       "video_id": "iR4Cy-RURbo",
@@ -926,7 +961,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598006+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598006+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "8zo0sFIhTPI": {
       "video_id": "8zo0sFIhTPI",
@@ -947,7 +983,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598125+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598125+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "_iTbNy5aOR0": {
       "video_id": "_iTbNy5aOR0",
@@ -973,7 +1010,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598225+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598225+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "51rbs_HA3m4": {
       "video_id": "51rbs_HA3m4",
@@ -999,7 +1037,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598359+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598359+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "OX9-zSfT4xI": {
       "video_id": "OX9-zSfT4xI",
@@ -1022,7 +1061,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598457+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598457+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "h4tHDFCPmQE": {
       "video_id": "h4tHDFCPmQE",
@@ -1045,7 +1085,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598548+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598548+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "IYVqarjWO2g": {
       "video_id": "IYVqarjWO2g",
@@ -1073,7 +1114,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598647+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598647+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "hWQjNS8iP7M": {
       "video_id": "hWQjNS8iP7M",
@@ -1096,7 +1138,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598695+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598695+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "Y6npte_lEKU": {
       "video_id": "Y6npte_lEKU",
@@ -1117,7 +1160,8 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598816+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598816+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     },
     "4LINhsEZEDI": {
       "video_id": "4LINhsEZEDI",
@@ -1143,34 +1187,35 @@
       "persian_summary": null,
       "permission_status": "not_checked",
       "status": "discovered",
-      "discovered_at": "2026-12-03T08:31:43.598936+00:00"
+      "discovered_at": "2026-12-03T08:31:43.598936+00:00",
+      "translation_error": "HTTP Error 429: Too Many Requests"
     }
   },
   "channels": {
     "stanford": {
       "name": "Stanford Online",
       "channel_id": "UCBa5G_ESCn8Yd4vw5U-gIcg",
-      "last_check": "2026-12-03T08:31:43.043077+00:00",
+      "last_check": "2026-12-03T08:34:55.881900+00:00",
       "videos_found": 15,
-      "new_videos": 15,
+      "new_videos": 0,
       "status": "success"
     },
     "mit": {
       "name": "MIT OpenCourseWare",
       "channel_id": "UCEBb1b_L6zDS3xTUrIALZOw",
-      "last_check": "2026-12-03T08:31:43.559821+00:00",
+      "last_check": "2026-12-03T08:34:55.975982+00:00",
       "videos_found": 15,
-      "new_videos": 15,
+      "new_videos": 0,
       "status": "success"
     },
     "ibm": {
       "name": "IBM Technology",
       "channel_id": "UCKWaEZ-_VweaEx1j62do_vQ",
-      "last_check": "2026-12-03T08:31:43.598940+00:00",
+      "last_check": "2026-12-03T08:34:56.009289+00:00",
       "videos_found": 15,
-      "new_videos": 15,
+      "new_videos": 0,
       "status": "success"
     }
   },
-  "last_update": "2026-12-03T08:31:43.599039+00:00"
+  "last_update": "2026-12-03T08:43:53.707699+00:00"
 }
