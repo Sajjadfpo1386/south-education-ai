@@ -12,25 +12,32 @@ from modules.title_normalizer import normalize_videos
 
 # =====================================================
 # SOUTH EDUCATION AI
-# VERSION 5.13
+# VERSION 6.0
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
-VERSION = "5.13"
+VERSION = "6.0"
 
 DATA_DIR = getattr(config, "DATA_DIR", "data")
+
 VIDEO_DATABASE = getattr(
     config, "VIDEO_DATABASE", "data/videos.json"
 )
+
 ARTICLE_DATABASE = getattr(
     config, "ARTICLE_DATABASE", "data/articles.json"
 )
+
 ARCHIVE_DATABASE = getattr(
     config, "ARCHIVE_DATABASE", "data/archive.json"
 )
+
 LOG_FILE = getattr(
     config, "LOG_FILE", "data/system.log"
 )
+
+SUBTITLE_DIR = "data/subtitles"
+ORIGINAL_SUBTITLE_DIR = "data/subtitles/original"
 
 
 # =====================================================
@@ -38,6 +45,8 @@ LOG_FILE = getattr(
 # =====================================================
 
 os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(SUBTITLE_DIR, exist_ok=True)
+os.makedirs(ORIGINAL_SUBTITLE_DIR, exist_ok=True)
 
 logging.basicConfig(
     level=getattr(
@@ -81,21 +90,34 @@ def load_json(path, default=None):
         return default
 
     try:
-        with open(path, "r", encoding="utf-8") as file:
-            data = json.load(file)
 
-        return data
+        with open(
+            path,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            return json.load(file)
 
     except json.JSONDecodeError:
+
         logger.error(
-            "Invalid JSON file: %s. Original file preserved.",
+            "Invalid JSON file: %s",
             path
         )
-        return default
+
+        raise ValueError(
+            f"Database JSON is corrupted: {path}"
+        )
 
     except Exception:
-        logger.exception("Could not load %s", path)
-        return default
+
+        logger.exception(
+            "Could not load %s",
+            path
+        )
+
+        raise
 
 
 def save_json(path, data):
@@ -120,23 +142,38 @@ def save_json(path, data):
             indent=2
         )
 
-    os.replace(temporary_path, path)
+    os.replace(
+        temporary_path,
+        path
+    )
 
-    logger.info("Saved: %s", path)
+    logger.info(
+        "Saved: %s",
+        path
+    )
 
 
 def load_videos():
-    videos = load_json(VIDEO_DATABASE, [])
+
+    videos = load_json(
+        VIDEO_DATABASE,
+        []
+    )
 
     if not isinstance(videos, list):
-        logger.error("Video database must be a list.")
-        return []
+
+        raise ValueError(
+            "Video database must be a list."
+        )
 
     return videos
 
 
 def save_videos(videos):
-    save_json(VIDEO_DATABASE, videos)
+    save_json(
+        VIDEO_DATABASE,
+        videos
+    )
 
 
 # =====================================================
@@ -156,6 +193,8 @@ def health_check():
         "modules/content_creator.py",
         "modules/archive_manager.py",
         "modules/title_normalizer.py",
+        "modules/subtitle_generator.py",
+        "modules/transcript_downloader.py",
     ]
 
     missing = []
@@ -168,6 +207,7 @@ def health_check():
     if missing:
 
         for file_path in missing:
+
             logger.error(
                 "Missing required file: %s",
                 file_path
@@ -177,7 +217,9 @@ def health_check():
             "Required project files are missing."
         )
 
-    logger.info("Health check successful.")
+    logger.info(
+        "Health check successful."
+    )
 
 
 # =====================================================
@@ -187,6 +229,7 @@ def health_check():
 def load_module(module_name):
 
     try:
+
         module = importlib.import_module(
             module_name
         )
@@ -234,6 +277,7 @@ def run_video_module(
         )
 
         if callable(candidate):
+
             function = candidate
             break
 
@@ -275,7 +319,9 @@ def run_video_module(
 
 def collect_videos():
 
-    logger.info("Starting collection...")
+    logger.info(
+        "Starting collection..."
+    )
 
     collector = load_module(
         "modules.collector"
@@ -303,20 +349,25 @@ def collect_videos():
         result = collect_function()
 
         if isinstance(result, list):
+
             logger.info(
                 "Collector returned %s records.",
                 len(result)
             )
 
-        logger.info("Collection completed.")
+        logger.info(
+            "Collection completed."
+        )
 
     except Exception:
 
-        logger.exception("Collection failed.")
+        logger.exception(
+            "Collection failed."
+        )
 
 
 # =====================================================
-# مرحله دوم: ترجمه
+# مرحله دوم: ترجمه عنوان و توضیحات
 # =====================================================
 
 def run_translation(videos):
@@ -326,10 +377,16 @@ def run_translation(videos):
         "AUTOMATIC_TRANSLATION",
         True
     ):
-        logger.info("Automatic translation disabled.")
+
+        logger.info(
+            "Automatic translation disabled."
+        )
+
         return videos
 
-    logger.info("Starting translation...")
+    logger.info(
+        "Starting translation..."
+    )
 
     try:
 
@@ -337,11 +394,15 @@ def run_translation(videos):
 
         save_videos(videos)
 
-        logger.info("Translation completed.")
+        logger.info(
+            "Translation completed."
+        )
 
     except Exception:
 
-        logger.exception("Translation process failed.")
+        logger.exception(
+            "Translation process failed."
+        )
 
     return videos
 
@@ -376,7 +437,207 @@ def run_title_normalization(videos):
 
 
 # =====================================================
-# مرحله چهارم: دسته‌بندی
+# مرحله چهارم: دریافت زیرنویس انگلیسی
+# =====================================================
+
+def run_transcript_download(videos):
+
+    logger.info(
+        "Starting transcript download..."
+    )
+
+    downloader = load_module(
+        "modules.transcript_downloader"
+    )
+
+    if downloader is None:
+        return videos
+
+    download_function = getattr(
+        downloader,
+        "download_pending_transcripts",
+        None
+    )
+
+    if not callable(download_function):
+
+        logger.error(
+            "Transcript downloader function not found."
+        )
+
+        return videos
+
+    try:
+
+        videos = download_function(videos)
+
+        save_videos(videos)
+
+        completed = sum(
+            1 for video in videos
+            if video.get(
+                "subtitle_download_status"
+            ) == "completed"
+        )
+
+        logger.info(
+            "Transcript download completed. Available: %s",
+            completed
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Transcript download process failed."
+        )
+
+    return videos
+
+
+# =====================================================
+# مرحله پنجم: ترجمه زیرنویس به فارسی
+# =====================================================
+
+def run_subtitle_translation(videos):
+
+    logger.info(
+        "Starting Persian subtitle translation..."
+    )
+
+    subtitle_module = load_module(
+        "modules.subtitle_generator"
+    )
+
+    if subtitle_module is None:
+        return videos
+
+    process_function = getattr(
+        subtitle_module,
+        "process_video_subtitle",
+        None
+    )
+
+    if not callable(process_function):
+
+        logger.error(
+            "Subtitle processing function not found."
+        )
+
+        return videos
+
+    processed = 0
+    failed = 0
+
+    for video in videos:
+
+        if video.get(
+            "subtitle_download_status"
+        ) != "completed":
+
+            continue
+
+        video_id = video.get("id")
+
+        original_path = video.get(
+            "original_subtitle_path"
+        )
+
+        if not video_id or not original_path:
+            continue
+
+        output_path = os.path.join(
+            SUBTITLE_DIR,
+            f"{video_id}.fa.srt"
+        )
+
+        # جلوگیری از ترجمه مجدد فایل کامل‌شده
+        if (
+            video.get("subtitle_translation_status")
+            == "completed"
+            and os.path.exists(output_path)
+        ):
+            continue
+
+        if not os.path.exists(original_path):
+
+            video["subtitle_translation_status"] = "failed"
+
+            video["subtitle_translation_error"] = (
+                "Original subtitle file not found."
+            )
+
+            failed += 1
+            continue
+
+        try:
+
+            result = process_function(
+                video_id,
+                original_path
+            )
+
+            if (
+                result
+                and result.get("status") == "completed"
+                and os.path.exists(output_path)
+            ):
+
+                video["subtitle_translation_status"] = (
+                    "completed"
+                )
+
+                video["subtitle_status"] = "completed"
+
+                video["persian_subtitle_path"] = (
+                    output_path
+                )
+
+                video["subtitle_translation_error"] = None
+
+                video["subtitle_count"] = result.get(
+                    "subtitle_count",
+                    0
+                )
+
+                video["subtitle_version"] = VERSION
+
+                processed += 1
+
+            else:
+
+                raise RuntimeError(
+                    "Subtitle output was not created."
+                )
+
+        except Exception as error:
+
+            video["subtitle_translation_status"] = (
+                "failed"
+            )
+
+            video["subtitle_translation_error"] = str(error)
+
+            failed += 1
+
+            logger.exception(
+                "Subtitle translation failed for %s",
+                video_id
+            )
+
+        # ذخیره پس از هر ویدئو
+        save_videos(videos)
+
+    logger.info(
+        "Subtitle translation finished. Successful: %s | Failed: %s",
+        processed,
+        failed
+    )
+
+    return videos
+
+
+# =====================================================
+# مرحله ششم: دسته‌بندی
 # =====================================================
 
 def run_classification(videos):
@@ -388,7 +649,9 @@ def run_classification(videos):
     ):
         return videos
 
-    logger.info("Starting classification...")
+    logger.info(
+        "Starting classification..."
+    )
 
     classifier = load_module(
         "modules.classifier"
@@ -396,7 +659,10 @@ def run_classification(videos):
 
     for video in videos:
 
-        if video.get("classification_status") == "completed":
+        if video.get(
+            "classification_status"
+        ) == "completed":
+
             continue
 
         video = run_video_module(
@@ -411,17 +677,22 @@ def run_classification(videos):
         )
 
         if video.get("category"):
-            video["classification_status"] = "completed"
+
+            video["classification_status"] = (
+                "completed"
+            )
 
     save_videos(videos)
 
-    logger.info("Classification completed.")
+    logger.info(
+        "Classification completed."
+    )
 
     return videos
 
 
 # =====================================================
-# مرحله پنجم: خلاصه‌سازی
+# مرحله هفتم: خلاصه‌سازی
 # =====================================================
 
 def run_summarization(videos):
@@ -433,7 +704,9 @@ def run_summarization(videos):
     ):
         return videos
 
-    logger.info("Starting summarization...")
+    logger.info(
+        "Starting summarization..."
+    )
 
     summarizer = load_module(
         "modules.summarizer"
@@ -441,10 +714,21 @@ def run_summarization(videos):
 
     for video in videos:
 
-        if video.get("summary_status") == "completed":
+        if video.get(
+            "summary_status"
+        ) == "completed":
+
             continue
 
-        if not video.get("persian_description"):
+        if not video.get(
+            "persian_description"
+        ):
+            continue
+
+        if video.get(
+            "description_translation_status"
+        ) == "failed":
+
             continue
 
         video = run_video_module(
@@ -459,17 +743,22 @@ def run_summarization(videos):
         )
 
         if video.get("summary"):
-            video["summary_status"] = "completed"
+
+            video["summary_status"] = (
+                "completed"
+            )
 
     save_videos(videos)
 
-    logger.info("Summarization completed.")
+    logger.info(
+        "Summarization completed."
+    )
 
     return videos
 
 
 # =====================================================
-# مرحله ششم: بررسی مجوز
+# مرحله هشتم: بررسی مجوز
 # =====================================================
 
 def run_license_check(videos):
@@ -481,7 +770,9 @@ def run_license_check(videos):
     ):
         return videos
 
-    logger.info("Starting license checks...")
+    logger.info(
+        "Starting license checks..."
+    )
 
     license_module = load_module(
         "modules.license_checker"
@@ -489,7 +780,6 @@ def run_license_check(videos):
 
     for video in videos:
 
-        # وضعیت بررسی دستی نباید بازنویسی شود.
         if video.get("permission_status") in (
             "approved",
             "rejected"
@@ -507,24 +797,28 @@ def run_license_check(videos):
             video
         )
 
-        if not video.get("permission_status"):
-            video["permission_status"] = "needs_review"
-
-        if video.get("permission_status") not in (
+        if video.get(
+            "permission_status"
+        ) not in (
             "approved",
             "rejected"
         ):
-            video["permission_status"] = "needs_review"
+
+            video["permission_status"] = (
+                "needs_review"
+            )
 
     save_videos(videos)
 
-    logger.info("License checks completed.")
+    logger.info(
+        "License checks completed."
+    )
 
     return videos
 
 
 # =====================================================
-# مرحله هفتم: تولید محتوای آموزشی
+# مرحله نهم: تولید محتوای آموزشی
 # =====================================================
 
 def run_content_creation(videos):
@@ -546,7 +840,10 @@ def run_content_creation(videos):
 
     for video in videos:
 
-        if video.get("content_creation_status") == "completed":
+        if video.get(
+            "content_creation_status"
+        ) == "completed":
+
             continue
 
         if not video.get("persian_title"):
@@ -567,7 +864,10 @@ def run_content_creation(videos):
             video.get("educational_content")
             or video.get("content_draft")
         ):
-            video["content_creation_status"] = "completed"
+
+            video["content_creation_status"] = (
+                "completed"
+            )
 
     save_videos(videos)
 
@@ -579,7 +879,7 @@ def run_content_creation(videos):
 
 
 # =====================================================
-# مرحله هشتم: آرشیو
+# مرحله دهم: آرشیو
 # =====================================================
 
 def run_archiving(videos):
@@ -591,7 +891,9 @@ def run_archiving(videos):
     ):
         return
 
-    logger.info("Starting archive process...")
+    logger.info(
+        "Starting archive process..."
+    )
 
     archive = load_json(
         ARCHIVE_DATABASE,
@@ -599,9 +901,11 @@ def run_archiving(videos):
     )
 
     if not isinstance(archive, list):
+
         logger.error(
-            "Archive database is not a list. Archiving skipped."
+            "Archive database is not a list."
         )
+
         return
 
     existing_ids = {
@@ -620,16 +924,35 @@ def run_archiving(videos):
             continue
 
         archive.append({
+
             "id": video_id,
+
             "title": video.get("title"),
-            "persian_title": video.get("persian_title"),
+
+            "persian_title": video.get(
+                "persian_title"
+            ),
+
             "source": video.get("source"),
+
             "url": video.get("url"),
+
             "category": video.get("category"),
+
+            "subtitle_status": video.get(
+                "subtitle_translation_status"
+            ),
+
+            "persian_subtitle_path": video.get(
+                "persian_subtitle_path"
+            ),
+
             "archived_at": current_time(),
+
         })
 
         existing_ids.add(video_id)
+
         added += 1
 
     save_json(
@@ -666,38 +989,81 @@ def print_report(videos):
         if video.get("summary_status") == "completed"
     )
 
+    subtitles_downloaded = sum(
+        1 for video in videos
+        if video.get("subtitle_download_status") == "completed"
+    )
+
+    subtitles_translated = sum(
+        1 for video in videos
+        if video.get("subtitle_translation_status") == "completed"
+    )
+
+    subtitles_failed = sum(
+        1 for video in videos
+        if video.get("subtitle_translation_status") == "failed"
+    )
+
     needs_review = sum(
         1 for video in videos
         if video.get("permission_status") == "needs_review"
     )
 
-    subtitles_waiting = sum(
-        1 for video in videos
-        if video.get("subtitle_status") == "waiting_for_transcript"
-    )
+    logger.info("=" * 55)
 
-    not_published = sum(
-        1 for video in videos
-        if video.get("publishing_status") == "not_published"
+    logger.info(
+        "%s | VERSION %s",
+        PROJECT_NAME,
+        VERSION
     )
 
     logger.info("=" * 55)
-    logger.info("%s | VERSION %s", PROJECT_NAME, VERSION)
-    logger.info("=" * 55)
 
-    logger.info("Total videos: %s", total)
-    logger.info("Translated: %s", translated)
-    logger.info("Classified: %s", classified)
-    logger.info("Summarized: %s", summarized)
-    logger.info("Permission review required: %s", needs_review)
-    logger.info("Subtitles waiting for transcript: %s", subtitles_waiting)
-    logger.info("Not published: %s", not_published)
+    logger.info(
+        "Total videos: %s",
+        total
+    )
+
+    logger.info(
+        "Translated videos: %s",
+        translated
+    )
+
+    logger.info(
+        "Classified videos: %s",
+        classified
+    )
+
+    logger.info(
+        "Summarized videos: %s",
+        summarized
+    )
+
+    logger.info(
+        "Original subtitles downloaded: %s",
+        subtitles_downloaded
+    )
+
+    logger.info(
+        "Persian subtitles completed: %s",
+        subtitles_translated
+    )
+
+    logger.info(
+        "Persian subtitle failures: %s",
+        subtitles_failed
+    )
+
+    logger.info(
+        "Permission review required: %s",
+        needs_review
+    )
 
     logger.info("=" * 55)
 
 
 # =====================================================
-# اجرای اصلی سیستم
+# اجرای اصلی
 # =====================================================
 
 def main():
@@ -705,8 +1071,17 @@ def main():
     start_time = datetime.now(timezone.utc)
 
     logger.info("=" * 55)
-    logger.info("Starting %s", PROJECT_NAME)
-    logger.info("Version: %s", VERSION)
+
+    logger.info(
+        "Starting %s",
+        PROJECT_NAME
+    )
+
+    logger.info(
+        "Version: %s",
+        VERSION
+    )
+
     logger.info("=" * 55)
 
     health_check()
@@ -722,31 +1097,37 @@ def main():
         len(videos)
     )
 
-    # 3. ترجمه
+    # 3. ترجمه عنوان و توضیحات
     videos = run_translation(videos)
 
     # 4. اصلاح عنوان فارسی
     videos = run_title_normalization(videos)
 
-    # 5. دسته‌بندی
+    # 5. دریافت زیرنویس انگلیسی
+    videos = run_transcript_download(videos)
+
+    # 6. ترجمه زیرنویس فارسی
+    videos = run_subtitle_translation(videos)
+
+    # 7. دسته‌بندی
     videos = run_classification(videos)
 
-    # 6. خلاصه‌سازی
+    # 8. خلاصه‌سازی
     videos = run_summarization(videos)
 
-    # 7. بررسی مجوز
+    # 9. بررسی مجوز
     videos = run_license_check(videos)
 
-    # 8. تولید محتوای آموزشی
+    # 10. تولید محتوای آموزشی
     videos = run_content_creation(videos)
 
-    # 9. ذخیره نهایی
+    # 11. ذخیره نهایی
     save_videos(videos)
 
-    # 10. آرشیو
+    # 12. آرشیو
     run_archiving(videos)
 
-    # 11. گزارش
+    # 13. گزارش
     print_report(videos)
 
     duration = (
@@ -754,7 +1135,7 @@ def main():
     ).total_seconds()
 
     logger.info(
-        "Execution completed successfully in %.2f seconds.",
+        "Execution completed in %.2f seconds.",
         duration
     )
 
@@ -766,6 +1147,7 @@ def main():
 if __name__ == "__main__":
 
     try:
+
         main()
 
     except Exception:
