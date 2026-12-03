@@ -1,37 +1,44 @@
 ```python
+# =====================================================
+# SOUTH EDUCATION AI
+# TRANSLATOR MODULE
+# VERSION 5.11
+# =====================================================
+
 import re
 import time
 import logging
 import requests
 
 from config import (
-    VIDEO_DATABASE,
     MAX_TRANSLATIONS_PER_RUN,
     TRANSLATION_TIMEOUT,
-    LANGUAGE_SOURCE,
-    LANGUAGE_TARGET
+    SOURCE_LANGUAGE,
+    TARGET_LANGUAGE,
+    RETRY_COUNT,
+    RETRY_DELAY
 )
+
 
 logger = logging.getLogger(__name__)
 
 GOOGLE_URL = "https://translate.googleapis.com/translate_a/single"
+
 MYMEMORY_URL = "https://api.mymemory.translated.net/get"
+
+CHUNK_SIZE = 350
+
+REQUEST_DELAY = 1.5
 
 SESSION = requests.Session()
 
 SESSION.headers.update({
-    "User-Agent": "SouthEducationAI/5.10"
+    "User-Agent": "SouthEducationAI/5.11"
 })
-
-REQUEST_DELAY = 1.5
-MAX_RETRIES = 2
-CHUNK_SIZE = 350
-
-PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
 
 
 # =====================================================
-# واژه‌نامه تخصصی
+# GLOSSARY
 # =====================================================
 
 GLOSSARY = {
@@ -74,33 +81,50 @@ GLOSSARY = {
 
 
 # =====================================================
-# ابزارهای عمومی
+# PERSIAN DETECTION
 # =====================================================
 
+PERSIAN_PATTERN = re.compile(
+    r"[\u0600-\u06FF]"
+)
+
+
 def contains_persian(text):
-    return bool(PERSIAN_RE.search(str(text or "")))
+
+    return bool(
+        PERSIAN_PATTERN.search(
+            str(text or "")
+        )
+    )
 
 
 def is_valid_translation(original, translated):
-    if not translated or not translated.strip():
+
+    if not translated:
+        return False
+
+    translated = translated.strip()
+
+    if not translated:
         return False
 
     if contains_persian(translated):
         return True
 
-    # متن‌های کوتاه یا نام‌های تخصصی ممکن است ترجمه نشوند.
-    if original and original.strip() == translated.strip():
+    if original.strip() == translated:
         return True
 
     return False
 
 
+# =====================================================
+# TEXT PROTECTION
+# =====================================================
+
 def protect_text(text):
-    """
-    محافظت از لینک‌ها، زمان‌ها و واژه‌های تخصصی.
-    """
 
     protected = {}
+
     result = str(text or "")
 
     patterns = [
@@ -110,44 +134,70 @@ def protect_text(text):
     ]
 
     def replace_match(match):
-        key = f"SOUTHPLACEHOLDER{len(protected)}END"
+
+        key = (
+            f"SOUTHPLACEHOLDER"
+            f"{len(protected)}END"
+        )
+
         protected[key] = match.group(0)
+
         return key
 
     for pattern in patterns:
-        result = re.sub(pattern, replace_match, result)
+
+        result = re.sub(
+            pattern,
+            replace_match,
+            result
+        )
 
     for english, persian in sorted(
         GLOSSARY.items(),
         key=lambda item: len(item[0]),
         reverse=True
     ):
+
         pattern = re.compile(
             re.escape(english),
             re.IGNORECASE
         )
 
         def glossary_replace(match):
-            key = f"SOUTHPLACEHOLDER{len(protected)}END"
+
+            key = (
+                f"SOUTHPLACEHOLDER"
+                f"{len(protected)}END"
+            )
+
             protected[key] = persian
+
             return key
 
-        result = pattern.sub(glossary_replace, result)
+        result = pattern.sub(
+            glossary_replace,
+            result
+        )
 
     return result, protected
 
 
 def restore_text(text, protected):
+
     result = str(text or "")
 
     for key, value in protected.items():
-        result = result.replace(key, value)
+
+        result = result.replace(
+            key,
+            value
+        )
 
     return result
 
 
 # =====================================================
-# تقسیم متن به بخش‌های کوچک
+# TEXT SPLITTER
 # =====================================================
 
 def split_text(text, max_length=CHUNK_SIZE):
@@ -160,9 +210,13 @@ def split_text(text, max_length=CHUNK_SIZE):
     if len(text) <= max_length:
         return [text]
 
-    sentences = re.split(r"(?<=[.!?؟])\s+", text)
+    sentences = re.split(
+        r"(?<=[.!?؟])\s+",
+        text
+    )
 
     chunks = []
+
     current = ""
 
     for sentence in sentences:
@@ -175,12 +229,21 @@ def split_text(text, max_length=CHUNK_SIZE):
         if len(sentence) > max_length:
 
             if current:
+
                 chunks.append(current)
+
                 current = ""
 
-            for i in range(0, len(sentence), max_length):
+            for index in range(
+                0,
+                len(sentence),
+                max_length
+            ):
+
                 chunks.append(
-                    sentence[i:i + max_length]
+                    sentence[
+                        index:index + max_length
+                    ]
                 )
 
             continue
@@ -190,8 +253,11 @@ def split_text(text, max_length=CHUNK_SIZE):
         ).strip()
 
         if len(candidate) <= max_length:
+
             current = candidate
+
         else:
+
             if current:
                 chunks.append(current)
 
@@ -204,16 +270,21 @@ def split_text(text, max_length=CHUNK_SIZE):
 
 
 # =====================================================
-# موتور اول: Google Translate
+# GOOGLE TRANSLATOR
 # =====================================================
 
 def translate_google(text):
 
     params = {
+
         "client": "gtx",
-        "sl": LANGUAGE_SOURCE,
-        "tl": LANGUAGE_TARGET,
+
+        "sl": SOURCE_LANGUAGE,
+
+        "tl": TARGET_LANGUAGE,
+
         "dt": "t",
+
         "q": text
     }
 
@@ -233,24 +304,30 @@ def translate_google(text):
         if part and part[0]
     )
 
-    if not is_valid_translation(text, translated):
+    if not is_valid_translation(
+        text,
+        translated
+    ):
+
         raise ValueError(
-            "Google returned an invalid translation."
+            "Google translation validation failed."
         )
 
     return translated.strip()
 
 
 # =====================================================
-# موتور دوم: MyMemory
+# MYMEMORY TRANSLATOR
 # =====================================================
 
 def translate_mymemory(text):
 
     params = {
+
         "q": text,
+
         "langpair": (
-            f"{LANGUAGE_SOURCE}|{LANGUAGE_TARGET}"
+            f"{SOURCE_LANGUAGE}|{TARGET_LANGUAGE}"
         )
     }
 
@@ -265,6 +342,7 @@ def translate_mymemory(text):
     data = response.json()
 
     if data.get("responseStatus") != 200:
+
         raise ValueError(
             data.get(
                 "responseDetails",
@@ -277,16 +355,20 @@ def translate_mymemory(text):
         .get("translatedText", "")
     )
 
-    if not is_valid_translation(text, translated):
+    if not is_valid_translation(
+        text,
+        translated
+    ):
+
         raise ValueError(
-            "MyMemory returned an invalid translation."
+            "MyMemory translation validation failed."
         )
 
     return translated.strip()
 
 
 # =====================================================
-# ترجمه با چند موتور
+# MULTI ENGINE TRANSLATION
 # =====================================================
 
 def translate_chunk(text):
@@ -294,26 +376,37 @@ def translate_chunk(text):
     if not text.strip():
         return ""
 
-    if contains_persian(text) and not re.search(
-        r"[a-zA-Z]{4,}",
-        text
+    if (
+        contains_persian(text)
+        and not re.search(r"[a-zA-Z]{4,}", text)
     ):
+
         return text
 
-    protected_text, protected_items = protect_text(text)
+    protected_text, protected_items = protect_text(
+        text
+    )
 
     engines = [
+
         ("Google", translate_google),
+
         ("MyMemory", translate_mymemory)
+
     ]
 
     for engine_name, engine in engines:
 
-        for attempt in range(1, MAX_RETRIES + 1):
+        for attempt in range(
+            1,
+            RETRY_COUNT + 1
+        ):
 
             try:
 
-                translated = engine(protected_text)
+                translated = engine(
+                    protected_text
+                )
 
                 translated = restore_text(
                     translated,
@@ -324,8 +417,9 @@ def translate_chunk(text):
                     text,
                     translated
                 ):
+
                     raise ValueError(
-                        "Translation validation failed."
+                        "Final translation is invalid."
                     )
 
                 logger.info(
@@ -340,17 +434,20 @@ def translate_chunk(text):
             except Exception as error:
 
                 logger.warning(
-                    "%s translation attempt %s failed: %s",
+                    "%s attempt %s failed: %s",
                     engine_name,
                     attempt,
                     str(error)[:250]
                 )
 
-                if attempt < MAX_RETRIES:
-                    time.sleep(2 * attempt)
+                if attempt < RETRY_COUNT:
+
+                    time.sleep(
+                        RETRY_DELAY * attempt
+                    )
 
         logger.warning(
-            "Switching translation engine after %s failure.",
+            "Switching from %s to next engine.",
             engine_name
         )
 
@@ -358,7 +455,7 @@ def translate_chunk(text):
 
 
 # =====================================================
-# ترجمه متن کامل
+# COMPLETE TEXT TRANSLATION
 # =====================================================
 
 def translate_text(text):
@@ -372,7 +469,10 @@ def translate_text(text):
 
     translated_chunks = []
 
-    for index, chunk in enumerate(chunks, start=1):
+    for index, chunk in enumerate(
+        chunks,
+        start=1
+    ):
 
         logger.info(
             "Translating chunk %s of %s",
@@ -380,70 +480,78 @@ def translate_text(text):
             len(chunks)
         )
 
-        translated = translate_chunk(chunk)
+        translated = translate_chunk(
+            chunk
+        )
 
         if not translated:
+
             logger.error(
-                "Translation failed for chunk %s",
+                "Chunk %s translation failed.",
                 index
             )
+
             return None
 
-        translated_chunks.append(translated)
+        translated_chunks.append(
+            translated
+        )
 
-    return "\n".join(translated_chunks)
+    return "\n".join(
+        translated_chunks
+    )
 
 
 # =====================================================
-# ترجمه عنوان
+# TITLE TRANSLATION
 # =====================================================
 
 def translate_title(video):
 
-    original = video.get("title", "").strip()
+    original = str(
+        video.get("title", "")
+    ).strip()
 
-    existing = video.get("persian_title", "").strip()
+    existing = str(
+        video.get("persian_title", "")
+    ).strip()
 
     if existing and contains_persian(existing):
+
         return existing
 
-    translated = translate_text(original)
+    if not original:
+        return None
 
-    if translated:
-        return translated
-
-    return None
+    return translate_text(original)
 
 
 # =====================================================
-# ترجمه توضیحات
+# DESCRIPTION TRANSLATION
 # =====================================================
 
 def translate_description(video):
 
-    original = video.get("description", "").strip()
+    original = str(
+        video.get("description", "")
+    ).strip()
 
-    existing = video.get(
-        "persian_description",
-        ""
+    existing = str(
+        video.get("persian_description", "")
     ).strip()
 
     if existing and contains_persian(existing):
+
         return existing
 
     if not original:
         return ""
 
-    translated = translate_text(original)
-
-    if translated:
-        return translated
-
-    return None
+    return translate_text(original)
 
 
 # =====================================================
-# پردازش هر ویدئو
+# VIDEO TRANSLATION
 # =====================================================
 
 def translate_video(video):
@@ -453,21 +561,41 @@ def translate_video(video):
         video.get("title", "Unknown")
     )
 
+    # TITLE
+
     title = translate_title(video)
 
     if title:
+
         video["persian_title"] = title
-        video["title_translation_status"] = "completed"
-        video.pop("title_translation_error", None)
+
+        video["title_translation_status"] = (
+            "completed"
+        )
+
+        video.pop(
+            "title_translation_error",
+            None
+        )
+
     else:
-        video["title_translation_status"] = "failed"
+
+        video["title_translation_status"] = (
+            "failed"
+        )
+
         video["title_translation_error"] = (
             "Title translation failed."
         )
 
-    description = translate_description(video)
+    # DESCRIPTION
+
+    description = translate_description(
+        video
+    )
 
     if description is not None:
+
         video["persian_description"] = description
 
         video["description_translation_status"] = (
@@ -480,6 +608,7 @@ def translate_video(video):
         )
 
     else:
+
         video["description_translation_status"] = (
             "failed"
         )
@@ -487,6 +616,8 @@ def translate_video(video):
         video["description_translation_error"] = (
             "Description translation failed."
         )
+
+    # FINAL STATUS
 
     title_done = (
         video.get("title_translation_status")
@@ -499,17 +630,32 @@ def translate_video(video):
     )
 
     if title_done and description_done:
-        video["translation_status"] = "completed"
-        video.pop("translation_error", None)
+
+        video["translation_status"] = (
+            "completed"
+        )
+
+        video.pop(
+            "translation_error",
+            None
+        )
 
     elif title_done or description_done:
-        video["translation_status"] = "partial"
+
+        video["translation_status"] = (
+            "partial"
+        )
+
         video["translation_error"] = (
             "Some translation sections are incomplete."
         )
 
     else:
-        video["translation_status"] = "failed"
+
+        video["translation_status"] = (
+            "failed"
+        )
+
         video["translation_error"] = (
             "Title and description translation failed."
         )
@@ -518,18 +664,26 @@ def translate_video(video):
         "Google Translate / MyMemory"
     )
 
+    video["translated_at"] = time.strftime(
+        "%Y-%m-%dT%H:%M:%SZ",
+        time.gmtime()
+    )
+
     return video
 
 
 # =====================================================
-# پردازش صف ترجمه
+# PENDING TRANSLATION QUEUE
 # =====================================================
 
 def translate_pending(videos):
 
     processed = 0
+
     completed = 0
+
     partial = 0
+
     failed = 0
 
     for video in videos:
@@ -551,9 +705,17 @@ def translate_pending(videos):
         )
 
         needs_translation = (
-            status in ("pending", "partial", "failed")
+
+            status in (
+                "pending",
+                "partial",
+                "failed"
+            )
+
             or title_status != "completed"
+
             or description_status != "completed"
+
         )
 
         if not needs_translation:
@@ -572,25 +734,36 @@ def translate_pending(videos):
                 str(error)
             )
 
-            video["translation_status"] = "failed"
-            video["translation_error"] = str(error)
+            video["translation_status"] = (
+                "failed"
+            )
+
+            video["translation_error"] = str(
+                error
+            )
 
         final_status = video.get(
             "translation_status"
         )
 
         if final_status == "completed":
+
             completed += 1
 
         elif final_status == "partial":
+
             partial += 1
 
         else:
+
             failed += 1
 
     logger.info(
-        "Translation report | Processed: %s | "
-        "Completed: %s | Partial: %s | Failed: %s",
+        "Translation report | "
+        "Processed: %s | "
+        "Completed: %s | "
+        "Partial: %s | "
+        "Failed: %s",
         processed,
         completed,
         partial,
