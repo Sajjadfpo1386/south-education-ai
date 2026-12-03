@@ -5,13 +5,13 @@
 
 PROJECT_NAME = "South Education AI"
 
-VERSION = "6.2"
+VERSION = "6.6"
 
-LANGUAGE = "fa"
+LANGUAGE = "en"
 
 SOURCE_LANGUAGE = "en"
 
-TARGET_LANGUAGE = "fa"
+TARGET_LANGUAGE = "en"
 
 
 # =====================================================
@@ -63,11 +63,11 @@ ORIGINAL_SUBTITLE_DIRECTORY = (
     "data/subtitles/original"
 )
 
-PERSIAN_SUBTITLE_DIRECTORY = (
-    "data/subtitles"
+ORIGINAL_SUBTITLE_DIRECTORY = (
+    "data/subtitles/original"
 )
 
-SUBTITLE_LANGUAGE = "fa"
+SUBTITLE_LANGUAGE = "en"
 
 SOURCE_SUBTITLE_LANGUAGE = "en"
 
@@ -75,16 +75,16 @@ SUBTITLE_FORMAT = "srt"
 
 SUBTITLE_ENCODING = "utf-8-sig"
 
-MAX_SUBTITLE_TRANSLATIONS_PER_RUN = 10
+MAX_SUBTITLE_TRANSLATIONS_PER_RUN = 0
 
 
 # =====================================================
 # TRANSLATION
 # =====================================================
 
-TRANSLATION_ENGINE = "Google"
+TRANSLATION_ENGINE = None
 
-TRANSLATION_FALLBACK_ENGINE = "MyMemory"
+TRANSLATION_FALLBACK_ENGINE = None
 
 TRANSLATION_API = (
     "https://translate.googleapis.com/translate_a/single"
@@ -94,7 +94,7 @@ TRANSLATION_FALLBACK_API = (
     "https://api.mymemory.translated.net/get"
 )
 
-MAX_TRANSLATIONS_PER_RUN = 5
+MAX_TRANSLATIONS_PER_RUN = 0
 
 TRANSLATION_TIMEOUT = 30
 
@@ -118,7 +118,7 @@ MAX_CONTENT_PER_RUN = 5
 
 AUTOMATIC_COLLECTION = True
 
-AUTOMATIC_TRANSLATION = True
+AUTOMATIC_TRANSLATION = False
 
 AUTOMATIC_CLASSIFICATION = True
 
@@ -131,6 +131,10 @@ AUTOMATIC_CONTENT_CREATION = True
 # انتشار خودکار تا زمان ایجاد و بررسی
 # فرایند مجاز و مطمئن غیرفعال باقی می‌ماند.
 AUTOMATIC_PUBLISHING = False
+
+AUTOMATIC_TITLE_NORMALIZATION = False
+AUTOMATIC_SUBTITLE_TRANSLATION = False
+AUTOMATIC_TRANSCRIPT_DOWNLOAD = True
 
 
 # =====================================================

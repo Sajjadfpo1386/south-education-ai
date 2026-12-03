@@ -26,7 +26,7 @@ PROJECT_NAME = getattr(
     "South Education AI"
 )
 
-VERSION = "6.4"
+VERSION = "6.6"
 
 DATA_DIR = getattr(
     config,
@@ -1204,25 +1204,25 @@ def run_summarization(
         if is_blocked(video):
             continue
 
-        if video.get("summary_status") == "completed":
+        if (
+            video.get("summary_status") == "completed"
+            and video.get("summary")
+        ):
             continue
 
         try:
 
             has_text = (
-
-                video.get("persian_transcript")
-
-                or video.get("persian_description")
-
-                or video.get("persian_summary_source")
-
+                video.get("transcript")
+                or video.get("english_transcript")
+                or video.get("description")
+                or video.get("summary_source")
             )
 
             if not has_text:
 
                 subtitle_path = video.get(
-                    "persian_subtitle_path"
+                    "original_subtitle_path"
                 )
 
                 if (
@@ -1236,16 +1236,13 @@ def run_summarization(
 
                     if extracted:
 
-                        video["persian_transcript"] = extracted
+                        video["english_transcript"] = extracted
 
             has_text = (
-
-                video.get("persian_transcript")
-
-                or video.get("persian_description")
-
-                or video.get("persian_summary_source")
-
+                video.get("transcript")
+                or video.get("english_transcript")
+                or video.get("description")
+                or video.get("summary_source")
             )
 
             if not has_text:
@@ -1335,10 +1332,10 @@ def run_content_creation(
             continue
 
         if (
-            video.get("content_creation_status")
-            == "completed"
+            video.get("content_creation_status") == "completed"
+            and video.get("content_type_generated") == "approved_educational_content_en"
+            and video.get("educational_content")
         ):
-
             continue
 
         try:
@@ -1461,13 +1458,7 @@ def print_report(videos):
         statuses.get("blocked", 0)
     )
 
-    logger.info(
-        "Translated: %s",
-        sum(
-            v.get("translation_status") == "completed"
-            for v in videos
-        )
-    )
+    logger.info("Translation: disabled (English-only mode)")
 
     logger.info(
         "Downloaded subtitles: %s",
@@ -1477,13 +1468,7 @@ def print_report(videos):
         )
     )
 
-    logger.info(
-        "Persian subtitles: %s",
-        sum(
-            v.get("subtitle_translation_status") == "completed"
-            for v in videos
-        )
-    )
+    logger.info("Subtitle translation: disabled (original English subtitles retained)")
 
     logger.info(
         "Summaries: %s",
@@ -1557,19 +1542,9 @@ def main():
         manual_statuses
     )
 
-    # 5. Translation
+    # 5. Translation intentionally disabled (English-only mode).
 
-    videos = run_translation(
-        videos,
-        manual_statuses
-    )
-
-    # 6. Title normalization
-
-    videos = run_title_normalization(
-        videos,
-        manual_statuses
-    )
+    # 6. Title normalization intentionally disabled (preserve source title).
 
     # 7. Download original subtitles
 
@@ -1578,12 +1553,7 @@ def main():
         manual_statuses
     )
 
-    # 8. Translate subtitles
-
-    videos = run_subtitle_translation(
-        videos,
-        manual_statuses
-    )
+    # 8. Subtitle translation intentionally disabled; keep original English SRT.
 
     # 9. Classification
 
