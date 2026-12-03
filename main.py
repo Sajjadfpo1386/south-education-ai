@@ -12,20 +12,16 @@ from modules.title_normalizer import normalize_videos
 
 # =====================================================
 # SOUTH EDUCATION AI
-# VERSION 6.0
+# VERSION 6.1
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
-VERSION = "6.0"
+VERSION = "6.1"
 
 DATA_DIR = getattr(config, "DATA_DIR", "data")
 
 VIDEO_DATABASE = getattr(
     config, "VIDEO_DATABASE", "data/videos.json"
-)
-
-ARTICLE_DATABASE = getattr(
-    config, "ARTICLE_DATABASE", "data/articles.json"
 )
 
 ARCHIVE_DATABASE = getattr(
@@ -38,6 +34,11 @@ LOG_FILE = getattr(
 
 SUBTITLE_DIR = "data/subtitles"
 ORIGINAL_SUBTITLE_DIR = "data/subtitles/original"
+
+MANUAL_STATUSES = {
+    "approved",
+    "blocked"
+}
 
 
 # =====================================================
@@ -73,7 +74,10 @@ logger = logging.getLogger(PROJECT_NAME)
 # =====================================================
 
 def current_time():
-    return datetime.now(timezone.utc).isoformat()
+
+    return datetime.now(
+        timezone.utc
+    ).isoformat()
 
 
 def load_json(path, default=None):
@@ -99,7 +103,7 @@ def load_json(path, default=None):
 
             return json.load(file)
 
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as error:
 
         logger.error(
             "Invalid JSON file: %s",
@@ -108,7 +112,7 @@ def load_json(path, default=None):
 
         raise ValueError(
             f"Database JSON is corrupted: {path}"
-        )
+        ) from error
 
     except Exception:
 
@@ -170,6 +174,7 @@ def load_videos():
 
 
 def save_videos(videos):
+
     save_json(
         VIDEO_DATABASE,
         videos
@@ -296,9 +301,6 @@ def run_video_module(
 
         if isinstance(result, dict):
             video.update(result)
-
-        elif result is not None:
-            video = result
 
         if status_field and not video.get(status_field):
             video[status_field] = status_value
@@ -495,7 +497,7 @@ def run_transcript_download(videos):
 
 
 # =====================================================
-# مرحله پنجم: ترجمه زیرنویس به فارسی
+# مرحله پنجم: ترجمه زیرنویس فارسی
 # =====================================================
 
 def run_subtitle_translation(videos):
@@ -531,6 +533,12 @@ def run_subtitle_translation(videos):
     for video in videos:
 
         if video.get(
+            "permission_status"
+        ) == "blocked":
+
+            continue
+
+        if video.get(
             "subtitle_download_status"
         ) != "completed":
 
@@ -550,7 +558,6 @@ def run_subtitle_translation(videos):
             f"{video_id}.fa.srt"
         )
 
-        # جلوگیری از ترجمه مجدد فایل کامل‌شده
         if (
             video.get("subtitle_translation_status")
             == "completed"
@@ -624,7 +631,6 @@ def run_subtitle_translation(videos):
                 video_id
             )
 
-        # ذخیره پس از هر ویدئو
         save_videos(videos)
 
     logger.info(
@@ -658,6 +664,9 @@ def run_classification(videos):
     )
 
     for video in videos:
+
+        if video.get("permission_status") == "blocked":
+            continue
 
         if video.get(
             "classification_status"
@@ -713,6 +722,9 @@ def run_summarization(videos):
     )
 
     for video in videos:
+
+        if video.get("permission_status") == "blocked":
+            continue
 
         if video.get(
             "summary_status"
@@ -778,41 +790,71 @@ def run_license_check(videos):
         "modules.license_checker"
     )
 
-    for video in videos:
+    if license_module is None:
 
-        if video.get("permission_status") in (
-            "approved",
-            "rejected"
-        ):
-            continue
-
-        video = run_video_module(
-            license_module,
-            [
-                "check_video_license",
-                "check_license",
-                "review_license",
-                "check_permission",
-            ],
-            video
+        logger.error(
+            "License checker unavailable. "
+            "No videos will be automatically approved."
         )
 
-        if video.get(
-            "permission_status"
-        ) not in (
-            "approved",
-            "rejected"
-        ):
+        for video in videos:
 
-            video["permission_status"] = (
-                "needs_review"
+            if video.get("permission_status") not in MANUAL_STATUSES:
+
+                video["permission_status"] = "needs_review"
+
+        save_videos(videos)
+
+        return videos
+
+    check_all = getattr(
+        license_module,
+        "check_all",
+        None
+    )
+
+    check_license = getattr(
+        license_module,
+        "check_license",
+        None
+    )
+
+    try:
+
+        if callable(check_all):
+
+            videos = check_all(videos)
+
+        elif callable(check_license):
+
+            for video in videos:
+
+                check_license(video)
+
+        else:
+
+            raise AttributeError(
+                "No license checking function found."
             )
 
-    save_videos(videos)
+        # هیچ تصمیم دستی را تغییر نده.
+        for video in videos:
 
-    logger.info(
-        "License checks completed."
-    )
+            if video.get("permission_status") not in MANUAL_STATUSES:
+
+                video["permission_status"] = "needs_review"
+
+        save_videos(videos)
+
+        logger.info(
+            "License checks completed."
+        )
+
+    except Exception:
+
+        logger.exception(
+            "License checking failed."
+        )
 
     return videos
 
@@ -838,7 +880,47 @@ def run_content_creation(videos):
         "modules.content_creator"
     )
 
+    if creator is None:
+        return videos
+
+    create_function = getattr(
+        creator,
+        "create_educational_content",
+        None
+    )
+
+    if not callable(create_function):
+
+        logger.error(
+            "Educational content function not found."
+        )
+
+        return videos
+
     for video in videos:
+
+        permission_status = video.get(
+            "permission_status",
+            "needs_review"
+        )
+
+        # وضعیت مسدودشده فقط با تصمیم دستی تو ثبت می‌شود.
+        if permission_status == "blocked":
+
+            video["content_creation_status"] = (
+                "blocked_by_user"
+            )
+
+            continue
+
+        # بدون تأیید دستی، محتوا برای انتشار آماده نمی‌شود.
+        if permission_status != "approved":
+
+            video["content_creation_status"] = (
+                "waiting_for_license_approval"
+            )
+
+            continue
 
         if video.get(
             "content_creation_status"
@@ -849,25 +931,21 @@ def run_content_creation(videos):
         if not video.get("persian_title"):
             continue
 
-        video = run_video_module(
-            creator,
-            [
-                "create_educational_content",
-                "create_content",
-                "generate_content",
-                "build_content",
-            ],
-            video
-        )
+        try:
 
-        if (
-            video.get("educational_content")
-            or video.get("content_draft")
-        ):
+            result = create_function(video)
 
-            video["content_creation_status"] = (
-                "completed"
+            if isinstance(result, dict):
+                video.update(result)
+
+        except Exception:
+
+            logger.exception(
+                "Content creation failed for %s",
+                video.get("id")
             )
+
+            video["content_creation_status"] = "failed"
 
     save_videos(videos)
 
@@ -895,75 +973,41 @@ def run_archiving(videos):
         "Starting archive process..."
     )
 
-    archive = load_json(
-        ARCHIVE_DATABASE,
-        []
+    archive_module = load_module(
+        "modules.archive_manager"
     )
 
-    if not isinstance(archive, list):
+    if archive_module is None:
+        return
+
+    archive_function = getattr(
+        archive_module,
+        "archive_all",
+        None
+    )
+
+    if not callable(archive_function):
 
         logger.error(
-            "Archive database is not a list."
+            "archive_manager.archive_all not found."
         )
 
         return
 
-    existing_ids = {
-        item.get("id")
-        for item in archive
-        if isinstance(item, dict)
-    }
+    try:
 
-    added = 0
+        count = archive_function(videos)
 
-    for video in videos:
+        logger.info(
+            "Archive completed. Processed records: %s",
+            count
+        )
 
-        video_id = video.get("id")
+    except Exception:
 
-        if not video_id or video_id in existing_ids:
-            continue
-
-        archive.append({
-
-            "id": video_id,
-
-            "title": video.get("title"),
-
-            "persian_title": video.get(
-                "persian_title"
-            ),
-
-            "source": video.get("source"),
-
-            "url": video.get("url"),
-
-            "category": video.get("category"),
-
-            "subtitle_status": video.get(
-                "subtitle_translation_status"
-            ),
-
-            "persian_subtitle_path": video.get(
-                "persian_subtitle_path"
-            ),
-
-            "archived_at": current_time(),
-
-        })
-
-        existing_ids.add(video_id)
-
-        added += 1
-
-    save_json(
-        ARCHIVE_DATABASE,
-        archive
-    )
-
-    logger.info(
-        "Archive completed. New records: %s",
-        added
-    )
+        logger.exception(
+            "Archive process failed."
+        )
 
 
 # =====================================================
@@ -1009,6 +1053,16 @@ def print_report(videos):
         if video.get("permission_status") == "needs_review"
     )
 
+    approved = sum(
+        1 for video in videos
+        if video.get("permission_status") == "approved"
+    )
+
+    blocked = sum(
+        1 for video in videos
+        if video.get("permission_status") == "blocked"
+    )
+
     logger.info("=" * 55)
 
     logger.info(
@@ -1019,25 +1073,10 @@ def print_report(videos):
 
     logger.info("=" * 55)
 
-    logger.info(
-        "Total videos: %s",
-        total
-    )
-
-    logger.info(
-        "Translated videos: %s",
-        translated
-    )
-
-    logger.info(
-        "Classified videos: %s",
-        classified
-    )
-
-    logger.info(
-        "Summarized videos: %s",
-        summarized
-    )
+    logger.info("Total videos: %s", total)
+    logger.info("Translated videos: %s", translated)
+    logger.info("Classified videos: %s", classified)
+    logger.info("Summarized videos: %s", summarized)
 
     logger.info(
         "Original subtitles downloaded: %s",
@@ -1057,6 +1096,16 @@ def print_report(videos):
     logger.info(
         "Permission review required: %s",
         needs_review
+    )
+
+    logger.info(
+        "Manually approved videos: %s",
+        approved
+    )
+
+    logger.info(
+        "Manually blocked videos: %s",
+        blocked
     )
 
     logger.info("=" * 55)
