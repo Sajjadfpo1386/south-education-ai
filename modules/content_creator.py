@@ -3,7 +3,23 @@ from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
-VERSION = "6.1"
+VERSION = "6.2"
+
+
+def _protect_unapproved_content(video):
+    """
+    Preserve previously generated content for archive purposes,
+    but remove it from the publishable content field.
+    """
+
+    old_content = video.get("educational_content")
+
+    if old_content:
+        video["unapproved_educational_content"] = old_content
+        video.pop("educational_content", None)
+
+    video["content_created_at"] = None
+    video["content_type_generated"] = None
 
 
 def create_educational_content(video):
@@ -16,30 +32,36 @@ def create_educational_content(video):
         "needs_review"
     )
 
-    # تصمیم مسدودسازی فقط توسط کاربر ثبت می‌شود.
+    # فقط تأیید دستی کاربر اجازه تولید محتوای قابل انتشار می‌دهد.
     if permission_status == "blocked":
+
+        _protect_unapproved_content(video)
 
         video["content_creation_status"] = "blocked_by_user"
 
         logger.info(
-            "Content creation skipped because video %s was manually blocked.",
+            "Content creation skipped: video %s was manually blocked.",
             video.get("id")
         )
 
         return video
 
-    # تا زمان تأیید مجوز، محتوا برای انتشار آماده نمی‌شود.
     if permission_status != "approved":
 
-        video["content_creation_status"] = "waiting_for_license_approval"
+        _protect_unapproved_content(video)
+
+        video["content_creation_status"] = (
+            "waiting_for_license_approval"
+        )
 
         logger.info(
-            "Content creation waiting for manual license approval: %s",
+            "Content creation waiting for manual approval: %s",
             video.get("id")
         )
 
         return video
 
+    # از این نقطه به بعد، مجوز باید approved باشد.
     title = video.get(
         "persian_title",
         video.get("title", "بدون عنوان")
@@ -76,6 +98,9 @@ def create_educational_content(video):
 
         return video
 
+    if not isinstance(key_points, list):
+        key_points = []
+
     points_text = "\n".join(
         f"• {point}"
         for point in key_points
@@ -105,9 +130,8 @@ def create_educational_content(video):
 {source_url}
 
 ---
-این محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.
-برای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن
-باید بررسی شود.
+این محتوا برای استفاده آموزشی تهیه شده است.
+صحت علمی و کامل بودن آن باید پیش از انتشار بررسی شود.
 """
 
     video["educational_content"] = content.strip()
@@ -119,11 +143,11 @@ def create_educational_content(video):
     ).isoformat()
 
     video["content_type_generated"] = (
-        "independent_educational_draft"
+        "approved_educational_content"
     )
 
     logger.info(
-        "Educational content created for %s",
+        "Approved educational content created for %s",
         video.get("id")
     )
 
@@ -136,11 +160,29 @@ def create_all_content(videos):
 
         try:
 
-            # محتوای تکمیل‌شده قبلی دوباره تولید نمی‌شود.
-            if video.get(
-                "content_creation_status"
-            ) == "completed":
+            if not isinstance(video, dict):
+                logger.warning(
+                    "Invalid video entry skipped."
+                )
+                continue
 
+            permission_status = video.get(
+                "permission_status",
+                "needs_review"
+            )
+
+            # ابتدا مجوز بررسی می‌شود؛ نه وضعیت تولید قبلی.
+            if permission_status != "approved":
+
+                create_educational_content(video)
+
+                continue
+
+            # محتوای تکمیل‌شده و تأییدشده دوباره ساخته نمی‌شود.
+            if (
+                video.get("content_creation_status") == "completed"
+                and video.get("educational_content")
+            ):
                 continue
 
             create_educational_content(video)
@@ -149,9 +191,10 @@ def create_all_content(videos):
 
             logger.exception(
                 "Content creation failed for %s",
-                video.get("id")
+                video.get("id") if isinstance(video, dict) else "unknown"
             )
 
-            video["content_creation_status"] = "failed"
+            if isinstance(video, dict):
+                video["content_creation_status"] = "failed"
 
     return videos
