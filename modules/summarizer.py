@@ -1,7 +1,8 @@
-```python
 import re
 import html
 import logging
+
+from datetime import datetime, timezone
 from collections import Counter
 
 from config import MAX_SUMMARY_LENGTH
@@ -9,8 +10,16 @@ from config import MAX_SUMMARY_LENGTH
 
 logger = logging.getLogger(__name__)
 
-VERSION = "6.1"
+VERSION = "6.2"
 
+
+# =====================================================
+# تنظیمات
+# =====================================================
+
+SUMMARY_SENTENCE_LIMIT = 3
+KEY_POINTS_LIMIT = 5
+MIN_SENTENCE_LENGTH = 20
 
 STOP_WORDS = {
     "و", "در", "به", "از", "که", "را",
@@ -38,19 +47,17 @@ MANUAL_STATUSES = {
 def clean_text(text):
     """Remove HTML tags and unnecessary content."""
 
-    text = html.unescape(
-        str(text or "")
-    )
+    text = html.unescape(str(text or ""))
 
     text = re.sub(
-        r"<script.*?</script>",
+        r"<script\b[^>]*>.*?</script>",
         " ",
         text,
         flags=re.IGNORECASE | re.DOTALL
     )
 
     text = re.sub(
-        r"<style.*?</style>",
+        r"<style\b[^>]*>.*?</style>",
         " ",
         text,
         flags=re.IGNORECASE | re.DOTALL
@@ -84,16 +91,31 @@ def clean_text(text):
 def split_sentences(text):
     """Split text into meaningful sentences."""
 
-    sentences = re.split(
+    text = clean_text(text)
+
+    if not text:
+        return []
+
+    raw_sentences = re.split(
         r"(?<=[.!?؟])\s+",
         text
     )
 
-    return [
-        sentence.strip()
-        for sentence in sentences
-        if len(sentence.strip()) > 20
-    ]
+    sentences = []
+
+    for sentence in raw_sentences:
+
+        sentence = sentence.strip()
+
+        if len(sentence) >= MIN_SENTENCE_LENGTH:
+            sentences.append(sentence)
+
+    # اگر متن جمله‌بندی مشخصی نداشته باشد،
+    # کل متن را به‌عنوان یک جمله در نظر می‌گیریم.
+    if not sentences and len(text) >= MIN_SENTENCE_LENGTH:
+        sentences = [text]
+
+    return sentences
 
 
 # =====================================================
@@ -105,7 +127,7 @@ def tokenize(text):
 
     words = re.findall(
         r"[a-zA-Zآ-ی۰-۹0-9]+",
-        text.lower()
+        str(text or "").lower()
     )
 
     return [
@@ -123,8 +145,10 @@ def tokenize(text):
 def score_sentences(sentences):
     """Score sentences based on word importance."""
 
-    word_frequency = Counter()
+    if not sentences:
+        return []
 
+    word_frequency = Counter()
     sentence_words = []
 
     for sentence in sentences:
@@ -156,11 +180,11 @@ def score_sentences(sentences):
             for word in words
         )
 
-        # جمله‌های بسیار کوتاه امتیاز کمتری می‌گیرند.
+        # جمله‌های بسیار کوتاه
         if len(sentence) < 45:
             score *= 0.7
 
-        # جمله‌های بیش از حد طولانی جریمه می‌شوند.
+        # جمله‌های بسیار طولانی
         if len(sentence) > 350:
             score *= 0.8
 
@@ -175,7 +199,7 @@ def score_sentences(sentences):
 # استخراج نکات کلیدی
 # =====================================================
 
-def extract_key_points(text, limit=5):
+def extract_key_points(text, limit=KEY_POINTS_LIMIT):
     """Extract important sentences as key points."""
 
     sentences = split_sentences(text)
@@ -183,18 +207,34 @@ def extract_key_points(text, limit=5):
     if not sentences:
         return []
 
-    scored = score_sentences(
-        sentences
-    )
+    scored = score_sentences(sentences)
+
+    if not scored:
+        return []
 
     scored.sort(
         key=lambda item: item[0],
         reverse=True
     )
 
-    selected = scored[:limit]
+    selected = []
+    seen = set()
 
-    # حفظ ترتیب اصلی جمله‌ها
+    for item in scored:
+
+        sentence = item[2]
+        normalized = sentence.lower()
+
+        if normalized in seen:
+            continue
+
+        seen.add(normalized)
+        selected.append(item)
+
+        if len(selected) >= limit:
+            break
+
+    # حفظ ترتیب اصلی متن
     selected.sort(
         key=lambda item: item[1]
     )
@@ -206,31 +246,124 @@ def extract_key_points(text, limit=5):
 
 
 # =====================================================
+# انتخاب جمله‌های خلاصه
+# =====================================================
+
+def select_summary_sentences(
+    scored,
+    sentence_limit=SUMMARY_SENTENCE_LIMIT
+):
+    """Select important sentences while preserving original order."""
+
+    if not scored:
+        return []
+
+    ranked = sorted(
+        scored,
+        key=lambda item: item[0],
+        reverse=True
+    )
+
+    selected = ranked[:sentence_limit]
+
+    selected.sort(
+        key=lambda item: item[1]
+    )
+
+    return [
+        item[2]
+        for item in selected
+    ]
+
+
+# =====================================================
+# محدودسازی طول خلاصه
+# =====================================================
+
+def limit_summary_length(summary):
+    """Limit summary to configured maximum length."""
+
+    try:
+        max_length = int(MAX_SUMMARY_LENGTH)
+    except (TypeError, ValueError):
+        max_length = 1200
+
+    if max_length <= 0:
+        max_length = 1200
+
+    summary = str(summary or "").strip()
+
+    if len(summary) <= max_length:
+        return summary
+
+    summary = summary[:max_length]
+
+    # جلوگیری از باقی ماندن نیمه یک کلمه
+    last_space = summary.rfind(" ")
+
+    if last_space > max_length * 0.7:
+        summary = summary[:last_space]
+
+    return summary.strip()
+
+
+# =====================================================
 # تولید خلاصه
 # =====================================================
 
 def create_summary(video):
-    """Create an extractive Persian summary."""
+    """Create an extractive Persian summary for one video."""
+
+    if not isinstance(video, dict):
+        logger.error(
+            "Invalid video data received by summarizer."
+        )
+
+        return video
+
+    video_id = video.get("id", "unknown")
 
     permission_status = video.get(
         "permission_status",
         "needs_review"
     )
 
-    # ویدئوهای مسدودشده پردازش نمی‌شوند.
+    # =================================================
+    # جلوگیری از پردازش ویدئوی مسدودشده
+    # =================================================
+
     if permission_status == "blocked":
 
         video["summary_status"] = "blocked_by_user"
 
+        logger.info(
+            "Summary skipped for blocked video: %s",
+            video_id
+        )
+
         return video
 
-    # عنوان فارسی
-    title = video.get(
-        "persian_title",
-        video.get("title", "")
+    # =================================================
+    # جلوگیری از خلاصه‌سازی تکراری
+    # =================================================
+
+    if video.get("summary_status") == "completed":
+        return video
+
+    # =================================================
+    # دریافت عنوان
+    # =================================================
+
+    title = (
+        video.get("persian_title")
+        or video.get("title")
+        or ""
     )
 
-    # فقط از متن فارسی استفاده می‌کنیم.
+    # =================================================
+    # انتخاب منبع فارسی
+    # =================================================
+
     source_text = (
         video.get("persian_transcript")
         or video.get("persian_description")
@@ -238,9 +371,7 @@ def create_summary(video):
         or ""
     )
 
-    source_text = clean_text(
-        source_text
-    )
+    source_text = clean_text(source_text)
 
     if not source_text:
 
@@ -250,65 +381,78 @@ def create_summary(video):
 
         logger.info(
             "Persian text is not available for %s",
-            video.get("id")
+            video_id
         )
 
         return video
 
-    sentences = split_sentences(
-        source_text
-    )
+    # =================================================
+    # تقسیم متن
+    # =================================================
+
+    sentences = split_sentences(source_text)
 
     if not sentences:
 
         video["summary_status"] = "failed"
 
+        logger.warning(
+            "No valid sentences found for %s",
+            video_id
+        )
+
         return video
 
-    # امتیازدهی جمله‌ها
-    scored = score_sentences(
-        sentences
-    )
+    # =================================================
+    # امتیازدهی
+    # =================================================
+
+    scored = score_sentences(sentences)
 
     if not scored:
 
         video["summary_status"] = "failed"
 
+        logger.warning(
+            "Sentence scoring failed for %s",
+            video_id
+        )
+
         return video
 
+    # =================================================
     # انتخاب جمله‌های مهم
-    scored.sort(
-        key=lambda item: item[0],
-        reverse=True
-    )
+    # =================================================
 
-    selected = scored[:3]
-
-    # حفظ ترتیب اصلی متن
-    selected.sort(
-        key=lambda item: item[1]
+    selected_sentences = select_summary_sentences(
+        scored,
+        sentence_limit=SUMMARY_SENTENCE_LIMIT
     )
 
     summary = " ".join(
-        item[2]
-        for item in selected
+        selected_sentences
     )
 
-    summary = summary[
-        :MAX_SUMMARY_LENGTH
-    ].strip()
-
-    # استخراج نکات کلیدی
-    key_points = extract_key_points(
-        source_text,
-        limit=5
-    )
+    summary = limit_summary_length(summary)
 
     if not summary:
 
         video["summary_status"] = "failed"
 
         return video
+
+    # =================================================
+    # استخراج نکات کلیدی
+    # =================================================
+
+    key_points = extract_key_points(
+        source_text,
+        limit=KEY_POINTS_LIMIT
+    )
+
+    # =================================================
+    # ذخیره نتیجه
+    # =================================================
 
     video["persian_summary"] = summary
 
@@ -321,14 +465,12 @@ def create_summary(video):
     video["summary_title"] = title
 
     video["summary_created_at"] = (
-        __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ).isoformat()
+        datetime.now(timezone.utc).isoformat()
     )
 
     logger.info(
-        "Summary created for video: %s",
-        video.get("id")
+        "Summary created successfully for video: %s",
+        video_id
     )
 
     return video
@@ -341,17 +483,32 @@ def create_summary(video):
 def summarize_all(videos):
     """Summarize all eligible videos."""
 
+    if not isinstance(videos, list):
+
+        logger.error(
+            "Invalid videos list received by summarizer."
+        )
+
+        return []
+
     for video in videos:
 
         if not isinstance(video, dict):
             continue
 
-        if video.get("permission_status") == "blocked":
+        permission_status = video.get(
+            "permission_status",
+            "needs_review"
+        )
+
+        # ویدئوهای مسدودشده
+        if permission_status == "blocked":
 
             video["summary_status"] = "blocked_by_user"
 
             continue
 
+        # خلاصه‌های قبلی دوباره تولید نمی‌شوند.
         if video.get("summary_status") == "completed":
             continue
 
@@ -362,11 +519,57 @@ def summarize_all(videos):
         except Exception:
 
             logger.exception(
-                "Summary failed for %s",
-                video.get("id")
+                "Summary failed for video: %s",
+                video.get("id", "unknown")
             )
 
             video["summary_status"] = "failed"
 
     return videos
-```
+
+
+# =====================================================
+# آمار خلاصه‌سازی
+# =====================================================
+
+def get_summary_statistics(videos):
+    """Return summary processing statistics."""
+
+    if not isinstance(videos, list):
+        videos = []
+
+    statistics = {
+        "total": len(videos),
+        "completed": 0,
+        "waiting_for_text": 0,
+        "blocked": 0,
+        "failed": 0,
+        "pending": 0
+    }
+
+    for video in videos:
+
+        if not isinstance(video, dict):
+            continue
+
+        status = video.get(
+            "summary_status",
+            "pending"
+        )
+
+        if status == "completed":
+            statistics["completed"] += 1
+
+        elif status == "waiting_for_persian_text":
+            statistics["waiting_for_text"] += 1
+
+        elif status == "blocked_by_user":
+            statistics["blocked"] += 1
+
+        elif status == "failed":
+            statistics["failed"] += 1
+
+        else:
+            statistics["pending"] += 1
+
+    return statistics
