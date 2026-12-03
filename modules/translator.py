@@ -1,12 +1,6 @@
-
-# =====================================================
-# SOUTH EDUCATION AI
-# TRANSLATOR MODULE
-# VERSION 5.11
-# =====================================================
-
 import re
 import time
+import html
 import logging
 import requests
 
@@ -16,248 +10,120 @@ from config import (
     SOURCE_LANGUAGE,
     TARGET_LANGUAGE,
     RETRY_COUNT,
-    RETRY_DELAY
+    RETRY_DELAY,
 )
-
 
 logger = logging.getLogger(__name__)
 
 GOOGLE_URL = "https://translate.googleapis.com/translate_a/single"
-
 MYMEMORY_URL = "https://api.mymemory.translated.net/get"
 
-CHUNK_SIZE = 350
-
-REQUEST_DELAY = 1.5
-
-SESSION = requests.Session()
-
-SESSION.headers.update({
-    "User-Agent": "SouthEducationAI/5.11"
-})
-
-
-# =====================================================
-# GLOSSARY
-# =====================================================
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 SouthEducationAI/5.11"
+}
 
 GLOSSARY = {
-    "Artificial Intelligence": "هوش مصنوعی",
     "Machine Learning": "یادگیری ماشین",
     "Deep Learning": "یادگیری عمیق",
+    "Artificial Intelligence": "هوش مصنوعی",
     "Neural Network": "شبکه عصبی",
-    "Neural Networks": "شبکه‌های عصبی",
-    "Large Language Models": "مدل‌های زبانی بزرگ",
     "Large Language Model": "مدل زبانی بزرگ",
+    "Large Language Models": "مدل‌های زبانی بزرگ",
     "Transformer": "ترنسفورمر",
     "Transformers": "ترنسفورمرها",
-    "Diffusion Models": "مدل‌های انتشار",
-    "Diffusion Model": "مدل انتشار",
-    "Prompt Injection": "تزریق پرامپت",
-    "AI Agents": "عامل‌های هوش مصنوعی",
-    "AI Agent": "عامل هوش مصنوعی",
-    "Robotics": "رباتیک",
+    "Reinforcement Learning": "یادگیری تقویتی",
     "Computer Vision": "بینایی ماشین",
     "Natural Language Processing": "پردازش زبان طبیعی",
-    "Reinforcement Learning": "یادگیری تقویتی",
-    "Optimization": "بهینه‌سازی",
+    "Robotics": "رباتیک",
     "Algorithm": "الگوریتم",
-    "Algorithms": "الگوریتم‌ها",
     "Dataset": "مجموعه داده",
-    "Datasets": "مجموعه داده‌ها",
     "Training": "آموزش",
     "Inference": "استنتاج",
-    "Fine-tuning": "تنظیم دقیق",
     "Open Source": "متن‌باز",
-    "Deep Neural Network": "شبکه عصبی عمیق",
-    "Edge of Stability": "مرز پایداری",
-    "Flat Minima": "کمینه‌های تخت",
-    "Sharpness": "تیزی",
-    "SWE-bench": "بنچمارک SWE",
-    "Stanford": "استنفورد",
-    "MIT": "ام‌آی‌تی",
-    "IBM": "آی‌بی‌ام",
+    "Neural Networks": "شبکه‌های عصبی",
 }
 
 
-# =====================================================
-# PERSIAN DETECTION
-# =====================================================
+def clean_text(text):
+    if not text:
+        return ""
 
-PERSIAN_PATTERN = re.compile(
-    r"[\u0600-\u06FF]"
-)
+    text = html.unescape(str(text))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text)
 
-
-def contains_persian(text):
-
-    return bool(
-        PERSIAN_PATTERN.search(
-            str(text or "")
-        )
-    )
+    return text.strip()
 
 
-def is_valid_translation(original, translated):
-
-    if not translated:
+def is_persian(text):
+    if not text:
         return False
 
-    translated = translated.strip()
+    persian_chars = len(re.findall(r"[\u0600-\u06FF]", text))
+    latin_chars = len(re.findall(r"[A-Za-z]", text))
 
-    if not translated:
-        return False
-
-    if contains_persian(translated):
-        return True
-
-    if original.strip() == translated:
-        return True
-
-    return False
+    return persian_chars >= 3 and persian_chars > latin_chars * 0.25
 
 
-# =====================================================
-# TEXT PROTECTION
-# =====================================================
-
-def protect_text(text):
-
+def protect_terms(text):
     protected = {}
-
-    result = str(text or "")
-
-    patterns = [
-        r"https?://\S+",
-        r"\b\d{1,2}:\d{2}(?::\d{2})?\b",
-        r"\b[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}\b"
-    ]
-
-    def replace_match(match):
-
-        key = (
-            f"SOUTHPLACEHOLDER"
-            f"{len(protected)}END"
-        )
-
-        protected[key] = match.group(0)
-
-        return key
-
-    for pattern in patterns:
-
-        result = re.sub(
-            pattern,
-            replace_match,
-            result
-        )
+    counter = 0
 
     for english, persian in sorted(
         GLOSSARY.items(),
         key=lambda item: len(item[0]),
         reverse=True
     ):
+        pattern = re.compile(re.escape(english), re.IGNORECASE)
 
-        pattern = re.compile(
-            re.escape(english),
-            re.IGNORECASE
-        )
+        def replace(match):
+            nonlocal counter
 
-        def glossary_replace(match):
-
-            key = (
-                f"SOUTHPLACEHOLDER"
-                f"{len(protected)}END"
-            )
-
+            key = f"ZXQTERM{counter}QXZ"
             protected[key] = persian
+            counter += 1
 
             return key
 
-        result = pattern.sub(
-            glossary_replace,
-            result
-        )
+        text = pattern.sub(replace, text)
 
-    return result, protected
+    return text, protected
 
 
-def restore_text(text, protected):
-
-    result = str(text or "")
-
+def restore_terms(text, protected):
     for key, value in protected.items():
+        text = text.replace(key, value)
 
-        result = result.replace(
-            key,
-            value
-        )
-
-    return result
+    return text
 
 
-# =====================================================
-# TEXT SPLITTER
-# =====================================================
-
-def split_text(text, max_length=CHUNK_SIZE):
-
-    text = str(text or "").strip()
+def split_text(text, max_length=350):
+    text = clean_text(text)
 
     if not text:
         return []
 
-    if len(text) <= max_length:
-        return [text]
-
-    sentences = re.split(
-        r"(?<=[.!?؟])\s+",
-        text
-    )
+    sentences = re.split(r"(?<=[.!?])\s+", text)
 
     chunks = []
-
     current = ""
 
     for sentence in sentences:
-
-        sentence = sentence.strip()
-
-        if not sentence:
-            continue
-
         if len(sentence) > max_length:
-
             if current:
-
                 chunks.append(current)
-
                 current = ""
 
-            for index in range(
-                0,
-                len(sentence),
-                max_length
-            ):
-
-                chunks.append(
-                    sentence[
-                        index:index + max_length
-                    ]
-                )
+            for index in range(0, len(sentence), max_length):
+                chunks.append(sentence[index:index + max_length])
 
             continue
 
-        candidate = (
-            current + " " + sentence
-        ).strip()
+        candidate = (current + " " + sentence).strip()
 
         if len(candidate) <= max_length:
-
             current = candidate
-
         else:
-
             if current:
                 chunks.append(current)
 
@@ -269,506 +135,203 @@ def split_text(text, max_length=CHUNK_SIZE):
     return chunks
 
 
-# =====================================================
-# GOOGLE TRANSLATOR
-# =====================================================
-
 def translate_google(text):
-
     params = {
-
         "client": "gtx",
-
         "sl": SOURCE_LANGUAGE,
-
         "tl": TARGET_LANGUAGE,
-
         "dt": "t",
-
-        "q": text
+        "q": text,
     }
 
-    response = SESSION.get(
+    response = requests.get(
         GOOGLE_URL,
         params=params,
-        timeout=TRANSLATION_TIMEOUT
+        headers=HEADERS,
+        timeout=TRANSLATION_TIMEOUT,
     )
 
     response.raise_for_status()
 
     data = response.json()
 
-    translated = "".join(
-        part[0]
-        for part in data[0]
-        if part and part[0]
-    )
+    translated = ""
 
-    if not is_valid_translation(
-        text,
-        translated
-    ):
+    for item in data[0]:
+        if item and item[0]:
+            translated += item[0]
 
-        raise ValueError(
-            "Google translation validation failed."
-        )
+    if not translated.strip():
+        raise ValueError("Google returned an empty translation")
 
     return translated.strip()
 
-
-# =====================================================
-# MYMEMORY TRANSLATOR
-# =====================================================
 
 def translate_mymemory(text):
-
     params = {
-
         "q": text,
-
-        "langpair": (
-            f"{SOURCE_LANGUAGE}|{TARGET_LANGUAGE}"
-        )
+        "langpair": f"{SOURCE_LANGUAGE}|{TARGET_LANGUAGE}",
     }
 
-    response = SESSION.get(
+    response = requests.get(
         MYMEMORY_URL,
         params=params,
-        timeout=TRANSLATION_TIMEOUT
+        headers=HEADERS,
+        timeout=TRANSLATION_TIMEOUT,
     )
 
     response.raise_for_status()
 
     data = response.json()
 
-    if data.get("responseStatus") != 200:
-
-        raise ValueError(
-            data.get(
-                "responseDetails",
-                "MyMemory translation failed."
-            )
-        )
-
-    translated = (
-        data.get("responseData", {})
-        .get("translatedText", "")
+    translated = data.get("responseData", {}).get(
+        "translatedText", ""
     )
 
-    if not is_valid_translation(
-        text,
-        translated
-    ):
+    translated = clean_text(translated)
 
-        raise ValueError(
-            "MyMemory translation validation failed."
-        )
+    if not translated:
+        raise ValueError("MyMemory returned an empty translation")
 
-    return translated.strip()
+    if "MYMEMORY WARNING" in translated.upper():
+        raise ValueError("MyMemory returned a warning")
 
+    return translated
 
-# =====================================================
-# MULTI ENGINE TRANSLATION
-# =====================================================
 
 def translate_chunk(text):
-
-    if not text.strip():
-        return ""
-
-    if (
-        contains_persian(text)
-        and not re.search(r"[a-zA-Z]{4,}", text)
-    ):
-
-        return text
-
-    protected_text, protected_items = protect_text(
-        text
-    )
+    protected_text, protected = protect_terms(text)
 
     engines = [
-
         ("Google", translate_google),
-
-        ("MyMemory", translate_mymemory)
-
+        ("MyMemory", translate_mymemory),
     ]
 
+    last_error = None
+
     for engine_name, engine in engines:
-
-        for attempt in range(
-            1,
-            RETRY_COUNT + 1
-        ):
-
+        for attempt in range(RETRY_COUNT + 1):
             try:
+                translated = engine(protected_text)
+                translated = restore_terms(translated, protected)
 
-                translated = engine(
-                    protected_text
-                )
-
-                translated = restore_text(
-                    translated,
-                    protected_items
-                )
-
-                if not is_valid_translation(
-                    text,
-                    translated
-                ):
-
-                    raise ValueError(
-                        "Final translation is invalid."
-                    )
+                if not translated.strip():
+                    raise ValueError("Empty translation")
 
                 logger.info(
                     "Translation successful using %s",
                     engine_name
                 )
 
-                time.sleep(REQUEST_DELAY)
-
                 return translated
 
             except Exception as error:
+                last_error = error
 
                 logger.warning(
-                    "%s attempt %s failed: %s",
+                    "%s translation failed, attempt %s: %s",
                     engine_name,
-                    attempt,
-                    str(error)[:250]
+                    attempt + 1,
+                    error,
                 )
 
                 if attempt < RETRY_COUNT:
+                    time.sleep(RETRY_DELAY * (attempt + 1))
 
-                    time.sleep(
-                        RETRY_DELAY * attempt
-                    )
+    raise RuntimeError(
+        f"All translation engines failed: {last_error}"
+    )
 
-        logger.warning(
-            "Switching from %s to next engine.",
-            engine_name
-        )
-
-    return None
-
-
-# =====================================================
-# COMPLETE TEXT TRANSLATION
-# =====================================================
 
 def translate_text(text):
-
-    text = str(text or "").strip()
+    text = clean_text(text)
 
     if not text:
-        return None
+        return ""
+
+    if is_persian(text):
+        return text
 
     chunks = split_text(text)
 
     translated_chunks = []
 
-    for index, chunk in enumerate(
-        chunks,
-        start=1
-    ):
+    for chunk in chunks:
+        translated = translate_chunk(chunk)
+        translated_chunks.append(translated)
 
-        logger.info(
-            "Translating chunk %s of %s",
-            index,
-            len(chunks)
-        )
+        time.sleep(1)
 
-        translated = translate_chunk(
-            chunk
-        )
+    return " ".join(translated_chunks).strip()
 
-        if not translated:
-
-            logger.error(
-                "Chunk %s translation failed.",
-                index
-            )
-
-            return None
-
-        translated_chunks.append(
-            translated
-        )
-
-    return "\n".join(
-        translated_chunks
-    )
-
-
-# =====================================================
-# TITLE TRANSLATION
-# =====================================================
-
-def translate_title(video):
-
-    original = str(
-        video.get("title", "")
-    ).strip()
-
-    existing = str(
-        video.get("persian_title", "")
-    ).strip()
-
-    if existing and contains_persian(existing):
-
-        return existing
-
-    if not original:
-        return None
-
-    return translate_text(original)
-
-
-# =====================================================
-# DESCRIPTION TRANSLATION
-# =====================================================
-
-def translate_description(video):
-
-    original = str(
-        video.get("description", "")
-    ).strip()
-
-    existing = str(
-        video.get("persian_description", "")
-    ).strip()
-
-    if existing and contains_persian(existing):
-
-        return existing
-
-    if not original:
-        return ""
-
-    return translate_text(original)
-
-
-# =====================================================
-# VIDEO TRANSLATION
-# =====================================================
 
 def translate_video(video):
+    title = clean_text(video.get("title", ""))
+    description = clean_text(video.get("description", ""))
 
-    logger.info(
-        "Processing translation: %s",
-        video.get("title", "Unknown")
-    )
+    try:
+        if title and not is_persian(title):
+            video["persian_title"] = translate_text(title)
+        else:
+            video["persian_title"] = title
 
-    # TITLE
+        if description and not is_persian(description):
+            video["persian_description"] = translate_text(
+                description
+            )
+        else:
+            video["persian_description"] = description
 
-    title = translate_title(video)
+        if video.get("persian_title"):
+            video["translation_status"] = "completed"
+            video["translation_engine"] = "Google/MyMemory"
+            video["translation_error"] = None
+        else:
+            video["translation_status"] = "failed"
+            video["translation_error"] = "Persian title is empty"
 
-    if title:
+    except Exception as error:
+        video["translation_status"] = "partial"
+        video["translation_error"] = str(error)
 
-        video["persian_title"] = title
-
-        video["title_translation_status"] = (
-            "completed"
+        logger.error(
+            "Translation failed for %s: %s",
+            video.get("url", "unknown"),
+            error,
         )
-
-        video.pop(
-            "title_translation_error",
-            None
-        )
-
-    else:
-
-        video["title_translation_status"] = (
-            "failed"
-        )
-
-        video["title_translation_error"] = (
-            "Title translation failed."
-        )
-
-    # DESCRIPTION
-
-    description = translate_description(
-        video
-    )
-
-    if description is not None:
-
-        video["persian_description"] = description
-
-        video["description_translation_status"] = (
-            "completed"
-        )
-
-        video.pop(
-            "description_translation_error",
-            None
-        )
-
-    else:
-
-        video["description_translation_status"] = (
-            "failed"
-        )
-
-        video["description_translation_error"] = (
-            "Description translation failed."
-        )
-
-    # FINAL STATUS
-
-    title_done = (
-        video.get("title_translation_status")
-        == "completed"
-    )
-
-    description_done = (
-        video.get("description_translation_status")
-        == "completed"
-    )
-
-    if title_done and description_done:
-
-        video["translation_status"] = (
-            "completed"
-        )
-
-        video.pop(
-            "translation_error",
-            None
-        )
-
-    elif title_done or description_done:
-
-        video["translation_status"] = (
-            "partial"
-        )
-
-        video["translation_error"] = (
-            "Some translation sections are incomplete."
-        )
-
-    else:
-
-        video["translation_status"] = (
-            "failed"
-        )
-
-        video["translation_error"] = (
-            "Title and description translation failed."
-        )
-
-    video["translation_engine"] = (
-        "Google Translate / MyMemory"
-    )
-
-    video["translated_at"] = time.strftime(
-        "%Y-%m-%dT%H:%M:%SZ",
-        time.gmtime()
-    )
 
     return video
 
 
-# =====================================================
-# PENDING TRANSLATION QUEUE
-# =====================================================
-
 def translate_pending(videos):
-
-    processed = 0
-
-    completed = 0
-
-    partial = 0
-
-    failed = 0
-
-    for video in videos:
-
-        if processed >= MAX_TRANSLATIONS_PER_RUN:
-            break
-
-        status = video.get(
-            "translation_status",
-            "pending"
+    pending = [
+        video
+        for video in videos
+        if video.get("translation_status") not in (
+            "completed",
+            "approved",
         )
+    ]
 
-        title_status = video.get(
-            "title_translation_status"
-        )
-
-        description_status = video.get(
-            "description_translation_status"
-        )
-
-        needs_translation = (
-
-            status in (
-                "pending",
-                "partial",
-                "failed"
-            )
-
-            or title_status != "completed"
-
-            or description_status != "completed"
-
-        )
-
-        if not needs_translation:
-            continue
-
-        processed += 1
-
-        try:
-
-            translate_video(video)
-
-        except Exception as error:
-
-            logger.exception(
-                "Unexpected translation error: %s",
-                str(error)
-            )
-
-            video["translation_status"] = (
-                "failed"
-            )
-
-            video["translation_error"] = str(
-                error
-            )
-
-        final_status = video.get(
-            "translation_status"
-        )
-
-        if final_status == "completed":
-
-            completed += 1
-
-        elif final_status == "partial":
-
-            partial += 1
-
-        else:
-
-            failed += 1
+    limit = max(0, int(MAX_TRANSLATIONS_PER_RUN))
+    selected = pending[:limit]
 
     logger.info(
-        "Translation report | "
-        "Processed: %s | "
-        "Completed: %s | "
-        "Partial: %s | "
-        "Failed: %s",
-        processed,
-        completed,
-        partial,
-        failed
+        "Translation queue: %s pending, processing: %s",
+        len(pending),
+        len(selected),
     )
 
+    for index, video in enumerate(selected, start=1):
+        logger.info(
+            "Translating %s/%s: %s",
+            index,
+            len(selected),
+            video.get("title", "Untitled"),
+        )
+
+        translate_video(video)
+
+        time.sleep(2)
+
     return videos
-```
