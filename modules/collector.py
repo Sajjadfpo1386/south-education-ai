@@ -11,34 +11,97 @@ from config import CHANNELS, VIDEO_DATABASE
 
 logger = logging.getLogger(__name__)
 
+VERSION = "6.1"
+
+MANUAL_STATUSES = {
+    "approved",
+    "blocked"
+}
+
+
+# =====================================================
+# ابزارهای عمومی
+# =====================================================
+
+def current_time():
+
+    return datetime.now(
+        timezone.utc
+    ).isoformat()
+
+
+# =====================================================
+# بارگذاری پایگاه داده
+# =====================================================
 
 def load_database():
-    """Load existing video database."""
+    """Load existing video database safely."""
 
-    os.makedirs("data", exist_ok=True)
+    directory = os.path.dirname(
+        VIDEO_DATABASE
+    ) or "."
+
+    os.makedirs(
+        directory,
+        exist_ok=True
+    )
 
     if not os.path.exists(VIDEO_DATABASE):
         return []
 
     try:
-        with open(VIDEO_DATABASE, "r", encoding="utf-8") as file:
+
+        with open(
+            VIDEO_DATABASE,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
             data = json.load(file)
 
-        return data if isinstance(data, list) else []
+        if not isinstance(data, list):
 
-    except (json.JSONDecodeError, OSError):
-        logger.exception("Could not read video database.")
-        return []
+            raise ValueError(
+                "Video database must contain a list."
+            )
 
+        return data
+
+    except Exception as error:
+
+        logger.exception(
+            "Could not read video database."
+        )
+
+        raise RuntimeError(
+            "Video database could not be loaded safely."
+        ) from error
+
+
+# =====================================================
+# ذخیره پایگاه داده
+# =====================================================
 
 def save_database(videos):
     """Save video database safely."""
 
-    os.makedirs("data", exist_ok=True)
+    directory = os.path.dirname(
+        VIDEO_DATABASE
+    ) or "."
+
+    os.makedirs(
+        directory,
+        exist_ok=True
+    )
 
     temporary_file = VIDEO_DATABASE + ".tmp"
 
-    with open(temporary_file, "w", encoding="utf-8") as file:
+    with open(
+        temporary_file,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
         json.dump(
             videos,
             file,
@@ -46,8 +109,15 @@ def save_database(videos):
             indent=2
         )
 
-    os.replace(temporary_file, VIDEO_DATABASE)
+    os.replace(
+        temporary_file,
+        VIDEO_DATABASE
+    )
 
+
+# =====================================================
+# ساخت شناسه ویدئو
+# =====================================================
 
 def create_video_id(video_url):
     """Create a stable ID for each video."""
@@ -56,6 +126,10 @@ def create_video_id(video_url):
         video_url.encode("utf-8")
     ).hexdigest()[:16]
 
+
+# =====================================================
+# جمع‌آوری ویدئوهای یک کانال
+# =====================================================
 
 def collect_channel(channel_key, channel_info):
     """Collect videos from one YouTube channel RSS feed."""
@@ -70,22 +144,37 @@ def collect_channel(channel_key, channel_info):
     feed = feedparser.parse(feed_url)
 
     if feed.bozo and not feed.entries:
+
         logger.warning(
             "Could not read channel: %s",
             channel_info["name"]
         )
+
         return []
+
+    if feed.bozo:
+
+        logger.warning(
+            "Channel feed contains parsing warnings: %s",
+            channel_info["name"]
+        )
 
     collected = []
 
     for entry in feed.entries:
 
-        video_url = entry.get("link", "").strip()
+        video_url = entry.get(
+            "link",
+            ""
+        ).strip()
 
         if not video_url:
             continue
 
-        video_title = entry.get("title", "").strip()
+        video_title = entry.get(
+            "title",
+            ""
+        ).strip()
 
         video_description = entry.get(
             "summary",
@@ -97,7 +186,9 @@ def collect_channel(channel_key, channel_info):
             ""
         )
 
-        video_id = create_video_id(video_url)
+        video_id = create_video_id(
+            video_url
+        )
 
         collected.append({
 
@@ -117,31 +208,76 @@ def collect_channel(channel_key, channel_info):
 
             "published": published,
 
-            "collected_at": datetime.now(
-                timezone.utc
-            ).isoformat(),
+            "collected_at": current_time(),
 
             "content_type": "video",
 
+            # Translation
             "translation_status": "pending",
 
+            "description_translation_status": "pending",
+
+            # Classification
             "classification_status": "pending",
 
+            "category": "آموزش دانشگاهی",
+
+            # Summary
             "summary_status": "pending",
 
+            # License review
             "permission_status": "needs_review",
 
+            "license_review_status": "pending",
+
+            "license_verified": False,
+
+            "license_name": None,
+
+            "license_mentions": [],
+
+            "license_source_url": None,
+
+            "license_reviewed_at": None,
+
+            "commercial_use_allowed": None,
+
+            "redistribution_allowed": None,
+
+            "license_review_note": (
+                "Manual license review is required."
+            ),
+
+            # Subtitle
             "subtitle_status": "waiting_for_transcript",
 
-            "publishing_status": "not_published"
+            "subtitle_download_status": "pending",
+
+            "subtitle_translation_status": "pending",
+
+            "original_subtitle_path": None,
+
+            "persian_subtitle_path": None,
+
+            # Educational content
+            "content_creation_status": "waiting_for_license_approval",
+
+            # Publishing
+            "publishing_status": "not_published",
+
+            "created_at": current_time()
 
         })
 
     return collected
 
 
+# =====================================================
+# جمع‌آوری همه کانال‌ها
+# =====================================================
+
 def collect_all():
-    """Collect videos from all configured channels."""
+    """Collect new videos without overwriting existing records."""
 
     database = load_database()
 
@@ -162,21 +298,32 @@ def collect_all():
                 channel_info
             )
 
+            channel_new_count = 0
+
             for video in videos:
 
-                if video["id"] in existing_ids:
+                video_id = video.get("id")
+
+                if not video_id:
+                    continue
+
+                # Existing videos are never replaced.
+                # This preserves manual decisions.
+                if video_id in existing_ids:
                     continue
 
                 database.append(video)
 
                 new_videos.append(video)
 
-                existing_ids.add(video["id"])
+                existing_ids.add(video_id)
+
+                channel_new_count += 1
 
             logger.info(
                 "%s: %s new videos",
                 channel_info["name"],
-                len(videos)
+                channel_new_count
             )
 
         except Exception:
@@ -191,6 +338,11 @@ def collect_all():
     logger.info(
         "Collection completed. New videos: %s",
         len(new_videos)
+    )
+
+    logger.info(
+        "Total videos in database: %s",
+        len(database)
     )
 
     return new_videos
