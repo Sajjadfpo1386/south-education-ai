@@ -1,34 +1,48 @@
+# =====================================================
+# SOUTH EDUCATION AI
+# SUBTITLE GENERATOR
+# VERSION 6.2
+# =====================================================
+
 import os
 import re
 import logging
 import tempfile
 
-from datetime import timedelta
+from config import (
+    SUBTITLE_DIRECTORY,
+    ORIGINAL_SUBTITLE_DIRECTORY,
+    PERSIAN_SUBTITLE_DIRECTORY,
+    SUBTITLE_ENCODING,
+)
 
 from modules.translator import translate_text
 
 
 logger = logging.getLogger(__name__)
 
-VERSION = "6.1"
+VERSION = "6.2"
 
 
 # =====================================================
-# تنظیمات
+# DIRECTORIES
 # =====================================================
 
-SUBTITLE_DIRECTORY = "data/subtitles"
+os.makedirs(SUBTITLE_DIRECTORY, exist_ok=True)
 
-ORIGINAL_SUBTITLE_DIRECTORY = os.path.join(
-    SUBTITLE_DIRECTORY,
-    "original"
+os.makedirs(
+    ORIGINAL_SUBTITLE_DIRECTORY,
+    exist_ok=True
 )
 
-PERSIAN_SUBTITLE_DIRECTORY = SUBTITLE_DIRECTORY
+os.makedirs(
+    PERSIAN_SUBTITLE_DIRECTORY,
+    exist_ok=True
+)
 
 
 # =====================================================
-# الگوهای شناسایی
+# REGEX PATTERNS
 # =====================================================
 
 TIMESTAMP_PATTERN = re.compile(
@@ -57,12 +71,13 @@ INTERNAL_PLACEHOLDER_PATTERN = re.compile(
 
 
 # =====================================================
-# خواندن فایل SRT
+# READ SRT
 # =====================================================
 
 def read_srt(file_path):
 
     if not os.path.isfile(file_path):
+
         raise FileNotFoundError(
             f"Subtitle file not found: {file_path}"
         )
@@ -70,23 +85,30 @@ def read_srt(file_path):
     with open(
         file_path,
         "r",
-        encoding="utf-8-sig"
+        encoding=SUBTITLE_ENCODING
     ) as file:
 
         return file.read()
 
 
 # =====================================================
-# تبدیل زمان SRT به میلی‌ثانیه
+# TIMESTAMP CONVERSION
 # =====================================================
 
 def timestamp_to_milliseconds(timestamp):
+
+    if not isinstance(timestamp, str):
+
+        raise TypeError(
+            "Timestamp must be a string."
+        )
 
     match = TIMESTAMP_PATTERN.fullmatch(
         timestamp.strip()
     )
 
     if not match:
+
         raise ValueError(
             f"Invalid timestamp format: {timestamp}"
         )
@@ -111,7 +133,7 @@ def timestamp_to_milliseconds(timestamp):
 
 
 # =====================================================
-# اعتبارسنجی زمان
+# TIMESTAMP VALIDATION
 # =====================================================
 
 def validate_timestamp(timestamp):
@@ -130,14 +152,15 @@ def validate_timestamp(timestamp):
 
 
 # =====================================================
-# تجزیه فایل SRT
+# PARSE SRT
 # =====================================================
 
 def parse_srt(content):
 
     if not isinstance(content, str):
+
         raise TypeError(
-            "SRT content must be a string"
+            "SRT content must be a string."
         )
 
     content = content.replace(
@@ -150,10 +173,15 @@ def parse_srt(content):
         "\n"
     )
 
-    content = content.lstrip("\ufeff").strip()
+    content = content.lstrip(
+        "\ufeff"
+    ).strip()
 
     if not content:
-        return []
+
+        raise ValueError(
+            "SRT file is empty."
+        )
 
     blocks = re.split(
         r"\n[ \t]*\n+",
@@ -162,9 +190,14 @@ def parse_srt(content):
 
     subtitles = []
 
-    invalid_blocks = 0
+    used_numbers = set()
 
-    for block in blocks:
+    invalid_blocks = []
+
+    for index, block in enumerate(
+        blocks,
+        start=1
+    ):
 
         lines = [
             line.rstrip()
@@ -172,7 +205,8 @@ def parse_srt(content):
         ]
 
         if len(lines) < 3:
-            invalid_blocks += 1
+
+            invalid_blocks.append(index)
             continue
 
         number = lines[0].strip()
@@ -183,18 +217,18 @@ def parse_srt(content):
             number
         ):
 
-            invalid_blocks += 1
+            invalid_blocks.append(index)
             continue
+
+        if number in used_numbers:
+
+            raise ValueError(
+                f"Duplicate subtitle number: {number}"
+            )
 
         if not validate_timestamp(timestamp):
 
-            invalid_blocks += 1
-
-            logger.warning(
-                "Invalid subtitle timestamp: %s",
-                timestamp
-            )
-
+            invalid_blocks.append(index)
             continue
 
         text = "\n".join(
@@ -203,8 +237,16 @@ def parse_srt(content):
 
         if not text:
 
-            invalid_blocks += 1
+            invalid_blocks.append(index)
             continue
+
+        if INTERNAL_PLACEHOLDER_PATTERN.search(text):
+
+            raise ValueError(
+                f"Internal placeholder found in subtitle {number}."
+            )
+
+        used_numbers.add(number)
 
         subtitles.append({
 
@@ -216,15 +258,23 @@ def parse_srt(content):
 
         })
 
+    # هیچ بلوک نامعتبری نباید نادیده گرفته شود.
+
     if invalid_blocks:
 
-        logger.warning(
-            "%s invalid subtitle blocks were ignored",
-            invalid_blocks
+        raise ValueError(
+            "Invalid SRT blocks detected: "
+            + ", ".join(map(str, invalid_blocks))
+        )
+
+    if not subtitles:
+
+        raise ValueError(
+            "No valid subtitles found."
         )
 
     logger.info(
-        "Parsed %s valid subtitle blocks",
+        "Successfully parsed %s subtitles.",
         len(subtitles)
     )
 
@@ -232,7 +282,7 @@ def parse_srt(content):
 
 
 # =====================================================
-# ترجمه هر زیرنویس
+# TRANSLATE ONE SUBTITLE
 # =====================================================
 
 def translate_subtitle(subtitle):
@@ -251,7 +301,7 @@ def translate_subtitle(subtitle):
         subtitle["translation_status"] = "failed"
 
         subtitle["translation_error"] = (
-            "Original subtitle is empty"
+            "Original subtitle is empty."
         )
 
         return subtitle
@@ -265,7 +315,7 @@ def translate_subtitle(subtitle):
         if not isinstance(translated, str):
 
             raise TypeError(
-                "Translation result must be a string"
+                "Translation result must be a string."
             )
 
         translated = translated.strip()
@@ -273,7 +323,7 @@ def translate_subtitle(subtitle):
         if not translated:
 
             raise ValueError(
-                "Empty subtitle translation"
+                "Empty subtitle translation."
             )
 
         if INTERNAL_PLACEHOLDER_PATTERN.search(
@@ -281,7 +331,7 @@ def translate_subtitle(subtitle):
         ):
 
             raise ValueError(
-                "Internal placeholder detected"
+                "Internal placeholder detected."
             )
 
         subtitle["translated_text"] = translated
@@ -312,7 +362,7 @@ def translate_subtitle(subtitle):
 
 
 # =====================================================
-# ترجمه مجموعه زیرنویس‌ها
+# TRANSLATE ALL SUBTITLES
 # =====================================================
 
 def translate_subtitles(subtitles):
@@ -336,27 +386,61 @@ def translate_subtitles(subtitles):
             subtitle.copy()
         )
 
-        translated.append(
-            result
-        )
+        translated.append(result)
 
     return translated
 
 
 # =====================================================
-# بررسی کامل زیرنویس‌های ترجمه‌شده
+# VALIDATE TRANSLATED SUBTITLES
 # =====================================================
 
 def validate_translated_subtitles(subtitles):
 
-    if not subtitles:
+    if not isinstance(subtitles, list):
+
         return False
 
+    if not subtitles:
+
+        return False
+
+    used_numbers = set()
+
     for subtitle in subtitles:
+
+        if not isinstance(subtitle, dict):
+
+            return False
 
         if subtitle.get(
             "translation_status"
         ) != "completed":
+
+            return False
+
+        number = str(
+            subtitle.get("number", "")
+        )
+
+        if not SUBTITLE_NUMBER_PATTERN.fullmatch(
+            number
+        ):
+
+            return False
+
+        if number in used_numbers:
+
+            return False
+
+        used_numbers.add(number)
+
+        timestamp = subtitle.get(
+            "timestamp",
+            ""
+        )
+
+        if not validate_timestamp(timestamp):
 
             return False
 
@@ -382,20 +466,11 @@ def validate_translated_subtitles(subtitles):
 
             return False
 
-        if not validate_timestamp(
-            subtitle.get(
-                "timestamp",
-                ""
-            )
-        ):
-
-            return False
-
     return True
 
 
 # =====================================================
-# ساخت محتوای SRT
+# BUILD SRT
 # =====================================================
 
 def build_srt(subtitles):
@@ -405,7 +480,7 @@ def build_srt(subtitles):
     ):
 
         raise ValueError(
-            "Cannot export incomplete or invalid subtitles"
+            "Cannot export incomplete or invalid subtitles."
         )
 
     output = []
@@ -414,6 +489,7 @@ def build_srt(subtitles):
 
         number = subtitle["number"]
 
+        # زمان اصلی بدون هیچ تغییری حفظ می‌شود.
         timestamp = subtitle["timestamp"]
 
         text = subtitle["translated_text"]
@@ -422,13 +498,11 @@ def build_srt(subtitles):
             f"{number}\n{timestamp}\n{text}"
         )
 
-    return "\n\n".join(
-        output
-    ) + "\n"
+    return "\n\n".join(output) + "\n"
 
 
 # =====================================================
-# ذخیره امن فایل
+# SAFE FILE SAVE
 # =====================================================
 
 def save_srt(content, output_path):
@@ -436,25 +510,29 @@ def save_srt(content, output_path):
     if not isinstance(content, str):
 
         raise TypeError(
-            "SRT content must be a string"
+            "SRT content must be a string."
         )
 
     if not output_path:
 
         raise ValueError(
-            "Output path cannot be empty"
+            "Output path cannot be empty."
+        )
+
+    if not output_path.lower().endswith(".srt"):
+
+        raise ValueError(
+            "Output file must have .srt extension."
         )
 
     directory = os.path.dirname(
-        output_path
+        os.path.abspath(output_path)
     )
 
-    if directory:
-
-        os.makedirs(
-            directory,
-            exist_ok=True
-        )
+    os.makedirs(
+        directory,
+        exist_ok=True
+    )
 
     temp_path = None
 
@@ -464,11 +542,11 @@ def save_srt(content, output_path):
 
             mode="w",
 
-            encoding="utf-8-sig",
+            encoding=SUBTITLE_ENCODING,
 
             newline="\n",
 
-            dir=directory or ".",
+            dir=directory,
 
             delete=False
 
@@ -496,15 +574,13 @@ def save_srt(content, output_path):
             and os.path.exists(temp_path)
         ):
 
-            os.remove(
-                temp_path
-            )
+            os.remove(temp_path)
 
         raise
 
 
 # =====================================================
-# تولید نام فایل خروجی
+# OUTPUT PATH
 # =====================================================
 
 def make_output_path(input_path):
@@ -516,14 +592,14 @@ def make_output_path(input_path):
     if extension.lower() != ".srt":
 
         raise ValueError(
-            "Input file must have .srt extension"
+            "Input file must have .srt extension."
         )
 
     return base + ".fa.srt"
 
 
 # =====================================================
-# جلوگیری از ترجمه مجدد فایل فارسی
+# DETECT PERSIAN SUBTITLE FILE
 # =====================================================
 
 def is_persian_subtitle_file(file_path):
@@ -532,13 +608,11 @@ def is_persian_subtitle_file(file_path):
         file_path
     ).lower()
 
-    return filename.endswith(
-        ".fa.srt"
-    )
+    return filename.endswith(".fa.srt")
 
 
 # =====================================================
-# پردازش فایل زیرنویس
+# PROCESS SRT FILE
 # =====================================================
 
 def process_srt_file(
@@ -555,19 +629,25 @@ def process_srt_file(
     if not input_path.lower().endswith(".srt"):
 
         raise ValueError(
-            "Input file must be an SRT file"
+            "Input file must be an SRT file."
         )
 
     if is_persian_subtitle_file(input_path):
 
         raise ValueError(
-            "Persian subtitle files cannot be translated again"
+            "Persian subtitle files cannot be translated again."
         )
 
     if output_path is None:
 
         output_path = make_output_path(
             input_path
+        )
+
+    if not output_path.lower().endswith(".srt"):
+
+        raise ValueError(
+            "Output file must have .srt extension."
         )
 
     input_absolute = os.path.abspath(
@@ -581,7 +661,7 @@ def process_srt_file(
     if input_absolute == output_absolute:
 
         raise ValueError(
-            "Input and output paths must be different"
+            "Input and output paths must be different."
         )
 
     logger.info(
@@ -595,17 +675,11 @@ def process_srt_file(
         input_path
     )
 
-    # تجزیه زیرنویس‌ها
+    # تجزیه سخت‌گیرانه فایل
 
     subtitles = parse_srt(
         content
     )
-
-    if not subtitles:
-
-        raise ValueError(
-            "No valid subtitles found"
-        )
 
     # ترجمه
 
@@ -613,7 +687,7 @@ def process_srt_file(
         subtitles
     )
 
-    # بررسی خطاها
+    # بررسی ترجمه‌های ناموفق
 
     failed = [
 
@@ -641,7 +715,7 @@ def process_srt_file(
     ):
 
         raise RuntimeError(
-            "Translated subtitles validation failed"
+            "Translated subtitles validation failed."
         )
 
     # ساخت فایل فارسی
@@ -680,7 +754,7 @@ def process_srt_file(
 
 
 # =====================================================
-# پردازش زیرنویس ویدئو با شناسه
+# PROCESS VIDEO SUBTITLE
 # =====================================================
 
 def process_video_subtitle(
@@ -691,10 +765,8 @@ def process_video_subtitle(
     if not video_id:
 
         raise ValueError(
-            "Video ID cannot be empty"
+            "Video ID cannot be empty."
         )
-
-    # جلوگیری از استفاده از مسیر غیرمجاز
 
     safe_video_id = re.sub(
         r"[^a-zA-Z0-9_-]",
@@ -705,13 +777,14 @@ def process_video_subtitle(
     if not safe_video_id:
 
         raise ValueError(
-            "Invalid video ID"
+            "Invalid video ID."
         )
 
-    os.makedirs(
-        PERSIAN_SUBTITLE_DIRECTORY,
-        exist_ok=True
-    )
+    if not os.path.isfile(input_path):
+
+        raise FileNotFoundError(
+            f"Original subtitle not found: {input_path}"
+        )
 
     output_path = os.path.join(
 
@@ -728,7 +801,7 @@ def process_video_subtitle(
 
 
 # =====================================================
-# پردازش گروهی فایل‌ها
+# PROCESS SUBTITLE DIRECTORY
 # =====================================================
 
 def process_subtitle_directory(directory):
@@ -773,16 +846,13 @@ def process_subtitle_directory(directory):
                 input_path
             )
 
-            results.append(
-                result
-            )
+            results.append(result)
 
         except Exception as error:
 
-            logger.error(
-                "Subtitle processing failed for %s: %s",
-                filename,
-                error
+            logger.exception(
+                "Subtitle processing failed for %s",
+                filename
             )
 
             results.append({
@@ -801,7 +871,7 @@ def process_subtitle_directory(directory):
 
 
 # =====================================================
-# پردازش زیرنویس‌های اصلی
+# PROCESS ORIGINAL SUBTITLES
 # =====================================================
 
 def process_original_subtitles():
@@ -812,24 +882,30 @@ def process_original_subtitles():
 
 
 # =====================================================
-# گزارش وضعیت
+# SUBTITLE STATISTICS
 # =====================================================
 
 def get_subtitle_statistics(results):
 
-    completed = 0
+    completed = sum(
 
-    failed = 0
+        1
 
-    for result in results:
+        for result in results
 
-        if result.get("status") == "completed":
+        if result.get("status") == "completed"
 
-            completed += 1
+    )
 
-        else:
+    failed = sum(
 
-            failed += 1
+        1
+
+        for result in results
+
+        if result.get("status") != "completed"
+
+    )
 
     return {
 
