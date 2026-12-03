@@ -1,4 +1,4 @@
-```python
+
 # =====================================================
 # SOUTH EDUCATION AI
 # TRANSLATOR MODULE
