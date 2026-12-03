@@ -4,21 +4,27 @@ from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
-VERSION = "6.1"
+VERSION = "6.2"
 
 
 LICENSE_KEYWORDS = {
     "cc-by-nc-sa": "CC BY-NC-SA",
+    "cc by-nc-sa": "CC BY-NC-SA",
     "cc-by-nc": "CC BY-NC",
+    "cc by-nc": "CC BY-NC",
     "cc-by-sa": "CC BY-SA",
+    "cc by-sa": "CC BY-SA",
     "cc-by": "CC BY",
+    "cc by": "CC BY",
     "cc0": "CC0",
     "public domain": "Public Domain",
     "creative commons": "Creative Commons - Exact License Unknown",
 }
 
+MANUAL_STATUSES = {"approved", "blocked"}
 
-MANUAL_STATUSES = {
+VALID_STATUSES = {
+    "needs_review",
     "approved",
     "blocked",
 }
@@ -31,19 +37,26 @@ def current_time():
 def find_license_mentions(text):
     """
     Detect license wording only.
-    Detection does not mean permission is verified.
+    Detection does not verify permission.
     """
 
     text = str(text or "").lower()
 
     found = []
 
-    for keyword, license_name in LICENSE_KEYWORDS.items():
+    # Check longer license names first.
+    keywords = sorted(
+        LICENSE_KEYWORDS.items(),
+        key=lambda item: len(item[0]),
+        reverse=True
+    )
+
+    for keyword, license_name in keywords:
 
         pattern = (
-            r"(?<![a-z0-9])"
+            r"(?<![a-z0-9-])"
             + re.escape(keyword)
-            + r"(?![a-z0-9])"
+            + r"(?![a-z0-9-])"
         )
 
         if re.search(pattern, text):
@@ -58,8 +71,8 @@ def check_license(video):
     """
     Detect possible license information.
 
-    Never automatically approves a video.
-    Preserves manual approval or blocking decisions.
+    Never automatically approves or blocks a video.
+    Preserves manual decisions.
     """
 
     if not isinstance(video, dict):
@@ -67,89 +80,52 @@ def check_license(video):
 
     previous_status = video.get("permission_status")
 
-    description = str(
-        video.get("description", "") or ""
+    description = str(video.get("description", "") or "")
+    title = str(video.get("title", "") or "")
+
+    mentions = find_license_mentions(
+        title + " " + description
     )
-
-    title = str(
-        video.get("title", "") or ""
-    )
-
-    combined_text = title + " " + description
-
-    mentions = find_license_mentions(combined_text)
 
     video["license_mentions"] = mentions
 
-    # Preserve manual decisions.
+    # Preserve manually approved or blocked decisions.
     if previous_status in MANUAL_STATUSES:
 
         video["permission_status"] = previous_status
+        video["license_review_status"] = "manually_reviewed"
 
-        video.setdefault(
-            "license_review_status",
-            "manually_reviewed"
-        )
-
-        video.setdefault(
-            "license_verified",
+        video["license_verified"] = (
             previous_status == "approved"
         )
 
         return video
 
-    # Unknown or unreviewed videos need human review.
+    # Every other video remains pending human review.
     video["permission_status"] = "needs_review"
-
     video["license_review_status"] = "pending"
+    video["license_verified"] = False
 
-    video.setdefault(
-        "license_verified",
-        False
-    )
-
-    video.setdefault(
-        "commercial_use_allowed",
-        None
-    )
-
-    video.setdefault(
-        "redistribution_allowed",
-        None
-    )
-
-    video.setdefault(
-        "license_source_url",
-        None
-    )
-
-    video.setdefault(
-        "license_name",
-        None
-    )
-
-    video.setdefault(
-        "license_reviewed_at",
-        None
-    )
+    video.setdefault("commercial_use_allowed", None)
+    video.setdefault("redistribution_allowed", None)
+    video.setdefault("license_source_url", None)
+    video.setdefault("license_name", None)
+    video.setdefault("license_reviewed_at", None)
 
     if mentions:
-
         video["license_review_note"] = (
             "Possible license wording detected. "
-            "The original license and its conditions "
-            "must be checked manually."
+            "Original license and conditions require "
+            "manual verification."
         )
-
     else:
-
         video["license_review_note"] = (
             "No clear license information detected. "
             "Manual permission verification is required."
         )
 
     logger.info(
-        "License review required for video %s",
+        "Manual license review required for video %s",
         video.get("id")
     )
 
@@ -165,24 +141,22 @@ def approve_license(
     note=None
 ):
     """
-    Manually approve a video after human verification.
+    Record a human-approved license decision.
+
+    Call only after actual manual verification.
     """
 
     if not isinstance(video, dict):
         raise TypeError("Video must be a dictionary.")
 
     video["permission_status"] = "approved"
-
     video["license_review_status"] = "manually_reviewed"
-
     video["license_verified"] = True
 
     video["license_name"] = license_name
-
     video["license_source_url"] = source_url
 
     video["commercial_use_allowed"] = commercial_use_allowed
-
     video["redistribution_allowed"] = redistribution_allowed
 
     video["license_reviewed_at"] = current_time()
@@ -205,20 +179,17 @@ def block_license(
     source_url=None
 ):
     """
-    Manually block unauthorized or unsuitable content.
+    Record a human-issued blocking decision.
     """
 
     if not isinstance(video, dict):
         raise TypeError("Video must be a dictionary.")
 
     video["permission_status"] = "blocked"
-
     video["license_review_status"] = "manually_reviewed"
-
     video["license_verified"] = False
 
     video["license_source_url"] = source_url
-
     video["license_reviewed_at"] = current_time()
 
     video["license_review_note"] = (
@@ -235,7 +206,7 @@ def block_license(
 
 def check_all(videos):
     """
-    Review all videos without overwriting
+    Check license mentions without changing
     manually approved or blocked decisions.
     """
 
@@ -245,25 +216,33 @@ def check_all(videos):
 
     for video in videos:
 
-        try:
+        if not isinstance(video, dict):
+            logger.error("Invalid video record skipped.")
+            continue
 
+        previous_status = video.get("permission_status")
+
+        try:
             check_license(video)
 
         except Exception:
 
             logger.exception(
-                "License check failed for %s",
-                video.get("id") if isinstance(video, dict) else "unknown"
+                "License check failed for video %s",
+                video.get("id", "unknown")
             )
 
-            if isinstance(video, dict):
+            # Never overwrite a manual decision.
+            if previous_status in MANUAL_STATUSES:
+                video["permission_status"] = previous_status
+                video["license_review_status"] = "manually_reviewed"
+                video["license_verified"] = (
+                    previous_status == "approved"
+                )
 
-                if video.get("permission_status") not in MANUAL_STATUSES:
-
-                    video["permission_status"] = "needs_review"
-
-                    video["license_review_status"] = "pending"
-
-                    video["license_verified"] = False
+            else:
+                video["permission_status"] = "needs_review"
+                video["license_review_status"] = "pending"
+                video["license_verified"] = False
 
     return videos
