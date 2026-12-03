@@ -1,40 +1,71 @@
 name: South Education AI
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
-
   workflow_dispatch:
+
+  schedule:
+    - cron: "0 * * * *"
 
 permissions:
   contents: write
 
+concurrency:
+  group: south-education-ai
+  cancel-in-progress: false
+
 jobs:
-  run-bot:
+  run-system:
+
     runs-on: ubuntu-latest
 
+    timeout-minutes: 15
+
     steps:
-      - name: Download Repository
+
+      # 1. دریافت کد پروژه
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
 
+      # 2. نصب Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      # 3. نصب کتابخانه‌ها
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. آماده‌سازی پایگاه داده
+      - name: Prepare database
+        run: |
+          mkdir -p data
+          if [ ! -f data/videos.json ]; then
+            echo "[]" > data/videos.json
+          fi
+          if [ ! -f data/archive.json ]; then
+            echo "[]" > data/archive.json
+          fi
+
+      # 5. اجرای سیستم
       - name: Run South Education AI
         run: python main.py
 
-      - name: Save Database
+      # 6. ذخیره اطلاعات پردازش‌شده
+      - name: Save database changes
         run: |
           git config user.name "South Education AI"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add data/videos.json
+          git add data/videos.json data/archive.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update video database"
-            git push origin HEAD:main
+            git commit -m "Update South Education AI database"
+            git push
+          else
+            echo "No database changes."
           fi
