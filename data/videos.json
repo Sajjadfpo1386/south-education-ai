@@ -1,0 +1,407 @@
+{
+  "stanford_rkByitBwAQo": {
+    "id": "rkByitBwAQo",
+    "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 8 - Diffusion LLMs",
+    "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
+    "published": "2026-12-01T18:00:31+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131156+00:00"
+  },
+  "stanford_svGRZtwuUs4": {
+    "id": "svGRZtwuUs4",
+    "title": "AI Agent Safety: Prompt Injection & Guardrails | Stanford CS329Z Lecture 14 with Diyi Yang",
+    "url": "https://www.youtube.com/watch?v=svGRZtwuUs4",
+    "published": "2026-12-01T16:00:33+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131205+00:00"
+  },
+  "stanford_Om_E0KNlXrE": {
+    "id": "Om_E0KNlXrE",
+    "title": "Sharpness, Edge of Stability & Flat Minima | Stanford CS312 Lecture 6 with Suhas Kotha",
+    "url": "https://www.youtube.com/watch?v=Om_E0KNlXrE",
+    "published": "2026-11-30T20:00:20+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131240+00:00"
+  },
+  "stanford_heiGKFgvJvk": {
+    "id": "heiGKFgvJvk",
+    "title": "How SWE-bench Was Built | Stanford CS329Z Guest Lecture with Carlos Jimenez, Alex Wettig & John Yang",
+    "url": "https://www.youtube.com/watch?v=heiGKFgvJvk",
+    "published": "2026-11-30T17:51:10+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131265+00:00"
+  },
+  "stanford_yYdwC786e1A": {
+    "id": "yYdwC786e1A",
+    "title": "Loss Landscapes: Basins, River Valleys & Saddle Points | Stanford CS312 Lecture 5 with Suhas Kotha",
+    "url": "https://www.youtube.com/watch?v=yYdwC786e1A",
+    "published": "2026-11-29T20:00:02+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131290+00:00"
+  },
+  "stanford_hpkd9OYyrXU": {
+    "id": "hpkd9OYyrXU",
+    "title": "Optimization Hyperparameter Invariants Predictions | Stanford CS312 Quiz Review Tatsunori Hashimoto",
+    "url": "https://www.youtube.com/watch?v=hpkd9OYyrXU",
+    "published": "2026-11-28T20:00:31+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131313+00:00"
+  },
+  "stanford_J61-q-mk9y0": {
+    "id": "J61-q-mk9y0",
+    "title": "LLM-as-a-Judge: How to Grade AI Agents | Stanford CS329Z Lecture 13 with John Yang",
+    "url": "https://www.youtube.com/watch?v=J61-q-mk9y0",
+    "published": "2026-11-28T16:00:24+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131336+00:00"
+  },
+  "stanford_2tprCux3XqY": {
+    "id": "2tprCux3XqY",
+    "title": "Swipe Right, Swipe Left: Type I vs. Type II Errors Explained by Kristin Sainani & Regina Nuzzo",
+    "url": "https://www.youtube.com/watch?v=2tprCux3XqY",
+    "published": "2026-11-27T23:00:23+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131360+00:00"
+  },
+  "stanford_bZCbIoeY1fQ": {
+    "id": "bZCbIoeY1fQ",
+    "title": "µP & Muon: Scaling Optimizers to Infinite Width | Stanford CS312 Lecture 4 with Tatsunori Hashimoto",
+    "url": "https://www.youtube.com/watch?v=bZCbIoeY1fQ",
+    "published": "2026-11-27T20:00:06+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131388+00:00"
+  },
+  "stanford_aDHf1r6ZZRA": {
+    "id": "aDHf1r6ZZRA",
+    "title": "Andrew Ng on Building AI Agents | Stanford CS329Z Fireside Chat with Andrew Ng & Diyi Yang",
+    "url": "https://www.youtube.com/watch?v=aDHf1r6ZZRA",
+    "published": "2026-11-27T16:00:26+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131430+00:00"
+  },
+  "stanford_wdjnAOrS7f8": {
+    "id": "wdjnAOrS7f8",
+    "title": "Noisy Quadratic Model, Momentum & Weight Decay | Stanford CS312 Lecture 3 with Tatsunori Hashimoto",
+    "url": "https://www.youtube.com/watch?v=wdjnAOrS7f8",
+    "published": "2026-11-26T20:00:30+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131451+00:00"
+  },
+  "stanford__iVIugwpiUI": {
+    "id": "_iVIugwpiUI",
+    "title": "How to Evaluate AI Agents: Benchmark Design | Stanford CS329Z Lecture 12 with John Yang",
+    "url": "https://www.youtube.com/watch?v=_iVIugwpiUI",
+    "published": "2026-11-26T16:00:09+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131469+00:00"
+  },
+  "stanford_GaUI0MqNx-Q": {
+    "id": "GaUI0MqNx-Q",
+    "title": "Basic Hyperparameter Tuning and Scaling Predictions | Stanford CS312 Quiz Review with Suhas Kotha",
+    "url": "https://www.youtube.com/watch?v=GaUI0MqNx-Q",
+    "published": "2026-11-25T20:00:08+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131489+00:00"
+  },
+  "stanford_y2cwbmOy12U": {
+    "id": "y2cwbmOy12U",
+    "title": "Better Data for AI Agents: Data Selection & Quality | Stanford CS329Z Lecture 11 with John Yang",
+    "url": "https://www.youtube.com/watch?v=y2cwbmOy12U",
+    "published": "2026-11-25T16:00:13+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131508+00:00"
+  },
+  "stanford_HbgZFwWj4vY": {
+    "id": "HbgZFwWj4vY",
+    "title": "What Data Do AI Agents Need? | Stanford CS329Z Lecture 10 with John Yang",
+    "url": "https://www.youtube.com/watch?v=HbgZFwWj4vY",
+    "published": "2026-11-24T19:13:46+00:00",
+    "channel": "Stanford Online",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.131528+00:00"
+  },
+  "mit_FLadXppbuE0": {
+    "id": "FLadXppbuE0",
+    "title": "Lecture 15 on Topic 10: Metallic Glass",
+    "url": "https://www.youtube.com/watch?v=FLadXppbuE0",
+    "published": "2026-11-30T19:15:06+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285129+00:00"
+  },
+  "mit_uqFwmaLoQcw": {
+    "id": "uqFwmaLoQcw",
+    "title": "Building Climate and Energy Resilience through Education Live Webcast",
+    "url": "https://www.youtube.com/watch?v=uqFwmaLoQcw",
+    "published": "2026-11-17T15:23:41+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285172+00:00"
+  },
+  "mit_QMt6FEuXz0s": {
+    "id": "QMt6FEuXz0s",
+    "title": "Optical Illusions!",
+    "url": "https://www.youtube.com/watch?v=QMt6FEuXz0s",
+    "published": "2026-11-16T18:00:17+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285192+00:00"
+  },
+  "mit_8hiGWBQ94WU": {
+    "id": "8hiGWBQ94WU",
+    "title": "Lecture 5 on Topic 5: Viscosity of Glass",
+    "url": "https://www.youtube.com/watch?v=8hiGWBQ94WU",
+    "published": "2026-11-13T15:13:31+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285212+00:00"
+  },
+  "mit_MUn9aT8lOXA": {
+    "id": "MUn9aT8lOXA",
+    "title": "Lecture 6 on Topic 6: Glass Shaping",
+    "url": "https://www.youtube.com/watch?v=MUn9aT8lOXA",
+    "published": "2026-11-13T15:13:31+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285232+00:00"
+  },
+  "mit_08v3PPgmL0E": {
+    "id": "08v3PPgmL0E",
+    "title": "Lecture 10 on Topic 8: Mechanical Properties",
+    "url": "https://www.youtube.com/watch?v=08v3PPgmL0E",
+    "published": "2026-11-13T15:13:28+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285250+00:00"
+  },
+  "mit_FnNwGxlrt3U": {
+    "id": "FnNwGxlrt3U",
+    "title": "Lecture 2 on Topic 2: Classes of Amorphous Materials",
+    "url": "https://www.youtube.com/watch?v=FnNwGxlrt3U",
+    "published": "2026-11-13T15:13:26+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285269+00:00"
+  },
+  "mit_6q0qeDNrz6g": {
+    "id": "6q0qeDNrz6g",
+    "title": "Lecture 23 on Topic 15: Characterizing the Amorphous State",
+    "url": "https://www.youtube.com/watch?v=6q0qeDNrz6g",
+    "published": "2026-11-13T15:13:24+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285287+00:00"
+  },
+  "mit_ApjChL4yFZs": {
+    "id": "ApjChL4yFZs",
+    "title": "Lecture 1 on Topic 1: Fundamentals of the Amorphous State",
+    "url": "https://www.youtube.com/watch?v=ApjChL4yFZs",
+    "published": "2026-11-13T15:13:22+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285306+00:00"
+  },
+  "mit_VIZJyt0eeBA": {
+    "id": "VIZJyt0eeBA",
+    "title": "Lecture 9: MIT Glass Lab Tour",
+    "url": "https://www.youtube.com/watch?v=VIZJyt0eeBA",
+    "published": "2026-11-13T15:13:20+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285324+00:00"
+  },
+  "mit_5cwOeOKrA4A": {
+    "id": "5cwOeOKrA4A",
+    "title": "Lecture 17 on Topic 12: Amorphous Silicon Macroelectronics",
+    "url": "https://www.youtube.com/watch?v=5cwOeOKrA4A",
+    "published": "2026-11-13T15:13:18+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285342+00:00"
+  },
+  "mit_nrVaAz9KCms": {
+    "id": "nrVaAz9KCms",
+    "title": "Lecture 16 on Topic 11: Electrical and Transport Properties",
+    "url": "https://www.youtube.com/watch?v=nrVaAz9KCms",
+    "published": "2026-11-13T15:13:15+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285361+00:00"
+  },
+  "mit_wiLU4MMAS04": {
+    "id": "wiLU4MMAS04",
+    "title": "Lecture 7 on Topic 6: Glass Shaping",
+    "url": "https://www.youtube.com/watch?v=wiLU4MMAS04",
+    "published": "2026-11-13T15:13:13+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285381+00:00"
+  },
+  "mit_17hvcCboukw": {
+    "id": "17hvcCboukw",
+    "title": "Lecture 22 on Topic 15: Characterizing the Amorphous State",
+    "url": "https://www.youtube.com/watch?v=17hvcCboukw",
+    "published": "2026-11-13T15:13:12+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285400+00:00"
+  },
+  "mit_5ZgnEiA4oj0": {
+    "id": "5ZgnEiA4oj0",
+    "title": "Lecture 24 on Topic 16: Biomineralization",
+    "url": "https://www.youtube.com/watch?v=5ZgnEiA4oj0",
+    "published": "2026-11-13T15:13:10+00:00",
+    "channel": "MIT OpenCourseWare",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.285447+00:00"
+  },
+  "ibm_z154n4aT5bw": {
+    "id": "z154n4aT5bw",
+    "title": "Agent Capability vs Permission",
+    "url": "https://www.youtube.com/watch?v=z154n4aT5bw",
+    "published": "2026-12-02T17:00:13+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447218+00:00"
+  },
+  "ibm_RftbME3RVM4": {
+    "id": "RftbME3RVM4",
+    "title": "Anthropic tests AI's self-control, plus the cyberattacks that weren't",
+    "url": "https://www.youtube.com/watch?v=RftbME3RVM4",
+    "published": "2026-12-02T09:30:39+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447255+00:00"
+  },
+  "ibm_j04HOCQgRrA": {
+    "id": "j04HOCQgRrA",
+    "title": "Can You Prove What Data Your AI Is Using?",
+    "url": "https://www.youtube.com/watch?v=j04HOCQgRrA",
+    "published": "2026-12-01T12:00:16+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447274+00:00"
+  },
+  "ibm_sJf0dOU2JJs": {
+    "id": "sJf0dOU2JJs",
+    "title": "Why \"Fixing\" Vulnerabilities Fails",
+    "url": "https://www.youtube.com/watch?v=sJf0dOU2JJs",
+    "published": "2026-11-30T17:00:11+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447294+00:00"
+  },
+  "ibm_A4mVHSblhXM": {
+    "id": "A4mVHSblhXM",
+    "title": "AI Coding Agents: Can You Trust the Code Enough to Ship?",
+    "url": "https://www.youtube.com/watch?v=A4mVHSblhXM",
+    "published": "2026-11-30T12:00:21+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447311+00:00"
+  },
+  "ibm_iR4Cy-RURbo": {
+    "id": "iR4Cy-RURbo",
+    "title": "Why AI Agents Need Sandboxes for Security & Access Control",
+    "url": "https://www.youtube.com/watch?v=iR4Cy-RURbo",
+    "published": "2026-11-29T12:00:11+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447329+00:00"
+  },
+  "ibm_8zo0sFIhTPI": {
+    "id": "8zo0sFIhTPI",
+    "title": "Is AI too pessimistic? Plus, Jensen Huang returns to NVIDIA",
+    "url": "https://www.youtube.com/watch?v=8zo0sFIhTPI",
+    "published": "2026-11-27T11:00:32+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447347+00:00"
+  },
+  "ibm__iTbNy5aOR0": {
+    "id": "_iTbNy5aOR0",
+    "title": "AI Agent Architecture: Where Does Your Agent Actually Run?",
+    "url": "https://www.youtube.com/watch?v=_iTbNy5aOR0",
+    "published": "2026-11-26T12:00:20+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447363+00:00"
+  },
+  "ibm_51rbs_HA3m4": {
+    "id": "51rbs_HA3m4",
+    "title": "OpenAI's $1.2M bug hunt, Grok Bot after dark & Optimizely malware",
+    "url": "https://www.youtube.com/watch?v=51rbs_HA3m4",
+    "published": "2026-11-25T10:30:58+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447395+00:00"
+  },
+  "ibm_OX9-zSfT4xI": {
+    "id": "OX9-zSfT4xI",
+    "title": "What Is Sovereign AI? Data, Models & AI Agents Explained",
+    "url": "https://www.youtube.com/watch?v=OX9-zSfT4xI",
+    "published": "2026-11-24T12:00:16+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447442+00:00"
+  },
+  "ibm_h4tHDFCPmQE": {
+    "id": "h4tHDFCPmQE",
+    "title": "Vibe Coding vs. Agentic Coding: Which Should You Use?",
+    "url": "https://www.youtube.com/watch?v=h4tHDFCPmQE",
+    "published": "2026-11-23T12:00:09+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447470+00:00"
+  },
+  "ibm_IYVqarjWO2g": {
+    "id": "IYVqarjWO2g",
+    "title": "AI Accelerators vs. CPUs: Why They Think Differently",
+    "url": "https://www.youtube.com/watch?v=IYVqarjWO2g",
+    "published": "2026-11-22T12:00:34+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447490+00:00"
+  },
+  "ibm_hWQjNS8iP7M": {
+    "id": "hWQjNS8iP7M",
+    "title": "Drug Design's Hidden Challenge",
+    "url": "https://www.youtube.com/watch?v=hWQjNS8iP7M",
+    "published": "2026-11-20T17:00:35+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447509+00:00"
+  },
+  "ibm_Y6npte_lEKU": {
+    "id": "Y6npte_lEKU",
+    "title": "Anthropic goes public, ChatGPT gets a wallet & AI designs new drugs",
+    "url": "https://www.youtube.com/watch?v=Y6npte_lEKU",
+    "published": "2026-11-20T09:30:19+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447528+00:00"
+  },
+  "ibm_4LINhsEZEDI": {
+    "id": "4LINhsEZEDI",
+    "title": "4 Types of AI Agent Loops: From Human-Led to Autonomous",
+    "url": "https://www.youtube.com/watch?v=4LINhsEZEDI",
+    "published": "2026-11-19T12:00:08+00:00",
+    "channel": "IBM Technology",
+    "status": "discovered",
+    "discovered_at": "2026-12-03T08:21:00.447547+00:00"
+  }
+}
