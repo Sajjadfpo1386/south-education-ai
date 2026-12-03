@@ -1,7 +1,5 @@
-
 import os
 import json
-import time
 import logging
 import urllib.request
 import urllib.parse
@@ -9,38 +7,165 @@ import xml.etree.ElementTree as ET
 
 from datetime import datetime, timezone
 
+
 # =====================================================
 # SOUTH EDUCATION AI
-# Version 1.0
+# VERSION 2.0
 # =====================================================
 
 PROJECT_NAME = "South Education AI"
-VERSION = "1.0"
+VERSION = "2.0"
 
 BASE_DIR = "data"
+
 DATABASE_FILE = os.path.join(BASE_DIR, "videos.json")
 LOG_FILE = os.path.join(BASE_DIR, "system.log")
+
+
+# =====================================================
+# CHANNELS
+# =====================================================
 
 CHANNELS = {
     "stanford": {
         "name": "Stanford Online",
         "id": "UCBa5G_ESCn8Yd4vw5U-gIcg"
     },
+
     "mit": {
         "name": "MIT OpenCourseWare",
         "id": "UCEBb1b_L6zDS3xTUrIALZOw"
     },
+
     "ibm": {
         "name": "IBM Technology",
         "id": "UCKWaEZ-_VweaEx1j62do_vQ"
     }
 }
 
+
+# =====================================================
+# XML NAMESPACES
+# =====================================================
+
 NAMESPACES = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
     "media": "http://search.yahoo.com/mrss/"
 }
+
+
+# =====================================================
+# SCIENTIFIC CATEGORIES
+# =====================================================
+
+CATEGORIES = {
+
+    "هوش مصنوعی و یادگیری ماشین": [
+        "artificial intelligence", "machine learning",
+        "deep learning", "neural network",
+        "آموزش ماشین", "یادگیری ماشین",
+        "هوش مصنوعی", "شبکه عصبی",
+        "generative ai", "llm"
+    ],
+
+    "مهندسی برق و الکترونیک": [
+        "electrical engineering", "electronics",
+        "circuit", "semiconductor",
+        "power system", "signal processing",
+        "مهندسی برق", "الکترونیک",
+        "مدار", "نیمه هادی", "پردازش سیگنال"
+    ],
+
+    "کامپیوتر و برنامه نویسی": [
+        "computer science", "programming",
+        "software engineering", "python",
+        "java", "algorithm", "database",
+        "برنامه نویسی", "علوم کامپیوتر",
+        "الگوریتم", "نرم افزار"
+    ],
+
+    "فیزیک و نجوم": [
+        "physics", "astronomy", "quantum",
+        "relativity", "cosmology",
+        "فیزیک", "نجوم", "کوانتوم",
+        "کیهان شناسی"
+    ],
+
+    "ریاضیات و آمار": [
+        "mathematics", "calculus", "algebra",
+        "statistics", "probability",
+        "ریاضیات", "حساب دیفرانسیل",
+        "جبر", "آمار", "احتمال"
+    ],
+
+    "پزشکی و علوم زیستی": [
+        "medicine", "biology", "medical",
+        "genetics", "biotechnology",
+        "م پزشکی", "زیست شناسی",
+        "ژنتیک", "زیست فناوری"
+    ],
+
+    "شیمی و علوم مواد": [
+        "chemistry", "chemical engineering",
+        "materials science", "nanotechnology",
+        "شیمی", "مهندسی شیمی",
+        "علوم مواد", "فناوری نانو"
+    ],
+
+    "مهندسی مکانیک و عمران": [
+        "mechanical engineering",
+        "civil engineering", "thermodynamics",
+        "fluid mechanics", "ساختمان",
+        "مکانیک", "مهندسی عمران",
+        "ترمودینامیک", "مکانیک سیالات"
+    ],
+
+    "رباتیک و مکاترونیک": [
+        "robotics", "robot", "automation",
+        "mechatronics", "autonomous systems",
+        "رباتیک", "ربات", "اتوماسیون",
+        "مکاترونیک", "سیستم خودمختار"
+    ],
+
+    "محیط زیست و علوم زمین": [
+        "environment", "climate change",
+        "geology", "earth science",
+        "sustainability", "محیط زیست",
+        "تغییرات اقلیمی", "زمین شناسی"
+    ],
+
+    "اقتصاد و مدیریت": [
+        "economics", "management",
+        "business", "finance", "marketing",
+        "اقتصاد", "مدیریت", "کسب و کار",
+        "مالی", "بازاریابی"
+    ],
+
+    "علوم انسانی و اجتماعی": [
+        "psychology", "sociology",
+        "philosophy", "history",
+        "political science", "روانشناسی",
+        "جامعه شناسی", "فلسفه",
+        "تاریخ"
+    ],
+
+    "آموزش دانشگاهی": [
+        "lecture", "course", "university",
+        "education", "tutorial",
+        "آموزش", "دانشگاه", "درس",
+        "دوره آموزشی", "کلاس"
+    ],
+
+    "فناوری های نوین": [
+        "technology", "innovation",
+        "blockchain", "cybersecurity",
+        "cloud computing", "quantum computing",
+        "فناوری", "نوآوری", "بلاکچین",
+        "امنیت سایبری", "رایانش ابری"
+    ]
+}
+
 
 # =====================================================
 # INITIALIZATION
@@ -55,45 +180,63 @@ logging.basicConfig(
     encoding="utf-8"
 )
 
+
 # =====================================================
 # DATABASE
 # =====================================================
 
+def empty_database():
+
+    return {
+        "project": PROJECT_NAME,
+        "version": VERSION,
+        "videos": {},
+        "channels": {},
+        "last_update": None
+    }
+
+
 def load_database():
 
     if not os.path.exists(DATABASE_FILE):
-        return {
-            "project": PROJECT_NAME,
-            "version": VERSION,
-            "videos": {},
-            "channels": {},
-            "last_update": None
-        }
+        return empty_database()
 
-    try:
-        with open(
-            DATABASE_FILE,
-            "r",
-            encoding="utf-8"
-        ) as file:
+    with open(
+        DATABASE_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
 
-            data = json.load(file)
+        data = json.load(file)
 
-        if not isinstance(data, dict):
-            raise ValueError("Invalid database format")
+    if not isinstance(data, dict):
+        raise RuntimeError("Invalid database format")
 
-        data.setdefault("videos", {})
-        data.setdefault("channels", {})
+    # Support old database structure
+    if "videos" not in data:
 
-        return data
+        old_data = data
 
-    except (json.JSONDecodeError, ValueError):
+        data = empty_database()
 
-        logging.exception("Database could not be read")
+        for key, value in old_data.items():
 
-        raise RuntimeError(
-            "Database is damaged. Backup required."
-        )
+            if isinstance(value, dict) and "video_id" in value:
+                data["videos"][key] = value
+
+    data.setdefault("project", PROJECT_NAME)
+    data.setdefault("version", VERSION)
+    data.setdefault("videos", {})
+    data.setdefault("channels", {})
+    data.setdefault("last_update", None)
+
+    if not isinstance(data["videos"], dict):
+        data["videos"] = {}
+
+    if not isinstance(data["channels"], dict):
+        data["channels"] = {}
+
+    return data
 
 
 def save_database(database):
@@ -122,6 +265,55 @@ def save_database(database):
         DATABASE_FILE
     )
 
+
+# =====================================================
+# CATEGORY DETECTION
+# =====================================================
+
+def detect_categories(title, description):
+
+    text = (
+        str(title) + " " + str(description)
+    ).lower()
+
+    results = {}
+
+    for category, keywords in CATEGORIES.items():
+
+        score = 0
+
+        for keyword in keywords:
+
+            if keyword.lower() in text:
+                score += 1
+
+        if score > 0:
+            results[category] = score
+
+    sorted_results = sorted(
+        results.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    if not sorted_results:
+
+        return {
+            "primary": "دسته بندی نشده",
+            "related": [],
+            "scores": {}
+        }
+
+    return {
+        "primary": sorted_results[0][0],
+        "related": [
+            item[0]
+            for item in sorted_results[1:]
+        ],
+        "scores": dict(sorted_results)
+    }
+
+
 # =====================================================
 # YOUTUBE RSS
 # =====================================================
@@ -139,7 +331,7 @@ def fetch_channel(channel):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "SouthEducationAI/1.0"
+            "User-Agent": "SouthEducationAI/2.0"
         }
     )
 
@@ -154,4 +346,341 @@ def fetch_channel(channel):
 
     videos = []
 
-    entries
+    entries = root.findall(
+        "atom:entry",
+        NAMESPACES
+    )
+
+    for entry in entries:
+
+        video_id = entry.findtext(
+            "yt:videoId",
+            default="",
+            namespaces=NAMESPACES
+        )
+
+        title = entry.findtext(
+            "atom:title",
+            default="",
+            namespaces=NAMESPACES
+        )
+
+        published = entry.findtext(
+            "atom:published",
+            default="",
+            namespaces=NAMESPACES
+        )
+
+        author = entry.findtext(
+            "atom:author/atom:name",
+            default="",
+            namespaces=NAMESPACES
+        )
+
+        description = entry.findtext(
+            "media:group/media:description",
+            default="",
+            namespaces=NAMESPACES
+        )
+
+        if not video_id:
+            continue
+
+        videos.append({
+
+            "video_id": video_id,
+
+            "title": title,
+
+            "description": description,
+
+            "published": published,
+
+            "author": author,
+
+            "url": (
+                "https://www.youtube.com/watch?v="
+                + video_id
+            )
+
+        })
+
+    return videos
+
+
+# =====================================================
+# VIDEO PROCESSING
+# =====================================================
+
+def process_video(video, channel_key, channel_name):
+
+    categories = detect_categories(
+        video["title"],
+        video["description"]
+    )
+
+    return {
+
+        "video_id": video["video_id"],
+
+        "title": video["title"],
+
+        "description": video["description"],
+
+        "published": video["published"],
+
+        "author": video["author"],
+
+        "url": video["url"],
+
+        "channel_key": channel_key,
+
+        "channel_name": channel_name,
+
+        "category": categories["primary"],
+
+        "related_categories": categories["related"],
+
+        "category_scores": categories["scores"],
+
+        "translation_status": "pending",
+
+        "persian_title": None,
+
+        "persian_description": None,
+
+        "summary_status": "pending",
+
+        "persian_summary": None,
+
+        "permission_status": "not_checked",
+
+        "status": "discovered",
+
+        "discovered_at": datetime.now(
+            timezone.utc
+        ).isoformat()
+
+    }
+
+
+# =====================================================
+# CHANNEL MANAGER
+# =====================================================
+
+def update_channel(database, channel_key, channel):
+
+    print()
+    print("=" * 50)
+
+    print(
+        "Checking:",
+        channel["name"]
+    )
+
+    print("=" * 50)
+
+    try:
+
+        videos = fetch_channel(channel)
+
+        new_count = 0
+
+        for video in videos:
+
+            video_id = video["video_id"]
+
+            if video_id in database["videos"]:
+
+                print(
+                    "Duplicate:",
+                    video["title"]
+                )
+
+                continue
+
+            processed = process_video(
+                video,
+                channel_key,
+                channel["name"]
+            )
+
+            database["videos"][video_id] = processed
+
+            new_count += 1
+
+            print(
+                "New video:",
+                video["title"]
+            )
+
+            print(
+                "Category:",
+                processed["category"]
+            )
+
+        database["channels"][channel_key] = {
+
+            "name": channel["name"],
+
+            "channel_id": channel["id"],
+
+            "last_check": datetime.now(
+                timezone.utc
+            ).isoformat(),
+
+            "videos_found": len(videos),
+
+            "new_videos": new_count,
+
+            "status": "success"
+
+        }
+
+        print(
+            "New videos:",
+            new_count
+        )
+
+        logging.info(
+            "%s checked successfully. New videos: %s",
+            channel["name"],
+            new_count
+        )
+
+    except Exception as error:
+
+        print(
+            "Channel error:",
+            str(error)
+        )
+
+        logging.exception(
+            "Channel error: %s",
+            channel["name"]
+        )
+
+        database["channels"][channel_key] = {
+
+            "name": channel["name"],
+
+            "channel_id": channel["id"],
+
+            "last_check": datetime.now(
+                timezone.utc
+            ).isoformat(),
+
+            "status": "failed",
+
+            "error": str(error)
+
+        }
+
+
+# =====================================================
+# STATISTICS
+# =====================================================
+
+def show_statistics(database):
+
+    print()
+    print("=" * 50)
+    print("SOUTH EDUCATION AI STATISTICS")
+    print("=" * 50)
+
+    videos = database["videos"]
+
+    print(
+        "Total videos:",
+        len(videos)
+    )
+
+    category_counts = {}
+
+    for video in videos.values():
+
+        category = video.get(
+            "category",
+            "دسته بندی نشده"
+        )
+
+        category_counts[category] = (
+            category_counts.get(category, 0) + 1
+        )
+
+    print()
+    print("Category statistics:")
+
+    for category, count in sorted(
+        category_counts.items(),
+        key=lambda item: item[1],
+        reverse=True
+    ):
+
+        print(
+            category,
+            ":",
+            count
+        )
+
+    print()
+    print("=" * 50)
+
+
+# =====================================================
+# MAIN
+# =====================================================
+
+def main():
+
+    print()
+    print("=" * 50)
+
+    print(PROJECT_NAME)
+
+    print("Version:", VERSION)
+
+    print("=" * 50)
+
+    database = load_database()
+
+    for channel_key, channel in CHANNELS.items():
+
+        update_channel(
+            database,
+            channel_key,
+            channel
+        )
+
+    save_database(database)
+
+    show_statistics(database)
+
+    print()
+    print("Database saved successfully.")
+
+    print("South Education AI finished.")
+
+
+# =====================================================
+# START
+# =====================================================
+
+if __name__ == "__main__":
+
+    try:
+
+        main()
+
+    except Exception as error:
+
+        logging.exception(
+            "Fatal system error"
+        )
+
+        print(
+            "SYSTEM ERROR:",
+            str(error)
+        )
+
+        raise
