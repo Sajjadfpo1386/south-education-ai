@@ -58,7 +58,9 @@
     "content_created_at": "2026-12-03T11:40:42.880683+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=rkByitBwAQo! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "9a464a5011094d97",
@@ -122,7 +124,9 @@
     "content_created_at": "2026-12-03T11:40:42.880775+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=svGRZtwuUs4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "c5eaa8426c98f77f",
@@ -186,7 +190,9 @@
     "content_created_at": "2026-12-03T11:40:42.880889+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Om_E0KNlXrE! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "b70ec09998078b52",
@@ -248,7 +254,9 @@
     "content_created_at": "2026-12-03T11:40:42.881006+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=heiGKFgvJvk! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "722facc396808f02",
@@ -312,7 +320,9 @@
     "content_created_at": "2026-12-03T11:40:42.881078+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=yYdwC786e1A! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "d541d7c050a67c4d",
@@ -374,7 +384,9 @@
     "content_created_at": "2026-12-03T11:53:04.296080+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hpkd9OYyrXU! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "6c476c9d0f9e4a81",
@@ -435,7 +447,9 @@
     "content_created_at": "2026-12-03T11:53:04.296146+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=J61-q-mk9y0! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "781d2f32d7a8da54",
@@ -493,7 +507,9 @@
     "content_created_at": "2026-12-03T11:53:04.296191+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=2tprCux3XqY! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "6de3e276081f1133",
@@ -555,7 +571,9 @@
     "content_created_at": "2026-12-03T11:53:04.296230+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=bZCbIoeY1fQ! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "7bddcca8bb495736",
@@ -617,7 +635,9 @@
     "content_created_at": "2026-12-03T11:53:04.296266+00:00",
     "content_type_generated": "independent_educational_draft",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=aDHf1r6ZZRA! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "61e1d619c725d68e",
@@ -679,7 +699,9 @@
     "summary_title": "مدل درجه دوم نویز، مومنتوم و کاهش وزن | جلسه ۳ استنفورد CS۳۱۲ با تاتسونوری هاشیموتو",
     "educational_content": "# مدل درجه دوم نویز، مومنتوم و کاهش وزن | جلسه ۳ استنفورد CS۳۱۲ با تاتسونوری هاشیموتو\n\n## معرفی موضوع\n\nاین مطلب در حوزه یادگیری عمیق قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nBrowse Stanford's online courses in زبان: چرا mini-batch SGD، یک الگوریتم ضعیف با استانداردهای بهینه سازی محدب، اینقدر خوب برای یادگیری کار می کند؟ در این جلسه استنفورد CS۳۱۲: بهینه‌ساز مفید برای کیمیاگری، استادیار Tatsunori Hashimoto آناتومی یک را تجزیه می‌کند: نرخ یادگیری، اندازه دسته‌ای، پیش‌شرطی‌سازی، حرکت، و AdamW. او از مدل درجه دوم پر سر و صدا برای توضیح اندازه مهم دسته استفاده می‌کند و زمانی که تکانه نتیجه داد، سپس به هنجارها و کاهش وزن روی می‌آورد، و نشان می‌دهد که چگونه هنجار لایه باعث رشد هنجارهای وزن می‌شود و چرا کاهش وزن عمدتاً نرخ یادگیری مؤثر را کنترل می‌کند.\n\n## نکات کلیدی\n\n• فصل ها: ۰:۰۰ Why optimization importants in small ۳:۰۹ آناتومی SGD: LR، دسته ای، پیش شرط حرکت ۸:۰۶: توپ سنگین و نستروف ۱۱:۱۲ AdamW recap و کاهش وزن جدا شده ۱۳:۳۹ زبانی در مقابل بهینه‌سازهای محدب ۲۲:۰۳ مدل درجه دوم پر سر و صدا (NQM) ۲۷:۳۲ از دست دادن حالت پایدار و اندازه دسته بحرانی ۳۰:۴۰ مومنتوم: بیش از حد در مقابل میرایی کم ۴۱:۳۳ Momentum فقط در اندازه های بزرگ کمک می کند ۴۵:۴۱ مبادلات پیش شرطی در NQM ۴۹:۴۳ محدودیت های مدل ذهنی درجه دوم ۵۵:۰۰ چرا هنجارهای پارامتر رشد می کنند: هنجار لایه ۵۹:۲۸ رشد نرمال و نرخ یادگیری موثر ۱:۰۸:۴۲ هایپربال: پرتاب وزنه ها به یک کره درباره گوینده: Tatsunori Hashimoto is an Assistant Professor of Computer Science at University Stanford and a faculty affiliate of Stanford Institute for Human-Centred هوش مصنوعی (HAI).\n• #یادگیری عمیق #بهینه سازی #آموزش ماشینی\n• Browse Stanford's online courses in زبان: چرا mini-batch SGD، یک الگوریتم ضعیف با استانداردهای بهینه سازی محدب، اینقدر خوب برای یادگیری کار می کند؟\n• در این جلسه استنفورد CS۳۱۲: بهینه‌ساز مفید برای کیمیاگری، استادیار Tatsunori Hashimoto آناتومی یک را تجزیه می‌کند: نرخ یادگیری، اندازه دسته‌ای، پیش‌شرطی‌سازی، حرکت، و AdamW.\n• او از مدل درجه دوم پر سر و صدا برای توضیح اندازه مهم دسته استفاده می‌کند و زمانی که تکانه نتیجه داد، سپس به هنجارها و کاهش وزن روی می‌آورد، و نشان می‌دهد که چگونه هنجار لایه باعث رشد هنجارهای وزن می‌شود و چرا کاهش وزن عمدتاً نرخ یادگیری مؤثر را کنترل می‌کند.\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: Stanford Online\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=wdjnAOrS7f8\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:04:28.835885+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wdjnAOrS7f8! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "85c2128218f41131",
@@ -741,7 +763,9 @@
     "summary_title": "نحوه ارزیابی عوامل هوش مصنوعی: طراحی معیار | استنفورد CS۳۲۹Z جلسه ۱۲ با جان یانگ",
     "educational_content": "# نحوه ارزیابی عوامل هوش مصنوعی: طراحی معیار | استنفورد CS۳۲۹Z جلسه ۱۲ با جان یانگ\n\n## معرفی موضوع\n\nاین مطلب در حوزه علوم کامپیوتر قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nدوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: چرا ارزیابی عوامل هوش مصنوعی بسیار سخت است و چه چیزی یک معیار را قابل اعتماد می کند؟ در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench، چگونگی تقسیم معیارهای عامل را به فرمول‌بندی وظیفه (بیانیه مشکل، محیط، و تأیید) و یک پروتکل ارزیابی (همه، تلاش‌ها و معیارهای توقف)، نحوه طراحی هر مؤلفه را معرفی می‌کند. ویژگی‌های معیارهای خوب و داربست واقعی.\n\n## نکات کلیدی\n\n• دوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: چرا ارزیابی عوامل هوش مصنوعی بسیار سخت است و چه چیزی یک معیار را قابل اعتماد می کند؟\n• سوالات کلیدی پاسخ داده شده در این جلسه: س: چرا ارزیابی عوامل هوش مصنوعی دشوار است؟\n• س: یک معیار عامل هوش مصنوعی چگونه ساختار یافته است؟\n• س: چه چیزی یک معیار عامل هوش مصنوعی خوب را مشخص می کند؟\n• در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench، چگونگی تقسیم معیارهای عامل را به فرمول‌بندی وظیفه (بیانیه مشکل، محیط، و تأیید) و یک پروتکل ارزیابی (همه، تلاش‌ها و معیارهای توقف)، نحوه طراحی هر مؤلفه را معرفی می‌کند.\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: Stanford Online\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=_iVIugwpiUI\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:04:28.835973+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_iVIugwpiUI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "ba8cd524fc448b46",
@@ -803,7 +827,9 @@
     "summary_title": "پیش بینی های اولیه تنظیم و مقیاس بندی فراپارامتر | بررسی مسابقه استنفورد CS۳۱۲ با Suhas Kotha",
     "educational_content": "# پیش بینی های اولیه تنظیم و مقیاس بندی فراپارامتر | بررسی مسابقه استنفورد CS۳۱۲ با Suhas Kotha\n\n## معرفی موضوع\n\nاین مطلب در حوزه یادگیری عمیق قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nBrowse Stanford's online courses in زبان: چقدر از دست دادن اعتبار بین دانه‌های تصادفی جابه‌جا می‌شود و گرم شدن و کاهش سرعت یادگیری چقدر باید ادامه داشته باشد؟ در این بررسی آزمون استنفورد CS۳۱۲: مفید کیمیاگری، دانشجوی دکترا، سوهاس کوتا، پاسخ‌های آزمایش‌های انجام‌شده را در مدل زبان d۸، پوشش واریانس اجرا تا اجرا، آموزش از دست دادن لرزش و اندازه دسته‌ای، برنامه‌های گرم کردن و پوسیدگی WSD، هنجارهای پارامتر و گرادیان تحت وزن کاهش می‌دهد. y، و برون یابی قانون مقیاس بندی.\n\n## نکات کلیدی\n\n• فصل ها: ۰:۰۰ بررسی مسابقه چگونه کار می کند: مقالات در مقابل آزمایش ۱:۴۰ Q۱: اجرا به اجرا در سراسر دانه ها (۰.۰۰۳) ۴:۴۸ آموزش از دست دادن عصبانیت: قطار در مقابل اعتبارسنجی ۷:۳۰ Q۲: مقیاس های جیتر به صورت ۱/sqrt (اندازه دسته ای) ۱۰:۰۱ Q۳: پرش از هنجارهای گرم کردن و فعال‌سازی ۱۱:۴۸ Q۴: فاز فروپاشی WSD چقدر باید باشد ۱۵:۴۰ Q۵: گرم کردن سرعت یادگیری بهینه را افزایش می دهد ۱۹:۵۷ Q۶: پارامترها و مدارهای هنجار گرادیان ۲۲:۳۴ چرا هنجارها رشد می کنند: هنجار لایه و کاهش وزن ۲۴:۵۰ Q۷: برون‌یابی قوانین مقیاس‌بندی (انصراف، LR) استاندارد ۲۶:۴۵ QK و نرخ یادگیری در عمق ۹ ۲۸:۱۳ Q۸: اختلال یک نشانه و واریانس اجرا پیش نمایش ۲۹:۵۰ Assignment ۲: NQM و µP درباره گوینده: سوهاس کوتا دانشجوی دکترای علوم کامپیوتر در استنفورد است که توسط پرسی لیانگ و تاتسونوری هاشیموتو مشاوره می‌شود و در مورد مدل زبانی قبل از آموزش تحقیق می‌کند، از جمله اینکه چگونه می‌توان زمانی که محاسبات نسبت به داده‌ها فراوان است، آموزش دید.\n• Browse Stanford's online courses in زبان: چقدر از دست دادن اعتبار بین دانه‌های تصادفی جابه‌جا می‌شود و گرم شدن و کاهش سرعت یادگیری چقدر باید ادامه داشته باشد؟\n• در این بررسی آزمون استنفورد CS۳۱۲: مفید کیمیاگری، دانشجوی دکترا، سوهاس کوتا، پاسخ‌های آزمایش‌های انجام‌شده را در مدل زبان d۸، پوشش واریانس اجرا تا اجرا، آموزش از دست دادن لرزش و اندازه دسته‌ای، برنامه‌های گرم کردن و پوسیدگی WSD، هنجارهای پارامتر و گرادیان تحت وزن کاهش می‌دهد.\n• هر پاسخ همراه با جاروهای مربی، مقالات مرتبط و به‌روزرسانی‌های مدل ذهنی است که پشتیبانی می‌کند.\n• سوالات کلیدی پاسخ داده شده در این جلسه: س: چقدر از دست دادن اعتبار بین دانه های تصادفی در LLM preآموزش متفاوت است؟\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: Stanford Online\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=GaUI0MqNx-Q\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:04:28.836019+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=GaUI0MqNx-Q! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "4e857db7f2a2ae19",
@@ -865,7 +891,9 @@
     "summary_title": "داده های بهتر برای عوامل هوش مصنوعی: انتخاب و کیفیت داده | جلسه ۱۱ استنفورد CS۳۲۹Z با جان یانگ",
     "educational_content": "# داده های بهتر برای عوامل هوش مصنوعی: انتخاب و کیفیت داده | جلسه ۱۱ استنفورد CS۳۲۹Z با جان یانگ\n\n## معرفی موضوع\n\nاین مطلب در حوزه علوم کامپیوتر قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nدوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: شما میلیون ها مسیر مامور را دارید. روی کدام یک باید تمرین کرد؟ در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench و SWE-smith، نحوه یافتن حداکثر داده های آموزنده را توضیح می دهد: استراتژی های فیلتر کردن و انتخاب برای اعتبار و یادگیری، معیارهای کوچک اما هدفمند، شیوه های حاشیه نویسی (شامل نحوه SWE-bench) ed ساخته شد)، ارزیابی کیفیت و بررسی خودکار برای وظایف کدگذاری، برنامه های درسی برای تقویتی، ساخت مجموعه داده ها از ردیابی عامل (شامل مسیرهای ناموفق)، و زمانی که داده های کمتر اما بهتر بر داده های بیشتر غلبه کند.\n\n## نکات کلیدی\n\n• دوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: شما میلیون ها مسیر مامور را دارید.\n• در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench و SWE-smith، نحوه یافتن حداکثر داده های آموزنده را توضیح می دهد: استراتژی های فیلتر کردن و انتخاب برای اعتبار و یادگیری، معیارهای کوچک اما هدفمند، شیوه های حاشیه نویسی (شامل نحوه SWE-bench) ed ساخته شد)، ارزیابی کیفیت و بررسی خودکار برای وظایف کدگذاری، برنامه های درسی برای تقویتی، ساخت مجموعه داده ها از ردیابی عامل (شامل مسیرهای ناموفق)، و زمانی که داده های کمتر اما بهتر بر داده های بیشتر غلبه کند.\n• سوالات کلیدی پاسخ داده شده در این جلسه: س: آیا باید عوامل را فقط در مسیرهای موفق تنظیم کنید؟\n• حفظ تنها موفقیت‌ها، داده‌ها را نسبت به آنچه که مدل معلم از قبل می‌تواند حل کند، سوگیری می‌کند.\n• مسیرهای ناموفق، برچسب گذاری شده یا اصلاح شده، نتایج را بهبود می بخشد.\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: Stanford Online\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=y2cwbmOy12U\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:04:28.836056+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=y2cwbmOy12U! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "086766b1fd31526e",
@@ -927,7 +955,9 @@
     "summary_title": "عوامل هوش مصنوعی به چه داده هایی نیاز دارند؟ | استنفورد CS۳۲۹Z جلسه ۱۰ با جان یانگ",
     "educational_content": "# عوامل هوش مصنوعی به چه داده هایی نیاز دارند؟ | استنفورد CS۳۲۹Z جلسه ۱۰ با جان یانگ\n\n## معرفی موضوع\n\nاین مطلب در حوزه علوم کامپیوتر قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nدوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: داده های آموزشی برای عوامل هوش مصنوعی از کجا آمده است؟ در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench و SWE-agent، توضیح می دهد که عوامل داده به چه چیزی نیاز دارند (ردیابی، نمایش و بازخورد)، داده برای بهینه سازی در مقابل. ارزیابی، چرخ لنگرهای داده، و اینکه چرا عوامل به محیط‌ها و نه فقط متن وب نیاز دارند.\n\n## نکات کلیدی\n\n• دوره های آنلاین استنفورد در هوش مصنوعی عاملی را مرور کنید: داده های آموزشی برای عوامل هوش مصنوعی از کجا آمده است؟\n• سوالات کلیدی پاسخ داده شده در این جلسه: س: چرا عاملان هوش مصنوعی به محیط‌هایی نیاز دارند، اگر وب قبلاً این دانش را دارد؟\n• س: چگونه داده های آموزشی برای عوامل هوش مصنوعی جمع آوری می شود؟\n• در این جلسه Stanford CS۳۲۹Z: Engineering AI Agents، جان یانگ، یکی از خالقان SWE-bench و SWE-agent، توضیح می دهد که عوامل داده به چه چیزی نیاز دارند (ردیابی، نمایش و بازخورد)، داده برای بهینه سازی در مقابل.\n• ارزیابی، چرخ لنگرهای داده، و اینکه چرا عوامل به محیط‌ها و نه فقط متن وب نیاز دارند.\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: Stanford Online\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=HbgZFwWj4vY\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:04:28.836089+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HbgZFwWj4vY! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "677b80bfa0072500",
@@ -991,7 +1021,9 @@
     "summary_title": "جلسه ۱۵ در مورد موضوع ۱۰: شیشه فلزی",
     "educational_content": "# جلسه ۱۵ در مورد موضوع ۱۰: شیشه فلزی\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه ساختار شیشه فلزی، خواص مکانیکی کلیدی، مکانیسم‌های تغییر شکل و مکان‌یابی برشی را بررسی می‌کند. همچنین برنامه ها و نقشه های تغییر شکل را پوشش می دهد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه ساختار شیشه فلزی، خواص مکانیکی کلیدی، مکانیسم‌های تغییر شکل و مکان‌یابی برشی را بررسی می‌کند.\n• همچنین برنامه ها و نقشه های تغییر شکل را پوشش می دهد.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ، و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=FLadXppbuE0\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:13:16.541676+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=FLadXppbuE0! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "1f9211dbe084ebe8",
@@ -1053,7 +1085,9 @@
     "summary_title": "ایجاد انعطاف پذیری آب و هوا و انرژی از طریق پخش زنده آموزش",
     "educational_content": "# ایجاد انعطاف پذیری آب و هوا و انرژی از طریق پخش زنده آموزش\n\n## معرفی موضوع\n\nاین مطلب در حوزه سایر موضوعات قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nگفتگوی آزاد با دکتر دزیره پلاتا و دکتر کریس رابن به میزبانی کرت نیوتن درک ارتباط بین اقلیم، انرژی و رشد اقتصادی برای شکل دادن به آینده ای که در آن جوامع پر رونق و رونق اقتصادی دیگر به انتشار گازهای گلخانه ای وابسته نیستند، حیاتی است. چگونه می‌توانیم در مورد آب و هوا، انرژی و راه‌حل‌های فرابخشی که تاب‌آوری ایجاد می‌کنند، سازگاری را حمایت می‌کنند و آینده‌ای سالم‌تر، مرفه‌تر و عادلانه‌تر برای همه ایجاد می‌کنند، متفاوت فکر کنیم؟ با دکتر Desirée Plata، دکتر Chris Rabe و Curt Newton از MIT Open Learning همراه باشید تا یک گفتگوی جذاب در مورد اینکه چه اقداماتی در زمینه آب و هوا و انرژی در حال حاضر مورد نیاز است و چگونه آموزش می تواند افراد را برای تصمیم گیری آگاهانه و ایجاد تغییرات معنادار توانمند کند.\n\n## نکات کلیدی\n\n• گفتگوی آزاد با دکتر دزیره پلاتا و دکتر کریس رابن به میزبانی کرت نیوتن درک ارتباط بین اقلیم، انرژی و رشد اقتصادی برای شکل دادن به آینده ای که در آن جوامع پر رونق و رونق اقتصادی دیگر به انتشار گازهای گلخانه ای وابسته نیستند، حیاتی است.\n• چگونه می‌توانیم در مورد آب و هوا، انرژی و راه‌حل‌های فرابخشی که تاب‌آوری ایجاد می‌کنند، سازگاری را حمایت می‌کنند و آینده‌ای سالم‌تر، مرفه‌تر و عادلانه‌تر برای همه ایجاد می‌کنند، متفاوت فکر کنیم؟\n• با دکتر Desirée Plata، دکتر Chris Rabe و Curt Newton از MIT Open Learning همراه باشید تا یک گفتگوی جذاب در مورد اینکه چه اقداماتی در زمینه آب و هوا و انرژی در حال حاضر مورد نیاز است و چگونه آموزش می تواند افراد را برای تصمیم گیری آگاهانه و ایجاد تغییرات معنادار توانمند کند.\n• در طول این مکالمه، تیم چشم انداز آب و هوا و انرژی جهانی را به اشتراک می گذارد، تلاشی که برای پل زدن دانش آب و هوا و انرژی با کاربردهای دنیای واقعی طراحی شده است.\n• آنها در مورد اینکه چگونه برنامه یادگیرندگان را برای مشاغل مؤثر، مشارکت مدنی آگاهانه و رهبری برای آینده ای پایدارتر آماده می کند، بحث خواهند کرد.\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=uqFwmaLoQcw\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:13:16.541780+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=uqFwmaLoQcw! This is most likely caused by:\n\nThe video is unplayable for the following reason: This live event will begin in 4 hours.\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "e3c3591d0f34a8a3",
@@ -1113,7 +1147,9 @@
     "summary_title": "توهمات نوری!",
     "educational_content": "# توهمات نوری!\n\n## معرفی موضوع\n\nاین مطلب در حوزه سایر موضوعات قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nاو با کدام طرف روبرو است؟ لباس مشکی و آبی است یا سفید و طلایی؟ پروفسور جاش مک درموت شیفتگی ما به توهمات نوری را بررسی می کند و توضیح می دهد که چگونه مغز از سیگنال های بصری برای استنتاج درباره جهان اطرافمان استفاده می کند.\n\n## نکات کلیدی\n\n• پروفسور جاش مک درموت شیفتگی ما به توهمات نوری را بررسی می کند و توضیح می دهد که چگونه مغز از سیگنال های بصری برای استنتاج درباره جهان اطرافمان استفاده می کند.\n• او با کدام طرف روبرو است؟\n• لباس مشکی و آبی است یا سفید و طلایی؟\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/shorts/QMt6FEuXz0s\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:13:16.541860+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=QMt6FEuXz0s! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "2cce19d0c117dc17",
@@ -1177,7 +1213,9 @@
     "summary_title": "جلسه ۵ در مورد موضوع ۵: ویسکوزیته شیشه",
     "educational_content": "# جلسه ۵ در مورد موضوع ۵: ویسکوزیته شیشه\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه مواد تغییر فاز مورد استفاده در ذخیره سازی داده ها، مانند CD و DVD، و در فناوری حافظه تغییر فاز (PCM) را مورد بحث قرار می دهد. PCM داده ها را با تغییر رسانایی الکتریکی ذخیره می کند. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه مواد تغییر فاز مورد استفاده در ذخیره سازی داده ها، مانند CD و DVD، و در فناوری حافظه تغییر فاز (PCM) را مورد بحث قرار می دهد.\n• PCM داده ها را با تغییر رسانایی الکتریکی ذخیره می کند.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ، و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=8hiGWBQ94WU\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:13:16.541935+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=8hiGWBQ94WU! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "911361de6eb0b26f",
@@ -1241,7 +1279,9 @@
     "summary_title": "جلسه ۶ در مورد موضوع ۶: شکل دادن به شیشه",
     "educational_content": "# جلسه ۶ در مورد موضوع ۶: شکل دادن به شیشه\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه در مورد ویسکوزیته شیشه، نقاط مرجع آن و محدوده کاری برای پردازش شیشه بحث می کند. همچنین تأثیر قلیایی مخلوط و وابستگی به نرخ برشی را لمس می کند. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه در مورد ویسکوزیته شیشه، نقاط مرجع آن و محدوده کاری برای پردازش شیشه بحث می کند.\n• همچنین تأثیر قلیایی مخلوط و وابستگی به نرخ برشی را لمس می کند.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ، و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=MUn9aT8lOXA\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
     "content_created_at": "2026-12-03T12:13:16.542035+00:00",
-    "content_type_generated": "independent_educational_draft"
+    "content_type_generated": "independent_educational_draft",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=MUn9aT8lOXA! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "d9b76a24e3a1abf3",
@@ -1254,9 +1294,9 @@
     "published": "2026-11-13T15:13:28+00:00",
     "collected_at": "2026-12-03T09:31:32.966505+00:00",
     "content_type": "video",
-    "translation_status": "pending",
+    "translation_status": "completed",
     "classification_status": "completed",
-    "summary_status": "waiting_for_description",
+    "summary_status": "completed",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
@@ -1284,10 +1324,32 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
-    "content_creation_status": "waiting_for_summary",
-    "persian_title": "جلسه ۱۰ on Topic ۸: Mechanical Properties",
+    "content_creation_status": "completed",
+    "persian_title": "جلسه ۱۰ در مورد موضوع ۸: خواص مکانیکی",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "title_translation_status": "completed",
+    "title_translation_error": null,
+    "persian_description": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵\nمربی: جوجون هو\n\nمشاهده دوره کامل:https://ocw.mit.edu/courses/۳-۰۷۱-amorphous-materials-spring-۲۰۲۵/\nلیست پخش یوتیوب:https://www.youtube.com/playlist?list=PLMFCFeCMp۵Zc\n\nاین جلسه خواص مکانیکی شیشه و مواد بی شکل، از جمله استحکام، چقرمگی، نظریه ترک گریفیث، مکانیک شکست، خوردگی تنش، خستگی و آمار شکست را با استفاده از تحلیل توزیع Weibull پوشش می‌دهد.\n\nمجوز: Creative Commons BY-NC-SA\nاطلاعات بیشتر درhttps://ocw.mit.edu/terms\nدوره های بیشتر درhttps://ocw.mit.edu\nپشتیبانی از OCW درhttp://ow.ly/a۱If۵۰zVRlQ\n\nما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند. جزئیات بیشتر درhttps://ocw.mit.edu/comments.\n\nسخنرانان: جوجون هو",
+    "description_translation_status": "completed",
+    "description_translation_error": null,
+    "translation_version": "5.14",
+    "translation_engine": "South Translator 5.14",
+    "translation_error": null,
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=08v3PPgmL0E! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "persian_summary": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خواص مکانیکی شیشه و مواد بی شکل، از جمله استحکام، چقرمگی، نظریه ترک گریفیث، مکانیک شکست، خوردگی تنش، خستگی و آمار شکست را با استفاده از تحلیل توزیع Weibull پوشش می‌دهد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+    "key_points": [
+      "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خواص مکانیکی شیشه و مواد بی شکل، از جمله استحکام، چقرمگی، نظریه ترک گریفیث، مکانیک شکست، خوردگی تنش، خستگی و آمار شکست را با استفاده از تحلیل توزیع Weibull پوشش می‌دهد.",
+      "مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+      "حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+      "جزئیات بیشتر در سخنرانان: جوجون هو"
+    ],
+    "summary_type": "extractive",
+    "summary_title": "جلسه ۱۰ در مورد موضوع ۸: خواص مکانیکی",
+    "educational_content": "# جلسه ۱۰ در مورد موضوع ۸: خواص مکانیکی\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خواص مکانیکی شیشه و مواد بی شکل، از جمله استحکام، چقرمگی، نظریه ترک گریفیث، مکانیک شکست، خوردگی تنش، خستگی و آمار شکست را با استفاده از تحلیل توزیع Weibull پوشش می‌دهد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خواص مکانیکی شیشه و مواد بی شکل، از جمله استحکام، چقرمگی، نظریه ترک گریفیث، مکانیک شکست، خوردگی تنش، خستگی و آمار شکست را با استفاده از تحلیل توزیع Weibull پوشش می‌دهد.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=08v3PPgmL0E\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
+    "content_created_at": "2026-12-03T12:33:49.914082+00:00",
+    "content_type_generated": "independent_educational_draft"
   },
   {
     "id": "9da3bf381bd87d4a",
@@ -1300,9 +1362,9 @@
     "published": "2026-11-13T15:13:26+00:00",
     "collected_at": "2026-12-03T09:31:32.966508+00:00",
     "content_type": "video",
-    "translation_status": "pending",
+    "translation_status": "completed",
     "classification_status": "completed",
-    "summary_status": "waiting_for_description",
+    "summary_status": "completed",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
@@ -1327,10 +1389,32 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
-    "content_creation_status": "waiting_for_summary",
-    "persian_title": "جلسه ۲ on Topic ۲: Classes of Amorphous Materials",
+    "content_creation_status": "completed",
+    "persian_title": "جلسه ۲ در موضوع ۲: طبقات مواد آمورف",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "title_translation_status": "completed",
+    "title_translation_error": null,
+    "persian_description": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵\nمربی: جوجون هو\n\nمشاهده دوره کامل:https://ocw.mit.edu/courses/۳-۰۷۱-amorphous-materials-spring-۲۰۲۵/\nلیست پخش یوتیوب:https://www.youtube.com/playlist?list=PLMFCFeCMp۵Zc\n\nاین جلسه کلاس‌هایی از مواد آمورف، از جمله شیشه‌های سیلیکات، بورات، و کالکوژنید و ساختار، خواص و کاربردهای آن‌ها را پوشش می‌دهد و در مورد شکل‌دهنده‌های شبکه، اصلاح‌کننده‌ها و واسطه‌ها و تأثیر آنها بر خواص شیشه بحث می‌کند.\n\nمجوز: Creative Commons BY-NC-SA\nاطلاعات بیشتر درhttps://ocw.mit.edu/terms\nدوره های بیشتر درhttps://ocw.mit.edu\nپشتیبانی از OCW درhttp://ow.ly/a۱If۵۰zVRlQ\n\nما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند. جزئیات بیشتر درhttps://ocw.mit.edu/comments.\n\nسخنرانان: جوجون هو",
+    "description_translation_status": "completed",
+    "description_translation_error": null,
+    "translation_version": "5.14",
+    "translation_engine": "South Translator 5.14",
+    "translation_error": null,
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=FnNwGxlrt3U! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "persian_summary": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه کلاس‌هایی از مواد آمورف، از جمله شیشه‌های سیلیکات، بورات، و کالکوژنید و ساختار، خواص و کاربردهای آن‌ها را پوشش می‌دهد و در مورد شکل‌دهنده‌های شبکه، اصلاح‌کننده‌ها و واسطه‌ها و تأثیر آنها بر خواص شیشه بحث می‌کند. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+    "key_points": [
+      "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه کلاس‌هایی از مواد آمورف، از جمله شیشه‌های سیلیکات، بورات، و کالکوژنید و ساختار، خواص و کاربردهای آن‌ها را پوشش می‌دهد و در مورد شکل‌دهنده‌های شبکه، اصلاح‌کننده‌ها و واسطه‌ها و تأثیر آنها بر خواص شیشه بحث می‌کند.",
+      "مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+      "حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+      "جزئیات بیشتر در سخنرانان: جوجون هو"
+    ],
+    "summary_type": "extractive",
+    "summary_title": "جلسه ۲ در موضوع ۲: طبقات مواد آمورف",
+    "educational_content": "# جلسه ۲ در موضوع ۲: طبقات مواد آمورف\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه کلاس‌هایی از مواد آمورف، از جمله شیشه‌های سیلیکات، بورات، و کالکوژنید و ساختار، خواص و کاربردهای آن‌ها را پوشش می‌دهد و در مورد شکل‌دهنده‌های شبکه، اصلاح‌کننده‌ها و واسطه‌ها و تأثیر آنها بر خواص شیشه بحث می‌کند. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه کلاس‌هایی از مواد آمورف، از جمله شیشه‌های سیلیکات، بورات، و کالکوژنید و ساختار، خواص و کاربردهای آن‌ها را پوشش می‌دهد و در مورد شکل‌دهنده‌های شبکه، اصلاح‌کننده‌ها و واسطه‌ها و تأثیر آنها بر خواص شیشه بحث می‌کند.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=FnNwGxlrt3U\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
+    "content_created_at": "2026-12-03T12:33:49.914148+00:00",
+    "content_type_generated": "independent_educational_draft"
   },
   {
     "id": "58dbfca590012c91",
@@ -1343,9 +1427,9 @@
     "published": "2026-11-13T15:13:24+00:00",
     "collected_at": "2026-12-03T09:31:32.966511+00:00",
     "content_type": "video",
-    "translation_status": "pending",
+    "translation_status": "completed",
     "classification_status": "completed",
-    "summary_status": "waiting_for_description",
+    "summary_status": "completed",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
@@ -1370,10 +1454,33 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
-    "content_creation_status": "waiting_for_summary",
-    "persian_title": "جلسه ۲۳ on Topic ۱۵: Characterizing the Amorphous State",
+    "content_creation_status": "completed",
+    "persian_title": "جلسه ۲۳ در مورد موضوع ۱۵: مشخص کردن حالت بی شکل",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "title_translation_status": "completed",
+    "title_translation_error": null,
+    "persian_description": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵\nمربی: جوجون هو\n\nمشاهده دوره کامل:https://ocw.mit.edu/courses/۳-۰۷۱-amorphous-materials-spring-۲۰۲۵/\nلیست پخش یوتیوب:https://www.youtube.com/playlist?list=PLMFCFeCMp۵Zc\n\nاین جلسه توصیف مواد آمورف با استفاده از پراش اشعه ایکس، توابع توزیع جفت، طیف‌سنجی رامان و DSC را پوشش می‌دهد. شامل آنالیزهای ساختاری، حرارتی و انتقال شیشه ای با استفاده از روش های تحلیلی مختلف.\n\nمجوز: Creative Commons BY-NC-SA\nاطلاعات بیشتر درhttps://ocw.mit.edu/terms\nدوره های بیشتر درhttps://ocw.mit.edu\nپشتیبانی از OCW درhttp://ow.ly/a۱If۵۰zVRlQ\n\nما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند. جزئیات بیشتر درhttps://ocw.mit.edu/comments.\n\nسخنرانان: جوجون هو",
+    "description_translation_status": "completed",
+    "description_translation_error": null,
+    "translation_version": "5.14",
+    "translation_engine": "South Translator 5.14",
+    "translation_error": null,
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=6q0qeDNrz6g! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "persian_summary": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه توصیف مواد آمورف با استفاده از پراش اشعه ایکس، توابع توزیع جفت، طیف‌سنجی رامان و DSC را پوشش می‌دهد. شامل آنالیزهای ساختاری، حرارتی و انتقال شیشه ای با استفاده از روش های تحلیلی مختلف. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+    "key_points": [
+      "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه توصیف مواد آمورف با استفاده از پراش اشعه ایکس، توابع توزیع جفت، طیف‌سنجی رامان و DSC را پوشش می‌دهد.",
+      "شامل آنالیزهای ساختاری، حرارتی و انتقال شیشه ای با استفاده از روش های تحلیلی مختلف.",
+      "مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+      "حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+      "جزئیات بیشتر در سخنرانان: جوجون هو"
+    ],
+    "summary_type": "extractive",
+    "summary_title": "جلسه ۲۳ در مورد موضوع ۱۵: مشخص کردن حالت بی شکل",
+    "educational_content": "# جلسه ۲۳ در مورد موضوع ۱۵: مشخص کردن حالت بی شکل\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه توصیف مواد آمورف با استفاده از پراش اشعه ایکس، توابع توزیع جفت، طیف‌سنجی رامان و DSC را پوشش می‌دهد. شامل آنالیزهای ساختاری، حرارتی و انتقال شیشه ای با استفاده از روش های تحلیلی مختلف. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه توصیف مواد آمورف با استفاده از پراش اشعه ایکس، توابع توزیع جفت، طیف‌سنجی رامان و DSC را پوشش می‌دهد.\n• شامل آنالیزهای ساختاری، حرارتی و انتقال شیشه ای با استفاده از روش های تحلیلی مختلف.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=6q0qeDNrz6g\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
+    "content_created_at": "2026-12-03T12:33:49.914192+00:00",
+    "content_type_generated": "independent_educational_draft"
   },
   {
     "id": "ff25d9a316dfe7cf",
@@ -1386,9 +1493,9 @@
     "published": "2026-11-13T15:13:22+00:00",
     "collected_at": "2026-12-03T09:31:32.966514+00:00",
     "content_type": "video",
-    "translation_status": "pending",
+    "translation_status": "completed",
     "classification_status": "completed",
-    "summary_status": "waiting_for_description",
+    "summary_status": "completed",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
@@ -1413,10 +1520,32 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
-    "content_creation_status": "waiting_for_summary",
-    "persian_title": "جلسه ۱ on Topic ۱: Fundamentals of the Amorphous State",
+    "content_creation_status": "completed",
+    "persian_title": "جلسه ۱ در مبحث ۱: مبانی دولت آمورف",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "title_translation_status": "completed",
+    "title_translation_error": null,
+    "persian_description": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵\nمربی: جوجون هو\n\nمشاهده دوره کامل:https://ocw.mit.edu/courses/۳-۰۷۱-amorphous-materials-spring-۲۰۲۵/\nلیست پخش یوتیوب:https://www.youtube.com/playlist?list=PLMFCFeCMp۵Zc\n\nاین جلسه خط مشی دوره را پوشش می دهد و مواد بی شکل، به ویژه شیشه ها را معرفی می کند که تعریف، ساختار و شکل گیری آنها را پوشش می دهد.\n\nمجوز: Creative Commons BY-NC-SA\nاطلاعات بیشتر درhttps://ocw.mit.edu/terms\nدوره های بیشتر درhttps://ocw.mit.edu\nپشتیبانی از OCW درhttp://ow.ly/a۱If۵۰zVRlQ\n\nما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند. جزئیات بیشتر درhttps://ocw.mit.edu/comments.\n\nسخنرانان: جوجون هو",
+    "description_translation_status": "completed",
+    "description_translation_error": null,
+    "translation_version": "5.14",
+    "translation_engine": "South Translator 5.14",
+    "translation_error": null,
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ApjChL4yFZs! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "persian_summary": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خط مشی دوره را پوشش می دهد و مواد بی شکل، به ویژه شیشه ها را معرفی می کند که تعریف، ساختار و شکل گیری آنها را پوشش می دهد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+    "key_points": [
+      "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خط مشی دوره را پوشش می دهد و مواد بی شکل، به ویژه شیشه ها را معرفی می کند که تعریف، ساختار و شکل گیری آنها را پوشش می دهد.",
+      "مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+      "حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+      "جزئیات بیشتر در سخنرانان: جوجون هو"
+    ],
+    "summary_type": "extractive",
+    "summary_title": "جلسه ۱ در مبحث ۱: مبانی دولت آمورف",
+    "educational_content": "# جلسه ۱ در مبحث ۱: مبانی دولت آمورف\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خط مشی دوره را پوشش می دهد و مواد بی شکل، به ویژه شیشه ها را معرفی می کند که تعریف، ساختار و شکل گیری آنها را پوشش می دهد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مربی: جوجون هو مشاهده دوره کامل: لیست پخش یوتیوب: این جلسه خط مشی دوره را پوشش می دهد و مواد بی شکل، به ویژه شیشه ها را معرفی می کند که تعریف، ساختار و شکل گیری آنها را پوشش می دهد.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: جوجون هو\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=ApjChL4yFZs\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
+    "content_created_at": "2026-12-03T12:33:49.914234+00:00",
+    "content_type_generated": "independent_educational_draft"
   },
   {
     "id": "3172b0b8055e6a49",
@@ -1429,9 +1558,9 @@
     "published": "2026-11-13T15:13:20+00:00",
     "collected_at": "2026-12-03T09:31:32.966518+00:00",
     "content_type": "video",
-    "translation_status": "pending",
+    "translation_status": "completed",
     "classification_status": "completed",
-    "summary_status": "waiting_for_description",
+    "summary_status": "completed",
     "permission_status": "needs_review",
     "subtitle_status": "waiting_for_transcript",
     "publishing_status": "not_published",
@@ -1456,10 +1585,32 @@
     "redistribution_allowed": null,
     "license_verified": false,
     "license_review_note": "License wording detected. Verify the original license and its conditions manually.",
-    "content_creation_status": "waiting_for_summary",
-    "persian_title": "جلسه ۹: MIT Glass Lab Tour",
+    "content_creation_status": "completed",
+    "persian_title": "جلسه ۹: تور آزمایشگاه شیشه MIT",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "title_translation_status": "completed",
+    "title_translation_error": null,
+    "persian_description": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵\nمدرس: پیتر هوک و ماریل باس\n\nمشاهده دوره کامل:https://ocw.mit.edu/courses/۳-۰۷۱-amorphous-materials-spring-۲۰۲۵/\nلیست پخش یوتیوب:https://www.youtube.com/playlist?list=PLMFCFeCMp۵Zc\n\nکلاس ۳.۰۷۱ از آزمایشگاه شیشه MIT بازدید کرد.\n\nمجوز: Creative Commons BY-NC-SA\nاطلاعات بیشتر درhttps://ocw.mit.edu/terms\nدوره های بیشتر درhttps://ocw.mit.edu\nپشتیبانی از OCW درhttp://ow.ly/a۱If۵۰zVRlQ\n\nما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند. جزئیات بیشتر درhttps://ocw.mit.edu/comments.\n\nسخنرانان: پیتر هوک و ماریل باس",
+    "description_translation_status": "completed",
+    "description_translation_error": null,
+    "translation_version": "5.14",
+    "translation_engine": "South Translator 5.14",
+    "translation_error": null,
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=VIZJyt0eeBA! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "persian_summary": "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مدرس: پیتر هوک و ماریل باس مشاهده دوره کامل: لیست پخش یوتیوب: کلاس ۳.۰۷۱ از آزمایشگاه شیشه MIT بازدید کرد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+    "key_points": [
+      "MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مدرس: پیتر هوک و ماریل باس مشاهده دوره کامل: لیست پخش یوتیوب: کلاس ۳.۰۷۱ از آزمایشگاه شیشه MIT بازدید کرد.",
+      "مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.",
+      "حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.",
+      "جزئیات بیشتر در سخنرانان: پیتر هوک و ماریل باس"
+    ],
+    "summary_type": "extractive",
+    "summary_title": "جلسه ۹: تور آزمایشگاه شیشه MIT",
+    "educational_content": "# جلسه ۹: تور آزمایشگاه شیشه MIT\n\n## معرفی موضوع\n\nاین مطلب در حوزه آموزش دانشگاهی قرار دارد و بر اساس اطلاعات آموزشی\nمنتشرشده در منبع اصلی تهیه شده است.\n\n## چکیده آموزشی\n\nMIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مدرس: پیتر هوک و ماریل باس مشاهده دوره کامل: لیست پخش یوتیوب: کلاس ۳.۰۷۱ از آزمایشگاه شیشه MIT بازدید کرد. مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم. حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n\n## نکات کلیدی\n\n• MIT ۳.۰۷۱ Amorphous Materials, بهار ۲۰۲۵ مدرس: پیتر هوک و ماریل باس مشاهده دوره کامل: لیست پخش یوتیوب: کلاس ۳.۰۷۱ از آزمایشگاه شیشه MIT بازدید کرد.\n• مجوز: Creative Commons BY-NC-SA اطلاعات بیشتر در دوره های بیشتر در پشتیبانی از OCW در ما نظرات سازنده و بحث و بررسی را در YouTube's OCW و دیگر کانال های رسانه های اجتماعی تشویق می کنیم.\n• حملات شخصی، سخنان مشوق تنفر، ترولینگ و نظرات نامناسب مجاز نیستند و ممکن است حذف شوند.\n• جزئیات بیشتر در سخنرانان: پیتر هوک و ماریل باس\n\n## منبع برای مطالعه بیشتر\n\nنام منبع: MIT OpenCourseWare\n\nلینک منبع:\nhttps://www.youtube.com/watch?v=VIZJyt0eeBA\n\n---\nاین محتوا یک بازنویسی و سازمان‌دهی اولیه از اطلاعات منبع است.\nبرای استفاده آموزشی یا انتشار نهایی، صحت علمی و کامل بودن آن\nباید بررسی شود.",
+    "content_created_at": "2026-12-03T12:33:49.914271+00:00",
+    "content_type_generated": "independent_educational_draft"
   },
   {
     "id": "05a5584658f704ef",
@@ -1502,7 +1653,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "جلسه ۱۷ on Topic ۱۲: Amorphous Silicon Macroelectronics",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5cwOeOKrA4A! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "16a0c3fbb0e3674e",
@@ -1545,7 +1698,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "جلسه ۱۶ on Topic ۱۱: Electrical and Transport Properties",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=nrVaAz9KCms! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "63c5f15592e793f2",
@@ -1588,7 +1743,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "جلسه ۷ on Topic ۶: Glass Shaping",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=wiLU4MMAS04! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "1e7b566712d9010d",
@@ -1631,7 +1788,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "جلسه ۲۲ on Topic ۱۵: Characterizing the Amorphous State",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=17hvcCboukw! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "84d7be79e921a902",
@@ -1674,7 +1833,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "جلسه ۲۴ on Topic ۱۶: Biomineralization",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=5ZgnEiA4oj0! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "463d51a3803a17b9",
@@ -1715,7 +1876,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Agent Capability vs Permission",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=z154n4aT5bw! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "756b2f87f51998db",
@@ -1758,7 +1921,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Anthropic tests AI's self ـ control, plus the cyberattacks that weren't",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=RftbME3RVM4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "dc30496487a1a833",
@@ -1799,7 +1964,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Can You Prove What Data Your AI Is Using?",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=j04HOCQgRrA! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "3ddac4eec5a0c6ab",
@@ -1840,7 +2007,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Why \"Fixing\" Vulnerabilities Fails",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=sJf0dOU2JJs! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "9025ea674e00ba64",
@@ -1883,7 +2052,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "AI Coding Agents: Can You Trust the Code Enough to Ship?",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=A4mVHSblhXM! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "50dbc79a4c636763",
@@ -1926,7 +2097,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Why AI Agents Need Sandboxes for Security & Access Control",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=iR4Cy-RURbo! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "acf945580adb159e",
@@ -1967,7 +2140,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Is AI too pessimistic? Plus, Jensen Huang returns to NVIDIA",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=8zo0sFIhTPI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "9353cb7d3d50423d",
@@ -2008,7 +2183,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "AI Agent Architecture: Where Does Your Agent Actually Run?",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_iTbNy5aOR0! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "5decf148ea987dea",
@@ -2049,7 +2226,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "OpenAI's $۱.۲M bug hunt, Grok Bot after dark & Optimizely malware",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=51rbs_HA3m4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "c71c08c00a8e03fd",
@@ -2090,7 +2269,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "What Is Sovereign AI? Data, Models & AI Agents Explained",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=OX9-zSfT4xI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "af6168ba6effcbe9",
@@ -2131,7 +2312,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Vibe Coding vs. Agentic Coding: Which Should You Use?",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=h4tHDFCPmQE! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "c4e48b0f5c3b614c",
@@ -2172,7 +2355,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "AI Accelerators vs. CPUs: Why They Think Differently",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=IYVqarjWO2g! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "cebe3e04236b9c23",
@@ -2213,7 +2398,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Drug Design's Hidden Challenge",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=hWQjNS8iP7M! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "1badc4f042231171",
@@ -2254,7 +2441,9 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "Anthropic goes public, ChatGPT gets a wallet & AI designs new drugs",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Y6npte_lEKU! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
   },
   {
     "id": "740e397bf2039b64",
@@ -2295,6 +2484,51 @@
     "content_creation_status": "waiting_for_summary",
     "persian_title": "۴ Types of AI Agent Loops: From Human ـ Led to Autonomous",
     "title_normalization_status": "completed",
-    "title_normalization_version": "5.13"
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=4LINhsEZEDI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!"
+  },
+  {
+    "id": "04626fe746dfc5ef",
+    "source": "ibm",
+    "source_name": "IBM Technology",
+    "source_channel_id": "UCKWaEZ-_VweaEx1j62do_vQ",
+    "title": "7 AI Skills You Actually Need",
+    "description": "Learn more about Artificial Intelligence (AI) here → https://ibm.biz/~k5udQ6lJ3\n\nYou don't need to master every new AI tool. Bri Kopecki breaks down seven durable AI skills, from literacy and verification to synthesis and judgment. Learn how to work with AI effectively while knowing when human decisions still matter.\n\n 00:00 – Discover the 7 AI Skills You Actually Need\n 01:52 – Build Real AI Literacy\n 03:51 – Ask AI Sharper Questions\n 05:04 – Collaborate with AI, Don't Just Query It\n 06:38 – Verify AI Outputs Before You Trust Them\n 08:08 – Synthesize AI, Human & Expert Knowledge\n 09:14 – Make Judgment Calls AI Can't Make\n 10:45 – Know What Not to Delegate to AI\n 11:32 – Build AI Skills That Outlast the Tools\n\nAI news moves fast. Sign up for a monthly newsletter for AI updates from IBM → https://ibm.biz/~oGB0T09E6\n\nAI was used in the creation of the transcript and metadata for this video.\n\n#aiskills #ailiteracy #artificialintelligence #aicareers \n---------------------------------------------------------------------------------------------------------\nFind us on YouTube:\n🔵 IBM Technology: https://www.youtube.com/@IBMTechnology\n🔵 IBM: https://www.youtube.com/@IBM \n🔵 IBM Developer: https://youtube.com/@IBMDeveloperAdvocates",
+    "url": "https://www.youtube.com/watch?v=q90cWKfItQU",
+    "published": "2026-12-03T12:00:38+00:00",
+    "collected_at": "2026-12-03T12:32:31.696579+00:00",
+    "content_type": "video",
+    "translation_status": "pending",
+    "classification_status": "completed",
+    "summary_status": "pending",
+    "permission_status": "needs_review",
+    "subtitle_status": "waiting_for_transcript",
+    "publishing_status": "not_published",
+    "persian_title": "۷ AI Skills You Actually Need",
+    "title_normalization_status": "completed",
+    "title_normalization_version": "5.13",
+    "subtitle_download_status": "unavailable",
+    "subtitle_download_error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=q90cWKfItQU! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+    "category": "هوش مصنوعی",
+    "related_categories": [],
+    "category_scores": {
+      "هوش مصنوعی": 3,
+      "یادگیری ماشین": 0,
+      "یادگیری عمیق": 0,
+      "رباتیک": 0,
+      "مهندسی برق و الکترونیک": 0,
+      "علوم کامپیوتر": 0,
+      "امنیت سایبری": 0,
+      "ریاضیات": 0,
+      "فیزیک": 0,
+      "آموزش دانشگاهی": 0
+    },
+    "license_mentions": [],
+    "commercial_use_allowed": null,
+    "redistribution_allowed": null,
+    "license_verified": false,
+    "license_review_note": "No clear license information detected. Permission must be checked manually.",
+    "content_creation_status": "waiting_for_summary"
   }
 ]

@@ -2028,5 +2028,16 @@
     "license_review_note": "No clear license information detected. Permission must be checked manually.",
     "content_creation_status": "waiting_for_summary",
     "archived_at": "2026-12-03T11:53:04.536224+00:00"
+  },
+  {
+    "id": "04626fe746dfc5ef",
+    "title": "7 AI Skills You Actually Need",
+    "persian_title": "۷ AI Skills You Actually Need",
+    "source": "ibm",
+    "url": "https://www.youtube.com/watch?v=q90cWKfItQU",
+    "category": "هوش مصنوعی",
+    "subtitle_status": null,
+    "persian_subtitle_path": null,
+    "archived_at": "2026-12-03T12:33:49.945707+00:00"
   }
 ]
