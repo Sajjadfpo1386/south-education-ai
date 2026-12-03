@@ -1,8 +1,15 @@
+```python
 import re
 import logging
 
 logger = logging.getLogger(__name__)
 
+VERSION = "6.1"
+
+
+# =====================================================
+# دسته‌بندی موضوعی
+# =====================================================
 
 CATEGORIES = {
 
@@ -18,7 +25,13 @@ CATEGORIES = {
         "prompt engineering",
         "prompt injection",
         "transformer",
-        "diffusion model"
+        "diffusion model",
+        "هوش مصنوعی",
+        "عامل هوشمند",
+        "مدل زبانی بزرگ",
+        "مدل مولد",
+        "مهندسی پرامپت",
+        "ترنسفورمر"
     ],
 
     "یادگیری ماشین": [
@@ -30,7 +43,15 @@ CATEGORIES = {
         "random forest",
         "classification",
         "regression",
-        "clustering"
+        "clustering",
+        "یادگیری ماشین",
+        "یادگیری نظارت شده",
+        "یادگیری بدون نظارت",
+        "یادگیری تقویتی",
+        "درخت تصمیم",
+        "جنگل تصادفی",
+        "خوشه بندی",
+        "رگرسیون"
     ],
 
     "یادگیری عمیق": [
@@ -41,7 +62,12 @@ CATEGORIES = {
         "recurrent neural network",
         "rnn",
         "deep neural network",
-        "backpropagation"
+        "backpropagation",
+        "یادگیری عمیق",
+        "شبکه عصبی",
+        "شبکه عصبی عمیق",
+        "شبکه عصبی کانولوشنی",
+        "پس انتشار خطا"
     ],
 
     "رباتیک": [
@@ -51,7 +77,13 @@ CATEGORIES = {
         "robot control",
         "motion planning",
         "robot navigation",
-        "computer vision robot"
+        "computer vision robot",
+        "رباتیک",
+        "ربات",
+        "ربات خودمختار",
+        "کنترل ربات",
+        "مسیریابی ربات",
+        "برنامه ریزی حرکت"
     ],
 
     "مهندسی برق و الکترونیک": [
@@ -65,7 +97,19 @@ CATEGORIES = {
         "control systems",
         "microcontroller",
         "embedded systems",
-        "semiconductor"
+        "semiconductor",
+        "مهندسی برق",
+        "الکترونیک",
+        "مدار الکتریکی",
+        "طراحی مدار",
+        "مدار آنالوگ",
+        "مدار دیجیتال",
+        "الکترونیک قدرت",
+        "پردازش سیگنال",
+        "سیستم کنترل",
+        "میکروکنترلر",
+        "سیستم نهفته",
+        "نیمه هادی"
     ],
 
     "علوم کامپیوتر": [
@@ -78,7 +122,16 @@ CATEGORIES = {
         "programming",
         "python",
         "computer architecture",
-        "distributed systems"
+        "distributed systems",
+        "علوم کامپیوتر",
+        "الگوریتم",
+        "ساختمان داده",
+        "سیستم عامل",
+        "پایگاه داده",
+        "مهندسی نرم افزار",
+        "برنامه نویسی",
+        "معماری کامپیوتر",
+        "سیستم توزیع شده"
     ],
 
     "امنیت سایبری": [
@@ -91,7 +144,15 @@ CATEGORIES = {
         "malware",
         "penetration testing",
         "security architecture",
-        "guardrails"
+        "guardrails",
+        "امنیت سایبری",
+        "امنیت شبکه",
+        "امنیت اطلاعات",
+        "رمزنگاری",
+        "آسیب پذیری",
+        "بدافزار",
+        "تست نفوذ",
+        "معماری امنیت"
     ],
 
     "ریاضیات": [
@@ -103,7 +164,16 @@ CATEGORIES = {
         "statistics",
         "optimization",
         "fourier",
-        "geometry"
+        "geometry",
+        "ریاضیات",
+        "جبر خطی",
+        "حساب دیفرانسیل",
+        "معادله دیفرانسیل",
+        "احتمال",
+        "آمار",
+        "بهینه سازی",
+        "سری فوریه",
+        "هندسه"
     ],
 
     "فیزیک": [
@@ -114,7 +184,15 @@ CATEGORIES = {
         "thermodynamics",
         "mechanics",
         "optics",
-        "particle physics"
+        "particle physics",
+        "فیزیک",
+        "فیزیک کوانتومی",
+        "مکانیک کوانتومی",
+        "الکترومغناطیس",
+        "ترمودینامیک",
+        "مکانیک",
+        "نورشناسی",
+        "فیزیک ذرات"
     ],
 
     "آموزش دانشگاهی": [
@@ -124,41 +202,61 @@ CATEGORIES = {
         "classroom",
         "academic course",
         "tutorial",
-        "lesson"
+        "lesson",
+        "دوره دانشگاهی",
+        "سخنرانی",
+        "آموزش دانشگاهی",
+        "کلاس درس",
+        "درس آموزشی",
+        "آموزش"
     ]
 }
 
 
 PERSIAN_CATEGORY_NAMES = {
-    "هوش مصنوعی": "هوش مصنوعی",
-    "یادگیری ماشین": "یادگیری ماشین",
-    "یادگیری عمیق": "یادگیری عمیق",
-    "رباتیک": "رباتیک",
-    "مهندسی برق و الکترونیک": "مهندسی برق و الکترونیک",
-    "علوم کامپیوتر": "علوم کامپیوتر",
-    "امنیت سایبری": "امنیت سایبری",
-    "ریاضیات": "ریاضیات",
-    "فیزیک": "فیزیک",
-    "آموزش دانشگاهی": "آموزش دانشگاهی"
+    category: category
+    for category in CATEGORIES
 }
 
 
+# =====================================================
+# نرمال‌سازی متن
+# =====================================================
+
 def normalize_text(text):
+    """Normalize Persian and English text."""
 
     text = str(text or "").lower()
 
+    # یکسان‌سازی حروف فارسی و عربی
+    text = text.replace("ي", "ی")
+    text = text.replace("ك", "ک")
+
+    # یکسان‌سازی اعداد فارسی و عربی
+    translation_table = str.maketrans(
+        "۰۱۲۳۴۵۶۷۸۹",
+        "0123456789"
+    )
+
+    text = text.translate(
+        translation_table
+    )
+
+    # حذف لینک‌ها
     text = re.sub(
         r"https?://\S+",
         " ",
         text
     )
 
+    # حفظ حروف فارسی، انگلیسی و اعداد
     text = re.sub(
-        r"[^a-z0-9+#.\s]",
+        r"[^a-z0-9آ-ی+#.\s]",
         " ",
         text
     )
 
+    # یکسان‌سازی فاصله‌ها
     text = re.sub(
         r"\s+",
         " ",
@@ -167,6 +265,10 @@ def normalize_text(text):
 
     return text.strip()
 
+
+# =====================================================
+# محاسبه امتیاز دسته‌ها
+# =====================================================
 
 def calculate_category_scores(text):
 
@@ -180,12 +282,17 @@ def calculate_category_scores(text):
 
         for keyword in keywords:
 
-            keyword = keyword.lower()
+            keyword = normalize_text(
+                keyword
+            )
+
+            if not keyword:
+                continue
 
             pattern = (
-                r"(?<![a-z0-9])"
+                r"(?<![\w])"
                 + re.escape(keyword)
-                + r"(?![a-z0-9])"
+                + r"(?![\w])"
             )
 
             matches = re.findall(
@@ -195,8 +302,10 @@ def calculate_category_scores(text):
 
             if matches:
 
-                # اصطلاحات چندکلمه‌ای امتیاز بیشتری دارند.
-                weight = 3 if " " in keyword else 1
+                # عبارت‌های چندکلمه‌ای وزن بیشتری دارند.
+                weight = (
+                    3 if " " in keyword else 1
+                )
 
                 score += len(matches) * weight
 
@@ -205,27 +314,49 @@ def calculate_category_scores(text):
     return scores
 
 
+# =====================================================
+# طبقه‌بندی یک ویدئو
+# =====================================================
+
 def classify_video(video):
 
-    title = video.get("title", "")
+    if video.get("permission_status") == "blocked":
 
-    description = video.get(
+        video["classification_status"] = "blocked_by_user"
+
+        return video
+
+    # جمع‌آوری متن‌های موجود
+    text_fields = [
+        "title",
         "description",
-        ""
-    )
-
-    persian_title = video.get(
         "persian_title",
-        ""
-    )
+        "persian_description",
+        "persian_summary",
+        "persian_transcript"
+    ]
 
-    text = (
-        title + " " +
-        description + " " +
-        persian_title
-    )
+    text_parts = []
 
-    scores = calculate_category_scores(text)
+    for field in text_fields:
+
+        value = video.get(field)
+
+        if isinstance(value, str) and value.strip():
+
+            text_parts.append(value)
+
+    text = " ".join(text_parts)
+
+    if not text.strip():
+
+        video["classification_status"] = "waiting_for_text"
+
+        return video
+
+    scores = calculate_category_scores(
+        text
+    )
 
     ranked = sorted(
         scores.items(),
@@ -256,21 +387,32 @@ def classify_video(video):
     video["classification_status"] = "completed"
 
     logger.info(
-        "Video classified: %s",
+        "Video classified: %s | %s",
+        video.get("id"),
         main_category
     )
 
     return video
 
 
+# =====================================================
+# طبقه‌بندی همه ویدئوها
+# =====================================================
+
 def classify_all(videos):
 
     for video in videos:
 
-        if video.get(
-            "classification_status"
-        ) == "completed":
+        if not isinstance(video, dict):
+            continue
 
+        if video.get("permission_status") == "blocked":
+
+            video["classification_status"] = "blocked_by_user"
+
+            continue
+
+        if video.get("classification_status") == "completed":
             continue
 
         try:
@@ -287,3 +429,4 @@ def classify_all(videos):
             video["classification_status"] = "failed"
 
     return videos
+```
