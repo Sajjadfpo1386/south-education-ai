@@ -1,0 +1,8228 @@
+1
+00:00:06,386 --> 00:00:11,179
+We'll talk a little bit about language models, which
+
+2
+00:00:08,815 --> 00:00:15,313
+are used as evaluators, as well as
+
+3
+00:00:11,179 --> 00:00:15,313
+about details related to the assessment.
+
+4
+00:00:17,901 --> 00:00:22,320
+So, let's recap a bit, last time
+
+5
+00:00:20,191 --> 00:00:24,321
+we talked a lot about benchmarks and
+
+6
+00:00:22,320 --> 00:00:26,289
+delved into the essence of their work:
+
+7
+00:00:24,321 --> 00:00:28,547
+environment, problem statement,
+
+8
+00:00:26,289 --> 00:00:30,676
+check, these three common construction
+
+9
+00:00:28,547 --> 00:00:32,870
+blocks, and then how this pattern is very
+
+10
+00:00:30,676 --> 00:00:35,193
+contributes to the implementation of very practical
+
+11
+00:00:32,870 --> 00:00:37,516
+types of tasks and assessments, in coding
+
+12
+00:00:35,193 --> 00:00:41,097
+, using the Internet and a computer,
+
+13
+00:00:37,516 --> 00:00:41,097
+you know, in all of this, right?
+
+14
+00:00:45,834 --> 00:00:49,902
+So, today we will focus on
+
+15
+00:00:47,820 --> 00:00:52,304
+check very specifically and carefully
+
+16
+00:00:49,902 --> 00:00:54,337
+Consider what makes verification important.
+
+17
+00:00:52,304 --> 00:00:54,337
+.
+
+18
+00:00:56,000 --> 00:01:00,143
+During the first seven minutes we are a little
+
+19
+00:00:58,118 --> 00:01:03,396
+let's talk about why we even
+
+20
+00:01:00,143 --> 00:01:05,686
+interested in checking why this is important.
+
+21
+00:01:03,396 --> 00:01:08,142
+I think everyone already has a pretty good one.
+
+22
+00:01:05,686 --> 00:01:10,831
+idea of ​​this, but then we'll look at
+
+23
+00:01:08,142 --> 00:01:13,065
+different types of appraisers. Hmm, maybe you
+
+24
+00:01:10,831 --> 00:01:15,020
+You already remember this from the previous lecture,
+
+25
+00:01:13,065 --> 00:01:17,254
+but we hinted that with different
+
+26
+00:01:15,020 --> 00:01:19,580
+There are various metrics that are benchmarks
+
+27
+00:01:17,254 --> 00:01:22,068
+can be used for reporting on
+
+28
+00:01:19,580 --> 00:01:24,635
+model performance. Hmm, for development
+
+29
+00:01:22,068 --> 00:01:27,087
+these metrics, uh, there are different types of evaluation
+
+30
+00:01:24,635 --> 00:01:29,460
+which can be applied. Hmm, this is
+
+31
+00:01:27,087 --> 00:01:32,095
+unit testing?
+
+32
+00:01:29,460 --> 00:01:34,562
+Hmm, it's something like LM Arena or something.
+
+33
+00:01:32,095 --> 00:01:36,647
+chatbots? You are voting for
+
+34
+00:01:34,562 --> 00:01:38,643
+human preferences? Hmm, and you know, there are only
+
+35
+00:01:36,647 --> 00:01:40,531
+a certain number of people and a certain number
+
+36
+00:01:38,643 --> 00:01:42,884
+the time these people can spend on
+
+37
+00:01:40,531 --> 00:01:45,177
+evaluation. Hmm, can we potentially
+
+38
+00:01:42,884 --> 00:01:47,519
+use language models, uh, like
+
+39
+00:01:45,177 --> 00:01:50,359
+replacement? Hmm, and I think this idea
+
+40
+00:01:47,519 --> 00:01:52,681
+originated as a fairly simple concept, uh
+
+41
+00:01:50,359 --> 00:01:55,306
+, in the NLP literature.
+
+42
+00:01:52,681 --> 00:01:57,931
+So somewhere in 2019, 2018, we already
+
+43
+00:01:55,306 --> 00:02:01,235
+thought about these things as if in a more
+
+44
+00:01:57,931 --> 00:02:04,910
+modern Transformers, which are the main
+
+45
+00:02:01,235 --> 00:02:04,910
+, uh, language model.
+
+46
+00:02:08,468 --> 00:02:13,147
+Um, but we'll take a very quick look at how,
+
+47
+00:02:10,772 --> 00:02:15,385
+In your opinion, LM as a judge is showing
+
+48
+00:02:13,147 --> 00:02:17,589
+in different ways: from purely things like "
+
+49
+00:02:15,385 --> 00:02:19,658
+can we replace things like"
+
+50
+00:02:17,589 --> 00:02:22,269
+blue ball "and" rosy ", and these are very
+
+51
+00:02:19,658 --> 00:02:24,270
+traditional comparisons of this block of text
+
+52
+00:02:22,269 --> 00:02:26,609
+with this block of text from the point of view
+
+53
+00:02:24,270 --> 00:02:28,983
+semantic similarity, to things that
+
+54
+00:02:26,609 --> 00:02:31,221
+a little deeper and more focused on
+
+55
+00:02:28,983 --> 00:02:33,527
+human preferences, and this preceded
+
+56
+00:02:31,221 --> 00:02:35,697
+many things that led to RLHF and
+
+57
+00:02:33,527 --> 00:02:38,240
+led to reward models that
+
+58
+00:02:35,697 --> 00:02:40,750
+resemble human preferences, and then we
+
+59
+00:02:38,240 --> 00:02:43,022
+consider newer use cases
+
+60
+00:02:40,750 --> 00:02:46,616
+LM as a judge, where in addition to preferences, the judge
+
+61
+00:02:43,022 --> 00:02:46,616
+is actually an agent, right?
+
+62
+00:02:49,791 --> 00:02:54,383
+So, if you want to evaluate a model for its
+
+63
+00:02:52,135 --> 00:02:56,406
+the ability to create a website or something
+
+64
+00:02:54,383 --> 00:02:58,847
+like, maybe just have a bunch
+
+65
+00:02:56,406 --> 00:03:00,811
+deterministic unit tests, it is very
+
+66
+00:02:58,847 --> 00:03:02,793
+exhaustingly.
+
+67
+00:03:00,811 --> 00:03:05,338
+There are certain aspects of the website that are not
+
+68
+00:03:02,793 --> 00:03:07,453
+necessarily limited to certain correct
+
+69
+00:03:05,338 --> 00:03:09,667
+answers, so perhaps in such
+
+70
+00:03:07,453 --> 00:03:11,782
+conditions you want the agent to actually
+
+71
+00:03:09,667 --> 00:03:13,897
+experimented with a website or
+
+72
+00:03:11,782 --> 00:03:16,177
+an artifact that was created for
+
+73
+00:03:13,897 --> 00:03:18,490
+evaluation, and then we'll talk about
+
+74
+00:03:16,177 --> 00:03:20,506
+problems related to the fact that the models are not
+
+75
+00:03:18,490 --> 00:03:22,423
+As you know, there are people who are perfect, and there are
+
+76
+00:03:20,506 --> 00:03:24,637
+models, and these models try to
+
+77
+00:03:22,423 --> 00:03:26,983
+imitate people, but there are some certain
+
+78
+00:03:24,637 --> 00:03:29,082
+problems that may arise from the point
+
+79
+00:03:26,983 --> 00:03:30,994
+view of bias.
+
+80
+00:03:29,082 --> 00:03:33,344
+How do we establish good practices?
+
+81
+00:03:30,994 --> 00:03:35,100
+checking that the models are consistent
+
+82
+00:03:33,344 --> 00:03:37,482
+in their assessment and what they
+
+83
+00:03:35,100 --> 00:03:39,702
+correspond to human preferences, or not
+
+84
+00:03:37,482 --> 00:03:39,702
+Yes?
+
+85
+00:03:39,956 --> 00:03:44,668
+Last but not least, we also
+
+86
+00:03:42,248 --> 00:03:46,610
+let's talk about nondeterminism, which is more
+
+87
+00:03:44,668 --> 00:03:48,871
+separated from the language model,
+
+88
+00:03:46,610 --> 00:03:51,068
+as the judge quickly returns to
+
+89
+00:03:48,871 --> 00:03:53,265
+this issue, as soon as you spend
+
+90
+00:03:51,068 --> 00:03:55,366
+check and get grades if you
+
+91
+00:03:53,265 --> 00:03:57,691
+you have one task and you run
+
+92
+00:03:55,366 --> 00:03:59,378
+model for this task several times,
+
+93
+00:03:57,691 --> 00:04:01,448
+how do you actually report on
+
+94
+00:03:59,378 --> 00:04:04,690
+productivity when you have multiple
+
+95
+00:04:01,448 --> 00:04:04,690
+samples for the assignment?
+
+96
+00:04:05,342 --> 00:04:09,210
+Steeply. As always, please don't
+
+97
+00:04:07,455 --> 00:04:11,350
+feel free to stop and bet
+
+98
+00:04:09,210 --> 00:04:13,858
+questions anytime. But okay,
+
+99
+00:04:11,350 --> 00:04:16,613
+Let's start with motivation. I hope this
+
+100
+00:04:13,858 --> 00:04:18,519
+The diagram, hmm, is becoming all too familiar.
+
+101
+00:04:16,613 --> 00:04:20,734
+Hmm, this is also in your home
+
+102
+00:04:18,519 --> 00:04:22,888
+task two, if someone has already started it
+
+103
+00:04:20,734 --> 00:04:25,154
+perform. And, hopefully, with home
+
+104
+00:04:22,888 --> 00:04:27,388
+task two you will also get some
+
+105
+00:04:25,154 --> 00:04:29,469
+experience, for example, in performing a task
+
+106
+00:04:27,388 --> 00:04:31,612
+at the port, and, um, get to know how
+
+107
+00:04:29,469 --> 00:04:34,006
+what different benchmarks actually look like
+
+108
+00:04:31,612 --> 00:04:36,850
+coding. Hmm, and yes, hmm, today we
+
+109
+00:04:34,006 --> 00:04:37,773
+let's focus on the verification section, so
+
+110
+00:04:36,850 --> 00:04:40,386
+?
+
+111
+00:04:37,773 --> 00:04:43,036
+So, to motivate a little bit, um, in your
+
+112
+00:04:40,386 --> 00:04:45,840
+In your homework you considered three
+
+113
+00:04:43,036 --> 00:04:48,647
+benchmarks, hmm, or, hmm, you will.
+
+114
+00:04:45,840 --> 00:04:50,131
+Um, human eval, swe-bench and terminal
+
+115
+00:04:48,647 --> 00:04:52,819
+bench.
+
+116
+00:04:50,131 --> 00:04:55,914
+Hmm, they are quite representative of
+
+117
+00:04:52,819 --> 00:04:58,001
+broader origin of coding benchmarks
+
+118
+00:04:55,914 --> 00:05:00,401
+from 2021.
+
+119
+00:04:58,001 --> 00:05:02,802
+Hmm, and as in the previous lecture, you also
+
+120
+00:05:00,401 --> 00:05:05,202
+noticed that at this stage with the data and
+
+121
+00:05:02,802 --> 00:05:07,298
+our benchmarks, hmm, a significant part
+
+122
+00:05:05,202 --> 00:05:09,868
+verification of tasks related to
+
+123
+00:05:07,298 --> 00:05:12,362
+coding, will be oriented towards modularity
+
+124
+00:05:09,868 --> 00:05:13,549
+testing, right? What is enough?
+
+125
+00:05:12,362 --> 00:05:15,995
+naturally.
+
+126
+00:05:13,549 --> 00:05:18,305
+Hmm, they occur in the wild, hmm
+
+127
+00:05:15,995 --> 00:05:20,751
+, in production and in many ways,
+
+128
+00:05:18,305 --> 00:05:23,062
+when we code, for example, development on
+
+129
+00:05:20,751 --> 00:05:25,304
+based on testing, we write all sorts of
+
+130
+00:05:23,062 --> 00:05:28,662
+tests, unit tests, integration tests
+
+131
+00:05:25,304 --> 00:05:30,941
+tests, comprehensive testing.
+
+132
+00:05:28,662 --> 00:05:33,124
+Hmm, and so in the early stages for many
+
+133
+00:05:30,941 --> 00:05:35,243
+benchmarks unit tests or, more broadly
+
+134
+00:05:33,124 --> 00:05:37,459
+speaking, software-based tests
+
+135
+00:05:35,243 --> 00:05:39,486
+encodings are pretty good because they
+
+136
+00:05:37,459 --> 00:05:41,361
+deterministic.
+
+137
+00:05:39,486 --> 00:05:43,563
+After their generation, unlike
+
+138
+00:05:41,361 --> 00:05:45,796
+language model or human, you don't need
+
+139
+00:05:43,563 --> 00:05:47,578
+pay this entity again for the revaluation
+
+140
+00:05:45,796 --> 00:05:50,088
+, isn't it? You just re
+
+141
+00:05:47,578 --> 00:05:52,647
+run the test. Hmm, coding in general
+
+142
+00:05:50,088 --> 00:05:54,782
+very, very expressive. So these three columns
+
+143
+00:05:52,647 --> 00:05:57,302
+, of all these swe-bench, technically the only one,
+
+144
+00:05:54,782 --> 00:05:59,449
+which is really a coding task, isn't it
+
+145
+00:05:57,302 --> 00:06:01,927
+Yes? We talked about tau-bench, which has
+
+146
+00:05:59,449 --> 00:06:04,083
+something like a simulated user
+
+147
+00:06:01,927 --> 00:06:06,111
+in the cycle, and for it, as is known, it is possible
+
+148
+00:06:04,083 --> 00:06:08,171
+use unit tests to
+
+149
+00:06:06,111 --> 00:06:10,327
+check if the database that was
+
+150
+00:06:08,171 --> 00:06:12,645
+changed, enters the final state with
+
+151
+00:06:10,327 --> 00:06:15,026
+certain properties, for example, "your
+
+152
+00:06:12,645 --> 00:06:17,183
+"The user wanted to cancel the order"
+
+153
+00:06:15,026 --> 00:06:19,243
+or something like that, and then review
+
+154
+00:06:17,183 --> 00:06:21,045
+database and check if this one has
+
+155
+00:06:19,243 --> 00:06:23,266
+a specific record or line that
+
+156
+00:06:21,045 --> 00:06:25,675
+corresponds to this order, status "
+
+157
+00:06:23,266 --> 00:06:27,740
+canceled." This can be easily coded as
+
+158
+00:06:25,675 --> 00:06:30,326
+module test. The same applies to
+
+159
+00:06:27,740 --> 00:06:32,294
+browser computer, right?
+
+160
+00:06:30,326 --> 00:06:34,421
+For anything where you are looking for an exact
+
+161
+00:06:32,294 --> 00:06:36,516
+compliance, I mean even
+
+162
+00:06:34,421 --> 00:06:38,611
+exam-style tests where you are looking for
+
+163
+00:06:36,516 --> 00:06:40,675
+only one correct answer, very
+
+164
+00:06:38,611 --> 00:06:43,564
+it is easy to codify these checks as
+
+165
+00:06:40,675 --> 00:06:43,564
+software things.
+
+166
+00:06:44,718 --> 00:06:49,294
+But of course they are not completely
+
+167
+00:06:46,681 --> 00:06:51,559
+exhaustive for several reasons, right?
+
+168
+00:06:49,294 --> 00:06:53,738
+So, one of the first is that
+
+169
+00:06:51,559 --> 00:06:56,570
+yes, they are deterministic. You can
+
+170
+00:06:53,738 --> 00:06:58,758
+to check exact things. Many tasks are not
+
+171
+00:06:56,570 --> 00:07:00,581
+have accurate solutions, as we have already done many
+
+172
+00:06:58,758 --> 00:07:02,348
+seen in this class.
+
+173
+00:07:00,581 --> 00:07:04,802
+Big, hmm, so-so, hmm,
+
+174
+00:07:02,348 --> 00:07:07,514
+a recurring example is compliance
+
+175
+00:07:04,802 --> 00:07:09,695
+instructions, right?
+
+176
+00:07:07,514 --> 00:07:12,099
+We created Chatbot Arena, um, to have
+
+177
+00:07:09,695 --> 00:07:14,739
+more open-ended questions as a form
+
+178
+00:07:12,099 --> 00:07:16,922
+evaluation.
+
+179
+00:07:14,739 --> 00:07:19,244
+And in this case, um, like creating
+
+180
+00:07:16,922 --> 00:07:21,844
+questions, and evaluation, hmm, very
+
+181
+00:07:19,244 --> 00:07:24,166
+unstable and very specific to the individual
+
+182
+00:07:21,844 --> 00:07:26,592
+, which created it, or for a subgroup
+
+183
+00:07:24,166 --> 00:07:28,717
+population, which is offered to evaluate these
+
+184
+00:07:26,592 --> 00:07:31,100
+question.
+
+185
+00:07:28,717 --> 00:07:33,668
+So there are many examples of tasks that
+
+186
+00:07:31,100 --> 00:07:36,089
+have good motivation, hmm, but, you know,
+
+187
+00:07:33,668 --> 00:07:40,473
+they're not like, hey, there's just
+
+188
+00:07:36,089 --> 00:07:40,473
+this is one canonical reference solution.
+
+189
+00:07:41,145 --> 00:07:46,209
+Hmm, besides that, hmm, I think you can
+
+190
+00:07:43,622 --> 00:07:48,432
+imagine it just like we said
+
+191
+00:07:46,209 --> 00:07:51,056
+about this idea, as a model, um, you know,
+
+192
+00:07:48,432 --> 00:07:53,424
+task distribution, which is difficult for the model
+
+193
+00:07:51,056 --> 00:07:56,445
+, changes over time or changes
+
+194
+00:07:53,424 --> 00:07:56,445
+after studying.
+
+195
+00:07:56,993 --> 00:08:01,538
+Even here there are tasks where, perhaps,
+
+196
+00:07:59,083 --> 00:08:04,328
+the answer will change over time or with
+
+197
+00:08:01,538 --> 00:08:06,615
+some kind of evolution, right?
+
+198
+00:08:04,328 --> 00:08:09,006
+The simplest example: if your
+
+199
+00:08:06,615 --> 00:08:11,051
+the task really has a web view, um, like
+
+200
+00:08:09,006 --> 00:08:12,957
+component, um, well, if I execute
+
+201
+00:08:11,051 --> 00:08:15,417
+Google search action, like today,
+
+202
+00:08:12,957 --> 00:08:17,670
+compared to, for example, four years ago
+
+203
+00:08:15,417 --> 00:08:19,929
+so, with the same query, I will get
+
+204
+00:08:17,670 --> 00:08:22,063
+different results, right? So you,
+
+205
+00:08:19,929 --> 00:08:24,362
+of course, you can try to enter
+
+206
+00:08:22,063 --> 00:08:26,660
+adjustments to the environment to fix
+
+207
+00:08:24,362 --> 00:08:27,765
+how the query mechanism works and what it does
+
+208
+00:08:26,660 --> 00:08:31,077
+creates.
+
+209
+00:08:27,765 --> 00:08:33,659
+But sometimes it's quite difficult.
+
+210
+00:08:31,077 --> 00:08:35,806
+Um, you want your assessment to be
+
+211
+00:08:33,659 --> 00:08:38,098
+more resistant to these potentially
+
+212
+00:08:35,806 --> 00:08:41,502
+non-deterministic changes, um, noise or
+
+213
+00:08:38,098 --> 00:08:44,030
+signal, you know, um, over time.
+
+214
+00:08:41,502 --> 00:08:46,169
+Cool. OK. Um, and one more thing, about
+
+215
+00:08:44,030 --> 00:08:48,308
+which we will talk about today is that,
+
+216
+00:08:46,169 --> 00:08:50,196
+hmm, it seems...I mean, in the same spirit, but not
+
+217
+00:08:48,308 --> 00:08:52,461
+just like in the case of burglary
+
+218
+00:08:50,196 --> 00:08:54,726
+the reward we talked about earlier,
+
+219
+00:08:52,461 --> 00:08:56,959
+uh, you know, then we were a little bit insistent on
+
+220
+00:08:54,726 --> 00:08:59,161
+this idea that you want to make sure that
+
+221
+00:08:56,959 --> 00:09:01,426
+your verification is very well aligned with
+
+222
+00:08:59,161 --> 00:09:03,593
+your formulation of the problem, right?
+
+223
+00:09:01,426 --> 00:09:05,766
+? And this is also repeated here. Uh,
+
+224
+00:09:03,593 --> 00:09:07,733
+verification is certainly very important, so
+
+225
+00:09:05,766 --> 00:09:09,619
+that besides agreeing, she simply has
+
+226
+00:09:07,733 --> 00:09:11,615
+to be good And so, you want to
+
+227
+00:09:09,619 --> 00:09:13,666
+your review ultimately evaluated things,
+
+228
+00:09:11,615 --> 00:09:15,524
+which are actually correct, so that they are
+
+229
+00:09:13,666 --> 00:09:17,548
+marked as correct, and things that are
+
+230
+00:09:15,524 --> 00:09:19,805
+incorrect, so that they are marked as
+
+231
+00:09:17,548 --> 00:09:22,069
+incorrect. Conceptually, this sounds
+
+232
+00:09:19,805 --> 00:09:24,466
+very simple. Hmm, in practice it is important
+
+233
+00:09:22,069 --> 00:09:26,694
+pay attention to this because, you know, in
+
+234
+00:09:24,466 --> 00:09:28,585
+You have several examples. So, for Swe
+
+235
+00:09:26,694 --> 00:09:30,578
+Bench, hmm, there was an article called "
+
+236
+00:09:28,585 --> 00:09:33,502
+The illusion of Swe Bench, "um, marked here,
+
+237
+00:09:30,578 --> 00:09:35,695
+if you want to view it later.
+
+238
+00:09:33,502 --> 00:09:37,889
+Um, but the idea is that they
+
+239
+00:09:35,695 --> 00:09:39,671
+found that it's normal, according to, um,
+
+240
+00:09:37,889 --> 00:09:42,139
+if you actually run
+
+241
+00:09:39,671 --> 00:09:44,127
+proposed solution on all tests in
+
+242
+00:09:42,139 --> 00:09:48,492
+codebase, you'll find that, um,
+
+243
+00:09:44,127 --> 00:09:48,492
+the model solution doesn't actually work.
+
+244
+00:09:50,707 --> 00:09:54,736
+Problem with building Swe Bench tasks
+
+245
+00:09:52,838 --> 00:09:57,000
+is that sometimes you have
+
+246
+00:09:54,736 --> 00:09:59,265
+repository where the entire set of launches
+
+247
+00:09:57,000 --> 00:10:01,563
+tests take a lot of time, or are
+
+248
+00:09:59,265 --> 00:10:03,860
+some tests native to the repository,
+
+249
+00:10:01,563 --> 00:10:06,325
+which are simply unstable, or even these
+
+250
+00:10:03,860 --> 00:10:08,489
+tests may have some problems with themselves
+
+251
+00:10:06,325 --> 00:10:12,288
+, and they're recalibrated, you know, to
+
+252
+00:10:08,489 --> 00:10:12,288
+some details in the repository.
+
+253
+00:10:14,429 --> 00:10:19,221
+The thing is, you might know, the solution
+
+254
+00:10:16,709 --> 00:10:21,634
+actually wrong, but if the evaluator
+
+255
+00:10:19,221 --> 00:10:24,080
+will only run a partial set of tests, then
+
+256
+00:10:21,634 --> 00:10:27,350
+he will incorrectly label this decision as
+
+257
+00:10:24,080 --> 00:10:30,405
+something that has passed, right?
+
+258
+00:10:27,350 --> 00:10:32,476
+So this is not a very good situation. On the other hand
+
+259
+00:10:30,405 --> 00:10:34,649
+side, yes, if you read that blog
+
+260
+00:10:32,476 --> 00:10:36,686
+Anthropic, which they published when
+
+261
+00:10:34,649 --> 00:10:38,621
+released Opus 4.5, they discovered that,
+
+262
+00:10:36,686 --> 00:10:40,658
+you know, like in the case of the Tau Squared Bench
+
+263
+00:10:38,621 --> 00:10:43,034
+, essentially, as in the second version of Tau Bench
+
+264
+00:10:40,658 --> 00:10:45,207
+, where they expanded their activities to
+
+265
+00:10:43,034 --> 00:10:47,414
+different regions and had different types
+
+266
+00:10:45,207 --> 00:10:49,791
+interactions, Opus 4.5 offered a good
+
+267
+00:10:47,414 --> 00:10:52,138
+a decision that was not taken into account during
+
+268
+00:10:49,791 --> 00:10:54,414
+its checks, right? So I think,
+
+269
+00:10:52,138 --> 00:10:56,547
+that with the assessment you will find that many of
+
+270
+00:10:54,414 --> 00:10:58,545
+These concepts are quite simple. In this
+
+271
+00:10:56,547 --> 00:11:00,542
+nothing amazing, but it is
+
+272
+00:10:58,545 --> 00:11:02,599
+just having this control
+
+273
+00:11:00,542 --> 00:11:04,946
+list and the belief that you have everything
+
+274
+00:11:02,599 --> 00:11:07,355
+I mean, this is really important.
+
+275
+00:11:04,946 --> 00:11:09,642
+Steeply. And then we'll talk about it.
+
+276
+00:11:07,355 --> 00:11:12,003
+more details, with a section on nondeterminism
+
+277
+00:11:09,642 --> 00:11:13,774
+in the end, right?
+
+278
+00:11:12,003 --> 00:11:16,125
+But if you have a task and you
+
+279
+00:11:13,774 --> 00:11:18,379
+run the model several times on it
+
+280
+00:11:16,125 --> 00:11:20,472
+, as we said before, with many
+
+281
+00:11:18,379 --> 00:11:23,635
+agent tasks, you will receive
+
+282
+00:11:20,472 --> 00:11:25,663
+variations in the result.
+
+283
+00:11:23,635 --> 00:11:27,916
+This is not the case, as you know,
+
+284
+00:11:25,663 --> 00:11:30,137
+if you just lower the temperature to
+
+285
+00:11:27,916 --> 00:11:32,197
+zero or something like that, that every time,
+
+286
+00:11:30,137 --> 00:11:34,258
+when you run the model on this
+
+287
+00:11:32,197 --> 00:11:36,591
+agent task, she will come to
+
+288
+00:11:34,258 --> 00:11:38,986
+the same decision every time.
+
+289
+00:11:36,591 --> 00:11:41,281
+I think if you want to understand why
+
+290
+00:11:38,986 --> 00:11:43,710
+this nondeterminism arises, it really is
+
+291
+00:11:41,281 --> 00:11:45,836
+is part of mathematics, which, as you know,
+
+292
+00:11:43,710 --> 00:11:48,029
+, 336, and some of these more canonical
+
+293
+00:11:45,836 --> 00:11:50,492
+language modeling courses, which we are talking about
+
+294
+00:11:48,029 --> 00:11:52,652
+let's talk, but yeah, for this we just
+
+295
+00:11:50,492 --> 00:11:54,879
+let's focus on the abstraction that, as we
+
+296
+00:11:52,652 --> 00:11:57,207
+we know, language models, even if you
+
+297
+00:11:54,879 --> 00:11:59,738
+lower the temperature to zero, in conditions
+
+298
+00:11:57,207 --> 00:12:02,268
+multi-turn long horizon, there
+
+299
+00:11:59,738 --> 00:12:04,778
+there will be a certain level of non-determinism, right?
+
+300
+00:12:02,268 --> 00:12:07,158
+Yes? And when you have this, let's say you
+
+301
+00:12:04,778 --> 00:12:09,248
+do five deployments, and about two
+
+302
+00:12:07,158 --> 00:12:11,531
+out of five the model solves perfectly, and in
+
+303
+00:12:09,248 --> 00:12:13,847
+three out of five have some problems
+
+304
+00:12:11,531 --> 00:12:16,116
+or it simply doesn't work at all. As
+
+305
+00:12:13,847 --> 00:12:18,494
+you're actually reporting this, aren't you?
+
+306
+00:12:16,116 --> 00:12:21,061
+Yes? So, you know, there's something like
+
+307
+00:12:18,494 --> 00:12:23,036
+three methods that we will consider. Yes,
+
+308
+00:12:21,061 --> 00:12:25,022
+you can report the average
+
+309
+00:12:23,036 --> 00:12:27,053
+value. Hmm, and that probably works
+
+310
+00:12:25,022 --> 00:12:29,142
+pretty good if the reward for your
+
+311
+00:12:27,053 --> 00:12:31,232
+the task is something binary, for example,
+
+312
+00:12:29,142 --> 00:12:33,022
+if the result of the task is zero
+
+313
+00:12:31,232 --> 00:12:34,730
+or units, right? But imagine that
+
+314
+00:12:33,022 --> 00:12:37,187
+The reward for your task is
+
+315
+00:12:34,730 --> 00:12:39,529
+continuous. It is from zero to one, and
+
+316
+00:12:37,187 --> 00:12:42,062
+not zero or one. Now it appears
+
+317
+00:12:39,529 --> 00:12:44,371
+Question: Okay, did you get 40% for everything?
+
+318
+00:12:42,062 --> 00:12:46,828
+runs, or is it something like two
+
+319
+00:12:44,371 --> 00:12:48,225
+runs that got one, and three-
+
+320
+00:12:46,828 --> 00:12:50,771
+zero, right?
+
+321
+00:12:48,225 --> 00:12:52,294
+And that's what the average is unintentionally
+
+322
+00:12:50,771 --> 00:12:54,470
+confusing.
+
+323
+00:12:52,294 --> 00:12:56,919
+Um, so you could solve it like this: "
+
+324
+00:12:54,470 --> 00:12:59,299
+Okay, you have a really difficult task,
+
+325
+00:12:56,919 --> 00:13:01,442
+and whatever you're worried about, let's say, you know, I
+
+326
+00:12:59,299 --> 00:13:03,686
+I'm sure people are well acquainted with
+
+327
+00:13:01,442 --> 00:13:06,370
+the Navier-Stokes millennium problem,
+
+328
+00:13:03,686 --> 00:13:09,119
+such incredible things." Yes, in
+
+329
+00:13:06,370 --> 00:13:12,037
+In that case, I don't care if I solve this
+
+330
+00:13:09,119 --> 00:13:14,505
+problem in approximately 40% of cases. If I
+
+331
+00:13:12,037 --> 00:13:16,842
+I'll just solve the problem of the millennium one
+
+332
+00:13:14,505 --> 00:13:18,690
+Well, that's incredibly impressive, isn't it?
+
+333
+00:13:16,842 --> 00:13:20,634
+? So maybe you have a task where
+
+334
+00:13:18,690 --> 00:13:22,549
+it's not so much about whether it works
+
+335
+00:13:20,634 --> 00:13:24,664
+it every time, how much is it, or
+
+336
+00:13:22,549 --> 00:13:26,499
+It is decided once, isn't it?
+
+337
+00:13:24,664 --> 00:13:29,001
+Yes? So, um, that's another way
+
+338
+00:13:26,499 --> 00:13:31,146
+variance accounting, which we will consider
+
+339
+00:13:29,001 --> 00:13:33,293
+, for example, "passed at k". Um, so
+
+340
+00:13:31,146 --> 00:13:35,093
+if people remember, for example, human
+
+341
+00:13:33,293 --> 00:13:37,124
+assessment when we talked about it on
+
+342
+00:13:35,093 --> 00:13:38,923
+last lecture, or even like in your
+
+343
+00:13:37,124 --> 00:13:40,694
+homework two, should be
+
+344
+00:13:38,923 --> 00:13:42,638
+a short excerpt about why they
+
+345
+00:13:40,694 --> 00:13:44,756
+decided to report "passed at k",
+
+346
+00:13:42,638 --> 00:13:46,701
+that is, to take into account the variance, as well as
+
+347
+00:13:44,756 --> 00:13:48,848
+because they care that the model just
+
+348
+00:13:46,701 --> 00:13:51,288
+solved at least one coding problem
+
+349
+00:13:48,848 --> 00:13:52,820
+time. They don't care how reliable it is.
+
+350
+00:13:51,288 --> 00:13:54,328
+If you use this metric,
+
+351
+00:13:52,820 --> 00:13:55,984
+for example, in the service sector
+
+352
+00:13:54,328 --> 00:13:57,741
+customers, that would be terrible, wouldn't it?
+
+353
+00:13:55,984 --> 00:13:59,473
+Because you don't want your model to
+
+354
+00:13:57,741 --> 00:14:01,375
+has worked successfully at least once
+
+355
+00:13:59,473 --> 00:14:03,272
+user request. Do you want her to
+
+356
+00:14:01,375 --> 00:14:05,131
+worked reliably for the same request
+
+357
+00:14:03,272 --> 00:14:07,007
+user, right?
+
+358
+00:14:05,131 --> 00:14:08,884
+So this is, um, passage k...if you
+
+359
+00:14:07,007 --> 00:14:11,399
+look at Tau Bench, this is what
+
+360
+00:14:08,884 --> 00:14:13,948
+piloted this benchmark, that is, the metric,
+
+361
+00:14:11,399 --> 00:14:16,180
+where we do k deployments, and we consider
+
+362
+00:14:13,948 --> 00:14:18,836
+model is successful only when
+
+363
+00:14:16,180 --> 00:14:22,019
+to each individual K-deployment for this
+
+364
+00:14:18,836 --> 00:14:23,971
+She did a good job on the task.
+
+365
+00:14:22,019 --> 00:14:25,623
+So if you just draw curves
+
+366
+00:14:23,971 --> 00:14:27,545
+Matplotlib for passability at K and
+
+367
+00:14:25,623 --> 00:14:29,768
+permeability at K, you will see that with
+
+368
+00:14:27,545 --> 00:14:31,751
+more deployments, for example
+
+369
+00:14:29,768 --> 00:14:33,703
+, assuming that the model solves
+
+370
+00:14:31,751 --> 00:14:35,656
+task in about 10% of cases, then
+
+371
+00:14:33,703 --> 00:14:37,548
+permeability at K slowly becomes more
+
+372
+00:14:35,656 --> 00:14:39,621
+higher and higher because you have more
+
+373
+00:14:37,548 --> 00:14:41,479
+attempts, the throughput at K becomes lower and
+
+374
+00:14:39,621 --> 00:14:43,272
+lower, right? And ultimately, the point of this
+
+375
+00:14:41,479 --> 00:14:45,123
+is to inform that
+
+376
+00:14:43,272 --> 00:14:47,031
+there really is no one right way
+
+377
+00:14:45,123 --> 00:14:49,641
+answers to the question, what indicator
+
+378
+00:14:47,031 --> 00:14:51,989
+report. It's very type-oriented.
+
+379
+00:14:49,641 --> 00:14:53,946
+the task for which you are evaluating the model,
+
+380
+00:14:51,989 --> 00:14:55,870
+and depending on its complexity and
+
+381
+00:14:53,946 --> 00:14:57,795
+the nature of the task, which one is
+
+382
+00:14:55,870 --> 00:15:00,241
+most appropriate, but okay, we
+
+383
+00:14:57,795 --> 00:15:02,602
+spent a lot of time on motivation, so
+
+384
+00:15:00,241 --> 00:15:04,764
+I'll probably shorten the other parts a bit.
+
+385
+00:15:02,602 --> 00:15:07,230
+Um, okay, I have some questions before I go.
+
+386
+00:15:04,764 --> 00:15:09,963
+shall we move on to larger types? I think
+
+387
+00:15:07,230 --> 00:15:12,476
+This is great. Good. Okay, then we quickly
+
+388
+00:15:09,963 --> 00:15:14,585
+Let's look at these three of them. So, mental
+
+389
+00:15:12,476 --> 00:15:16,392
+model how you will follow
+
+390
+00:15:14,585 --> 00:15:18,634
+lecture, is that we
+
+391
+00:15:16,392 --> 00:15:21,044
+let's talk about the next 10 minutes, how
+
+392
+00:15:18,634 --> 00:15:23,287
+about all these different assessment methods that
+
+393
+00:15:21,044 --> 00:15:25,395
+can be thought of as three: you have modular
+
+394
+00:15:23,287 --> 00:15:27,504
+tests that use human
+
+395
+00:15:25,395 --> 00:15:29,646
+annotations, and you have a language model like
+
+396
+00:15:27,504 --> 00:15:31,706
+evaluator, which seems to replace human
+
+397
+00:15:29,646 --> 00:15:33,961
+effort, right? And this table, you know,
+
+398
+00:15:31,706 --> 00:15:36,373
+can you imagine that the cost is, well,
+
+399
+00:15:33,961 --> 00:15:38,659
+okay, how expensive is it to use
+
+400
+00:15:36,373 --> 00:15:41,539
+this higher speed, and you know, I'll let
+
+401
+00:15:38,659 --> 00:15:43,915
+You have to deal with the other six.
+
+402
+00:15:41,539 --> 00:15:46,505
+So, first we'll do that, and then
+
+403
+00:15:43,915 --> 00:15:49,023
+let's start looking at LM as a judge specifically
+
+404
+00:15:46,505 --> 00:15:51,116
+, and during these 30 minutes we will look at
+
+405
+00:15:49,023 --> 00:15:53,280
+origin of LM, as a replacement for Rouge and Blue
+
+406
+00:15:51,116 --> 00:15:55,905
+Score, replacing human preferences with
+
+407
+00:15:53,280 --> 00:15:58,067
+simulation of human actions, and I will talk about
+
+408
+00:15:55,905 --> 00:16:00,959
+nondeterminism.
+
+409
+00:15:58,067 --> 00:16:03,316
+So cool. Okay, starting with this, we
+
+410
+00:16:00,959 --> 00:16:05,805
+There's been a lot of talk about this already, but...
+
+411
+00:16:03,316 --> 00:16:07,963
+as mentioned, the code is actually quite
+
+412
+00:16:05,805 --> 00:16:10,353
+expressive, and I think especially for
+
+413
+00:16:07,963 --> 00:16:12,079
+your homework is two, I think
+
+414
+00:16:10,353 --> 00:16:14,601
+that many of you will eventually
+
+415
+00:16:12,079 --> 00:16:16,202
+will be involved in unit testing, yes
+
+416
+00:16:14,601 --> 00:16:18,669
+?
+
+417
+00:16:16,202 --> 00:16:21,384
+For example, you have...I don't know if some of
+
+418
+00:16:18,669 --> 00:16:23,664
+I'm talking a little too much for you. So, be
+
+419
+00:16:21,384 --> 00:16:25,726
+Please don't hesitate to correct me. But
+
+420
+00:16:23,664 --> 00:16:27,321
+if you are doing biology homework or
+
+421
+00:16:25,726 --> 00:16:29,218
+something like that if you need it
+
+422
+00:16:27,321 --> 00:16:31,461
+inspiration, look at the Bench terminal
+
+423
+00:16:29,218 --> 00:16:34,418
+Science, right? And let's say, you know, oh,
+
+424
+00:16:31,461 --> 00:16:36,853
+it's like you're annotating a genome or something.
+
+425
+00:16:34,418 --> 00:16:39,538
+Again, I'm not a biology expert,
+
+426
+00:16:36,853 --> 00:16:41,512
+that's why I make up a lot. But, of course,
+
+427
+00:16:39,538 --> 00:16:43,486
+like, oh, you know, for example, I do
+
+428
+00:16:41,512 --> 00:16:45,842
+transcription of DNA RNA, blah blah blah,
+
+429
+00:16:43,486 --> 00:16:48,349
+the input data takes this sequence,
+
+430
+00:16:45,842 --> 00:16:50,786
+the model has to do a bunch of things. Eventually,
+
+431
+00:16:48,349 --> 00:16:53,379
+it produces an artifact where, you know, it
+
+432
+00:16:50,786 --> 00:16:55,368
+just an AC GT line or something, right? You
+
+433
+00:16:53,379 --> 00:16:57,535
+you can write a unit test for this
+
+434
+00:16:55,368 --> 00:16:59,255
+. Depending on the task, if it has to be
+
+435
+00:16:57,535 --> 00:17:01,267
+something like exact, I don't know,
+
+436
+00:16:59,255 --> 00:17:03,397
+text sequence of 32 characters, then
+
+437
+00:17:01,267 --> 00:17:05,331
+This is great. Write a unit test that
+
+438
+00:17:03,397 --> 00:17:07,766
+performs the function "equals equals".
+
+439
+00:17:05,331 --> 00:17:10,347
+If you know that the solution has a certain
+
+440
+00:17:07,766 --> 00:17:12,390
+variance, any solution that has
+
+441
+00:17:10,347 --> 00:17:14,360
+, you know, AACG, it's like a recurring
+
+442
+00:17:12,390 --> 00:17:17,119
+a template or something similar that has
+
+443
+00:17:14,360 --> 00:17:19,449
+meet three times in your sequence
+
+444
+00:17:17,119 --> 00:17:21,488
+or something like that, great, write it as
+
+445
+00:17:19,449 --> 00:17:23,530
+unit test, right? That is, to me
+
+446
+00:17:21,488 --> 00:17:25,932
+I personally really like the modular one.
+
+447
+00:17:23,530 --> 00:17:27,947
+testing. I think the advantages here are as
+
+448
+00:17:25,932 --> 00:17:30,260
+shown on the previous slide,
+
+449
+00:17:27,947 --> 00:17:32,576
+are that it's really cheap
+
+450
+00:17:30,260 --> 00:17:34,643
+and really fast. I mean these, like
+
+451
+00:17:32,576 --> 00:17:36,620
+previously we scanned unit tests in
+
+452
+00:17:34,643 --> 00:17:38,748
+wild nature like Swebench like now for
+
+453
+00:17:36,620 --> 00:17:41,105
+terminal benchmark, you know, people
+
+454
+00:17:38,748 --> 00:17:43,396
+wrote them. And now language models really
+
+455
+00:17:41,105 --> 00:17:45,654
+so good that, you know, you can
+
+456
+00:17:43,396 --> 00:17:47,945
+ask him to generate tests for,
+
+457
+00:17:45,654 --> 00:17:50,440
+you know, the expected artifact that you
+
+458
+00:17:47,945 --> 00:17:52,843
+want to check. And you need
+
+459
+00:17:50,440 --> 00:17:54,913
+generate these tests only once,
+
+460
+00:17:52,843 --> 00:17:56,872
+you know, 5. sorry, GPT, you know, 6.1
+
+461
+00:17:54,913 --> 00:17:59,607
+Soul generates tests and you can
+
+462
+00:17:56,872 --> 00:18:02,012
+use them until the end of time, right?
+
+463
+00:17:59,607 --> 00:18:04,192
+Yes? And there are many advantages to this. Now
+
+464
+00:18:02,012 --> 00:18:06,432
+the main question is that, as
+
+465
+00:18:04,192 --> 00:18:08,643
+flexibility and nuance, it's kind of more
+
+466
+00:18:06,432 --> 00:18:11,501
+a general term to explain it a little bit
+
+467
+00:18:08,643 --> 00:18:13,792
+more details. Flexibility simply means that
+
+468
+00:18:11,501 --> 00:18:16,481
+we talked about this idea of ​​static,
+
+469
+00:18:13,792 --> 00:18:18,622
+when the benchmarks were running, right? What
+
+470
+00:18:16,481 --> 00:18:20,986
+you have these benchmarks where you create
+
+471
+00:18:18,622 --> 00:18:23,158
+tasks, you create unit tests, and
+
+472
+00:18:20,986 --> 00:18:25,554
+once the models are good enough and
+
+473
+00:18:23,158 --> 00:18:27,284
+these unit tests are passed, this is the task
+
+474
+00:18:25,554 --> 00:18:29,124
+It's no longer useful, is it?
+
+475
+00:18:27,284 --> 00:18:31,454
+Sweet-bench verified at this stage
+
+476
+00:18:29,124 --> 00:18:34,273
+fully saturated. Same
+
+477
+00:18:31,454 --> 00:18:35,926
+multilingual sweet-bench, terminal-bench
+
+478
+00:18:34,273 --> 00:18:37,865
+1.0, WebArena.
+
+479
+00:18:35,926 --> 00:18:40,193
+This is largely due to this
+
+480
+00:18:37,865 --> 00:18:42,649
+the concept that they all use
+
+481
+00:18:40,193 --> 00:18:45,074
+coding unit test scoring, and
+
+482
+00:18:42,649 --> 00:18:47,369
+once the model really does it well
+
+483
+00:18:45,074 --> 00:18:49,761
+task, really good, that is, regarding
+
+484
+00:18:47,369 --> 00:18:51,895
+set of unit tests, it passes
+
+485
+00:18:49,761 --> 00:18:53,088
+everything, then, you know, these tests are no longer
+
+486
+00:18:51,895 --> 00:18:54,954
+useful.
+
+487
+00:18:53,088 --> 00:18:57,264
+So in a way it's very, very
+
+488
+00:18:54,954 --> 00:18:59,225
+easily accessible, easy to generate, but it
+
+489
+00:18:57,264 --> 00:19:01,547
+something like fossil fuels in
+
+490
+00:18:59,225 --> 00:19:03,776
+in a way, right?
+
+491
+00:19:01,547 --> 00:19:06,072
+Once these tests are used,
+
+492
+00:19:03,776 --> 00:19:07,551
+they will no longer give you the RL signal under
+
+493
+00:19:06,072 --> 00:19:09,726
+study time.
+
+494
+00:19:07,551 --> 00:19:11,902
+In the world of benchmarks, they will no longer give
+
+495
+00:19:09,726 --> 00:19:13,813
+you that discriminatory signal that you
+
+496
+00:19:11,902 --> 00:19:15,549
+You're looking, aren't you? But in any
+
+497
+00:19:13,813 --> 00:19:17,513
+In this case, I'm dragging my feet on this a little, so
+
+498
+00:19:15,549 --> 00:19:19,406
+remind people, but I'm sure you
+
+499
+00:19:17,513 --> 00:19:21,179
+You already understand the concept, right?
+
+500
+00:19:19,406 --> 00:19:22,872
+Again, this is just to
+
+501
+00:19:21,179 --> 00:19:25,073
+show that unit tests are still
+
+502
+00:19:22,872 --> 00:19:27,519
+good. I think there are a number of things,
+
+503
+00:19:25,073 --> 00:19:29,799
+which can be expressed in unit tests, and
+
+504
+00:19:27,519 --> 00:19:31,980
+often, if you approach it creatively
+
+505
+00:19:29,799 --> 00:19:35,997
+your inspection, you can perform
+
+506
+00:19:31,980 --> 00:19:35,997
+lots of great tasks, right?
+
+507
+00:19:36,878 --> 00:19:41,474
+For example, for coding tasks, if
+
+508
+00:19:39,160 --> 00:19:43,403
+think, you can write a modular
+
+509
+00:19:41,474 --> 00:19:45,588
+test where, as you know, the model has
+
+510
+00:19:43,403 --> 00:19:47,935
+implement the code base, and the modular
+
+511
+00:19:45,588 --> 00:19:50,345
+the test checks if this particular function
+
+512
+00:19:47,935 --> 00:19:52,595
+or this particular class with this particular
+
+513
+00:19:50,345 --> 00:19:55,119
+method header implemented by a certain
+
+514
+00:19:52,595 --> 00:19:57,605
+way, right?
+
+515
+00:19:55,119 --> 00:19:59,681
+I don't know if you implement Fibonacci
+
+516
+00:19:57,605 --> 00:20:01,964
+or something like that. And now you can
+
+517
+00:19:59,681 --> 00:20:04,186
+write a unit test that puts these
+
+518
+00:20:01,964 --> 00:20:06,286
+rather restrictive assumptions on the form-
+
+519
+00:20:04,186 --> 00:20:08,855
+factor the code so that it looks like this,
+
+520
+00:20:06,286 --> 00:20:11,454
+The method header should look like this.
+
+521
+00:20:08,855 --> 00:20:13,913
+On the other hand, if you look at some
+
+522
+00:20:11,454 --> 00:20:16,092
+a newer benchmark, for example, one that
+
+523
+00:20:13,913 --> 00:20:18,656
+called program-bench, the idea is
+
+524
+00:20:16,092 --> 00:20:20,518
+in that the model is provided with an executable
+
+525
+00:20:18,656 --> 00:20:23,083
+a file such as FFMPEG, JQ or Ripgrep,
+
+526
+00:20:20,518 --> 00:20:24,734
+whatever your favorite instrument is
+
+527
+00:20:23,083 --> 00:20:27,088
+CLI iTerm, this is also technically
+
+528
+00:20:24,734 --> 00:20:29,687
+unit tests, but the way in which
+
+529
+00:20:27,088 --> 00:20:32,111
+the solution of the model is stated to be
+
+530
+00:20:29,687 --> 00:20:34,641
+because it takes the model codebase,
+
+531
+00:20:32,111 --> 00:20:36,995
+compiles it into an executable file, and then
+
+532
+00:20:34,641 --> 00:20:39,419
+runs it, and the tests are formed as
+
+533
+00:20:36,995 --> 00:20:41,351
+call executable file on incoming
+
+534
+00:20:39,419 --> 00:20:43,810
+data with some flags and
+
+535
+00:20:41,351 --> 00:20:46,352
+claim that the original artifact or
+
+536
+00:20:43,810 --> 00:20:48,634
+standard output follows this. So
+
+537
+00:20:46,352 --> 00:20:50,884
+the reason why this is interesting is because
+
+538
+00:20:48,634 --> 00:20:52,710
+that they are both unit tests,
+
+539
+00:20:50,884 --> 00:20:54,857
+but in the Program Bench settings you
+
+540
+00:20:52,710 --> 00:20:56,971
+no longer limit implementation. You
+
+541
+00:20:54,857 --> 00:20:59,154
+say something like, "Hey, can you?"
+
+542
+00:20:56,971 --> 00:21:01,371
+. I'm just at a higher level.
+
+543
+00:20:59,154 --> 00:21:03,665
+abstractions. This is where I spend my
+
+544
+00:21:01,371 --> 00:21:05,737
+verification. I am not checking for
+
+545
+00:21:03,665 --> 00:21:07,578
+of what your codebase looks like. I
+
+546
+00:21:05,737 --> 00:21:09,706
+I am checking what
+
+547
+00:21:07,578 --> 00:21:11,699
+your codebase is compiled. And therefore
+
+548
+00:21:09,706 --> 00:21:13,759
+a good way if you're stuck,
+
+549
+00:21:11,699 --> 00:21:16,047
+for example, I really want to create this
+
+550
+00:21:13,759 --> 00:21:18,302
+a difficult task, but the problem is,
+
+551
+00:21:16,047 --> 00:21:20,655
+that my verification can't be too
+
+552
+00:21:18,302 --> 00:21:22,681
+detailed in the sense that it limits
+
+553
+00:21:20,655 --> 00:21:24,904
+solution space, then this way
+
+554
+00:21:22,681 --> 00:21:27,127
+think about it, how to climb one
+
+555
+00:21:24,904 --> 00:21:29,515
+the order of abstraction is higher from the point of view
+
+556
+00:21:27,127 --> 00:21:32,446
+where your verification is located.
+
+557
+00:21:29,515 --> 00:21:34,820
+Yes. I hope that made sense. It's simple.
+
+558
+00:21:32,446 --> 00:21:37,253
+very clear explanation of what is shown
+
+559
+00:21:34,820 --> 00:21:39,576
+on this diagram. We already talked about this.
+
+560
+00:21:37,253 --> 00:21:41,728
+, isn't it? So the main limitation here is
+
+561
+00:21:39,576 --> 00:21:43,778
+is that in the end even in
+
+562
+00:21:41,728 --> 00:21:45,762
+Program Bench, we can say that for
+
+563
+00:21:43,778 --> 00:21:48,350
+Program Bench can be said to be the basic
+
+564
+00:21:45,762 --> 00:21:50,266
+the ability of a task or benchmark is
+
+565
+00:21:48,350 --> 00:21:52,821
+in what you want to check
+
+566
+00:21:50,266 --> 00:21:55,560
+the ability of the model to generate a repository
+
+567
+00:21:52,821 --> 00:21:57,818
+from scratch, right? This is probably the goal. AT,
+
+568
+00:21:55,560 --> 00:22:00,154
+Can a model really write something?
+
+569
+00:21:57,818 --> 00:22:02,272
+cool, isn't it?
+
+570
+00:22:00,154 --> 00:22:04,743
+With something like Program Bench, that's all
+
+571
+00:22:02,272 --> 00:22:07,320
+still problematic because verification
+
+572
+00:22:04,743 --> 00:22:09,371
+still limits what yours should look like
+
+573
+00:22:07,320 --> 00:22:11,970
+program, right?
+
+574
+00:22:09,371 --> 00:22:14,273
+For example, if you reimplement FFMPEG
+
+575
+00:22:11,970 --> 00:22:16,724
+and test the calls being made, then
+
+576
+00:22:14,273 --> 00:22:18,730
+verification still assumes that
+
+577
+00:22:16,724 --> 00:22:21,479
+the model should receive a MOV file, and
+
+578
+00:22:18,730 --> 00:22:24,066
+the flag should be named exactly like that, right?
+
+579
+00:22:21,479 --> 00:22:25,996
+Yes? So prescriptiveness simply means
+
+580
+00:22:24,066 --> 00:22:28,268
+that thanks to the way it is presented
+
+581
+00:22:25,996 --> 00:22:30,572
+verification, and that it corresponds to this
+
+582
+00:22:28,268 --> 00:22:32,875
+level of abstraction, regardless of whether
+
+583
+00:22:30,572 --> 00:22:34,898
+is this a function or an executable call
+
+584
+00:22:32,875 --> 00:22:37,957
+, or something higher, the abstraction itself becomes
+
+585
+00:22:34,898 --> 00:22:37,957
+something necessary.
+
+586
+00:22:38,902 --> 00:22:44,136
+So it is not purely open. Does this have
+
+587
+00:22:41,372 --> 00:22:46,514
+sense? I hope so. OK. OK. I see
+
+588
+00:22:44,136 --> 00:22:48,614
+some nods. Perfectly. We have already talked about
+
+589
+00:22:46,514 --> 00:22:51,007
+static, right? They actually
+
+590
+00:22:48,614 --> 00:22:53,081
+do not develop over time, but reductiveness
+
+591
+00:22:51,007 --> 00:22:54,996
+repeats this idea earlier, for example,
+
+592
+00:22:53,081 --> 00:22:58,212
+you know, I need a model for
+
+593
+00:22:54,996 --> 00:23:00,432
+implementation of a certain solution.
+
+594
+00:22:58,212 --> 00:23:02,388
+Do the tests really represent the full
+
+595
+00:23:00,432 --> 00:23:04,462
+coverage of this solution space? AND
+
+596
+00:23:02,388 --> 00:23:06,894
+depending on your task, this may
+
+597
+00:23:04,462 --> 00:23:09,368
+be very, very difficult, right? Well, I
+
+598
+00:23:06,894 --> 00:23:11,300
+want to do this, for example, if it's something
+
+599
+00:23:09,368 --> 00:23:13,626
+like a theoretical problem with
+
+600
+00:23:11,300 --> 00:23:15,666
+computer science, right? For example, if you
+
+601
+00:23:13,626 --> 00:23:17,741
+want to empirically test whether
+
+602
+00:23:15,666 --> 00:23:20,127
+the model calculates numbers correctly
+
+603
+00:23:17,741 --> 00:23:22,444
+Fibonacci, you know, you can write
+
+604
+00:23:20,127 --> 00:23:24,761
+tests for the first 1000 Fibonacci numbers,
+
+605
+00:23:22,444 --> 00:23:27,085
+but then maybe you don't have the tests
+
+606
+00:23:24,761 --> 00:23:29,105
+for the 1001st Fibonacci number, right? And therefore
+
+607
+00:23:27,085 --> 00:23:31,125
+, of course, with this example, you know, you
+
+608
+00:23:29,105 --> 00:23:33,047
+you can talk about formal methods
+
+609
+00:23:31,125 --> 00:23:34,813
+etc. But anyway, the point is
+
+610
+00:23:33,047 --> 00:23:36,605
+that sometimes your unit tests can
+
+611
+00:23:34,813 --> 00:23:40,045
+not really covering the whole space
+
+612
+00:23:36,605 --> 00:23:40,045
+solutions so good. OK.
+
+613
+00:23:40,670 --> 00:23:45,077
+So, given these weaknesses, which in
+
+614
+00:23:43,053 --> 00:23:47,134
+mainly consisted in the absence
+
+615
+00:23:45,077 --> 00:23:49,550
+statics, nuances and potentially
+
+616
+00:23:47,134 --> 00:23:51,901
+incomplete coverage, then the reverse side
+
+617
+00:23:49,550 --> 00:23:54,186
+this is that a person puts
+
+618
+00:23:51,901 --> 00:23:56,742
+task, just let the person evaluate
+
+619
+00:23:54,186 --> 00:23:56,742
+him, right?
+
+620
+00:23:57,078 --> 00:24:00,247
+So we won't spend too much here.
+
+621
+00:23:59,442 --> 00:24:02,713
+time.
+
+622
+00:24:00,247 --> 00:24:05,325
+This is very similar to the MT chatbot arena, about
+
+623
+00:24:02,713 --> 00:24:07,082
+which we already talked about before.
+
+624
+00:24:05,325 --> 00:24:09,459
+Um, you just have people who
+
+625
+00:24:07,082 --> 00:24:10,533
+view answers and vote for
+
+626
+00:24:09,459 --> 00:24:12,732
+them.
+
+627
+00:24:10,533 --> 00:24:14,809
+The most interesting thing here is that people have become more
+
+628
+00:24:12,732 --> 00:24:17,367
+creative in using human
+
+629
+00:24:14,809 --> 00:24:19,817
+annotations, right?
+
+630
+00:24:17,367 --> 00:24:21,853
+So in the chatbot arena, you just vote
+
+631
+00:24:19,817 --> 00:24:23,958
+between two open questions,
+
+632
+00:24:21,853 --> 00:24:26,511
+for example, using GDP Val, which is
+
+633
+00:24:23,958 --> 00:24:28,306
+assessment created by some people with
+
+634
+00:24:26,511 --> 00:24:31,952
+OpenAI, which is considering this set
+
+635
+00:24:28,306 --> 00:24:34,105
+economically very useful tasks.
+
+636
+00:24:31,952 --> 00:24:36,349
+And if you look at the tasks, many of
+
+637
+00:24:34,105 --> 00:24:38,114
+they are about finances or something like that
+
+638
+00:24:36,349 --> 00:24:40,059
+, and they work with electronic
+
+639
+00:24:38,114 --> 00:24:41,884
+tables or many things like
+
+640
+00:24:40,059 --> 00:24:44,054
+Microsoft Office, which are used in
+
+641
+00:24:41,884 --> 00:24:45,758
+many white collar workers, right? So
+
+642
+00:24:44,054 --> 00:24:48,081
+, um, in this case, yes, they are
+
+643
+00:24:45,758 --> 00:24:50,374
+use human evaluation, so
+
+644
+00:24:48,081 --> 00:24:52,232
+that it is quite difficult to write unit tests
+
+645
+00:24:50,374 --> 00:24:54,122
+for a PowerPoint slide or for, you know,
+
+646
+00:24:52,232 --> 00:24:56,484
+Excel sheet in the sense that a person
+
+647
+00:24:54,122 --> 00:24:58,779
+just have to answer the question.
+
+648
+00:24:56,484 --> 00:25:00,936
+It doesn't really matter whether the column is
+
+649
+00:24:58,779 --> 00:25:02,533
+A like this, and is column B like this. So, in order to
+
+650
+00:25:00,936 --> 00:25:04,425
+to take into account all this flexibility, in
+
+651
+00:25:02,533 --> 00:25:06,081
+original release, um, GDP Val, um,
+
+652
+00:25:04,425 --> 00:25:08,033
+tells about how they
+
+653
+00:25:06,081 --> 00:25:10,162
+use human experts to
+
+654
+00:25:08,033 --> 00:25:12,084
+assessments, and they show that, you know
+
+655
+00:25:10,162 --> 00:25:14,006
+, like, um, I think it's something like
+
+656
+00:25:12,084 --> 00:25:16,309
+GPT 4 or something at that time, or 5 or something
+
+657
+00:25:14,006 --> 00:25:18,896
+That was very, very good about this. Ahem,
+
+658
+00:25:16,309 --> 00:25:21,183
+um, and then for Kojima, who is from the DE group
+
+659
+00:25:18,896 --> 00:25:23,882
+from Ija, um, again, this is something on
+
+660
+00:25:21,183 --> 00:25:26,468
+like another environment where, for example
+
+661
+00:25:23,882 --> 00:25:28,867
+, the agent collaborates with the person, and you have
+
+662
+00:25:26,468 --> 00:25:31,679
+a model by which a person evaluates,
+
+663
+00:25:28,867 --> 00:25:33,487
+how well did this collaboration go, or
+
+664
+00:25:31,679 --> 00:25:35,791
+wrong?
+
+665
+00:25:33,487 --> 00:25:38,128
+So the nice thing about these types being together is
+
+666
+00:25:35,791 --> 00:25:40,205
+tasks is that, um, modular
+
+667
+00:25:38,128 --> 00:25:42,282
+tests don't really work here because
+
+668
+00:25:40,205 --> 00:25:44,587
+the solution space is very large and very
+
+669
+00:25:42,282 --> 00:25:47,570
+depends on whims, for example, on whether
+
+670
+00:25:44,587 --> 00:25:49,643
+, how the task performer performs it.
+
+671
+00:25:47,570 --> 00:25:51,807
+Um, you could try doing this,
+
+672
+00:25:49,643 --> 00:25:54,120
+to make unit tests work by doing
+
+673
+00:25:51,807 --> 00:25:56,489
+the formulation of the problem is extremely clear
+
+674
+00:25:54,120 --> 00:25:59,016
+. For example, I don't know if for GDP Val
+
+675
+00:25:56,489 --> 00:26:01,146
+you can imagine one of the tasks,
+
+676
+00:25:59,016 --> 00:26:03,186
+like checking the S1 application or something
+
+677
+00:26:01,146 --> 00:26:05,902
+similar, right? Now you can
+
+678
+00:26:03,186 --> 00:26:08,351
+formulate the task like this: it is good when
+
+679
+00:26:05,902 --> 00:26:10,532
+you do this, make sure your
+
+680
+00:26:08,351 --> 00:26:12,292
+the excel sheet is called S1 Anthropic dot
+
+681
+00:26:10,532 --> 00:26:14,645
+XLSX, and that column A B C D has
+
+682
+00:26:12,292 --> 00:26:16,389
+look like this and so on. But then,
+
+683
+00:26:14,645 --> 00:26:18,413
+due to the fact that the check for
+
+684
+00:26:16,389 --> 00:26:20,810
+unit testing works, your
+
+685
+00:26:18,413 --> 00:26:23,015
+the problem statement suddenly becomes too
+
+686
+00:26:20,810 --> 00:26:24,462
+prescriptive. So it's something like
+
+687
+00:26:23,015 --> 00:26:26,772
+tug of war between
+
+688
+00:26:24,462 --> 00:26:28,928
+prescriptiveness of the problem formulation
+
+689
+00:26:26,772 --> 00:26:30,961
+and the completeness of the module test, you
+
+690
+00:26:28,928 --> 00:26:33,117
+you can get out of this by involving
+
+691
+00:26:30,961 --> 00:26:35,303
+person to the assessment process because,
+
+692
+00:26:33,117 --> 00:26:37,429
+you know, human evaluation is something on
+
+693
+00:26:35,303 --> 00:26:39,338
+kind of how we feel about this,
+
+694
+00:26:37,429 --> 00:26:41,385
+essentially, as if to oracles of what we
+
+695
+00:26:39,338 --> 00:26:43,591
+we want to do. Yes.
+
+696
+00:26:41,385 --> 00:26:46,108
+But of course we are very expensive, and, um,
+
+697
+00:26:43,591 --> 00:26:48,401
+fair enough, so I think I hope
+
+698
+00:26:46,108 --> 00:26:50,526
+that it will remain so. Um, you know, uh,
+
+699
+00:26:48,401 --> 00:26:52,982
+yes, of course you need to pay
+
+700
+00:26:50,526 --> 00:26:55,330
+people for commenting on the test. The bigger
+
+701
+00:26:52,982 --> 00:26:57,609
+, hmm, potential problem, especially,
+
+702
+00:26:55,330 --> 00:27:00,147
+that I believe this is a disagreement, right?
+
+703
+00:26:57,609 --> 00:27:01,817
+Yes? This, like yours, is not deterministic, like
+
+704
+00:27:00,147 --> 00:27:03,354
+code. If you have the same solution, then
+
+705
+00:27:01,817 --> 00:27:04,935
+the unit test itself, and you run
+
+706
+00:27:03,354 --> 00:27:06,516
+him several times, except that
+
+707
+00:27:04,935 --> 00:27:08,031
+the unit test is somewhat unstable, you
+
+708
+00:27:06,516 --> 00:27:09,834
+will you receive "counted" or "not"
+
+709
+00:27:08,031 --> 00:27:11,713
+counted" every time. You may not even
+
+710
+00:27:09,834 --> 00:27:13,536
+to get some consistency from one
+
+711
+00:27:11,713 --> 00:27:15,763
+and the same human evaluator, right? AND
+
+712
+00:27:13,536 --> 00:27:18,116
+that's something to consider, you know,
+
+713
+00:27:15,763 --> 00:27:20,187
+one day you wake up, look at
+
+714
+00:27:18,116 --> 00:27:22,217
+the same rubric and interpret it
+
+715
+00:27:20,187 --> 00:27:24,495
+a little different, isn't it? And this is not
+
+716
+00:27:22,217 --> 00:27:26,948
+means that human evaluation is not
+
+717
+00:27:24,495 --> 00:27:29,570
+useful, and disagreement is not something to be ashamed of
+
+718
+00:27:26,948 --> 00:27:31,963
+kind of, you know, an Achilles heel. You
+
+719
+00:27:29,570 --> 00:27:34,037
+you can use human evaluators
+
+720
+00:27:31,963 --> 00:27:36,015
+, but then you are expected to have spent
+
+721
+00:27:34,037 --> 00:27:38,440
+a certain confidence interval, you know,
+
+722
+00:27:36,015 --> 00:27:40,610
+statistical testing to make sure
+
+723
+00:27:38,440 --> 00:27:43,100
+that human assessment is reliable and
+
+724
+00:27:40,610 --> 00:27:46,523
+reproducible. But even then it's enough
+
+725
+00:27:43,100 --> 00:27:48,781
+expensive, complex, and difficult to replicate.
+
+726
+00:27:46,523 --> 00:27:51,107
+Hmm, this is very motivating, for example, language
+
+727
+00:27:48,781 --> 00:27:53,298
+models are becoming so sophisticated,
+
+728
+00:27:51,107 --> 00:27:55,759
+why don't we use them as
+
+729
+00:27:53,298 --> 00:27:57,646
+replacing people more and more often, and this
+
+730
+00:27:55,759 --> 00:28:00,995
+will be the next 30 minutes
+
+731
+00:27:57,646 --> 00:28:00,995
+today's lecture.
+
+732
+00:28:01,697 --> 00:28:06,668
+Um, so to talk a little bit about language
+
+733
+00:28:04,218 --> 00:28:09,190
+model as a judge, there are several ways to
+
+734
+00:28:06,668 --> 00:28:13,321
+we can, in general, formulate how
+
+735
+00:28:09,190 --> 00:28:13,321
+a judgment is being made, isn't it?
+
+736
+00:28:13,907 --> 00:28:19,524
+In general, you can imagine it like this: here
+
+737
+00:28:16,354 --> 00:28:21,859
+solution, here is a model, here is some rubric.
+
+738
+00:28:19,524 --> 00:28:23,653
+Okay, sorry.
+
+739
+00:28:21,859 --> 00:28:26,696
+Here is the model.
+
+740
+00:28:23,653 --> 00:28:28,817
+Here is the rubric and the solution. The model applies
+
+741
+00:28:26,696 --> 00:28:30,955
+rubric for the solution, right?
+
+742
+00:28:28,817 --> 00:28:33,199
+Alternative: here is a model, here are two
+
+743
+00:28:30,955 --> 00:28:34,879
+decision. The model chooses between two or
+
+744
+00:28:33,199 --> 00:28:37,254
+performs some action related to
+
+745
+00:28:34,879 --> 00:28:39,497
+ranking, right? So, the assessment
+
+746
+00:28:37,254 --> 00:28:41,607
+based on links and rubrics, as well as
+
+747
+00:28:39,497 --> 00:28:43,685
+statement, it's something like, "Hey,
+
+748
+00:28:41,607 --> 00:28:45,862
+model, here is a rubric or here is some
+
+749
+00:28:43,685 --> 00:28:47,577
+checklist of things to have
+
+750
+00:28:45,862 --> 00:28:49,523
+to happen, or some text,
+
+751
+00:28:47,577 --> 00:28:51,314
+apply this text to this
+
+752
+00:28:49,523 --> 00:28:55,014
+artifact, right?
+
+753
+00:28:51,314 --> 00:28:57,457
+And these are kind of specific instances.
+
+754
+00:28:55,014 --> 00:28:59,808
+The pair we've seen over and over again,
+
+755
+00:28:57,457 --> 00:29:01,567
+—this is the chatbot arena, right? This is A, this is B,
+
+756
+00:28:59,808 --> 00:29:03,530
+choose the one you like best
+
+757
+00:29:01,567 --> 00:29:05,314
+Do you like it? And sometimes there, when
+
+758
+00:29:03,530 --> 00:29:06,969
+you need to choose the one that suits you best
+
+759
+00:29:05,314 --> 00:29:08,900
+like, you can add it there
+
+760
+00:29:06,969 --> 00:29:11,278
+rubric, right? Conceptually enough
+
+761
+00:29:08,900 --> 00:29:14,579
+simply. I think it just looks like
+
+762
+00:29:11,278 --> 00:29:16,797
+what's on the right. But yes.
+
+763
+00:29:14,579 --> 00:29:19,183
+And so we'll dive into this in detail in
+
+764
+00:29:16,797 --> 00:29:21,065
+next set of slides, but again
+
+765
+00:29:19,183 --> 00:29:23,451
+yes, it's nice that LLM as a judge
+
+766
+00:29:21,065 --> 00:29:25,837
+allows us to imagine that he performs a full
+
+767
+00:29:23,451 --> 00:29:28,022
+a spectrum of both unit tests and people
+
+768
+00:29:25,837 --> 00:29:30,139
+, for example, yes, you can write
+
+769
+00:29:28,022 --> 00:29:32,559
+some things where you want the language to
+
+770
+00:29:30,139 --> 00:29:34,912
+the model checked it for this question
+
+771
+00:29:32,559 --> 00:29:37,231
+about the meaning of GDP, which, you know, I don't know
+
+772
+00:29:34,912 --> 00:29:39,382
+when she filed this financial form,
+
+773
+00:29:37,231 --> 00:29:41,634
+or when she will do it, I don't know,
+
+774
+00:29:39,382 --> 00:29:44,020
+tax bench or something like that, it
+
+775
+00:29:41,634 --> 00:29:46,507
+must include your social security number
+
+776
+00:29:44,020 --> 00:29:49,232
+insurance or your fictitious number, yes
+
+777
+00:29:46,507 --> 00:29:51,351
+? There is no other way. And therefore linguistic
+
+778
+00:29:49,232 --> 00:29:53,662
+the model as a judge should be able to do this
+
+779
+00:29:51,351 --> 00:29:55,994
+to do, right? On the other hand, it's something on
+
+780
+00:29:53,662 --> 00:29:58,221
+like, well, you know, I mean,
+
+781
+00:29:55,994 --> 00:30:00,446
+that for the text tax bench is
+
+782
+00:29:58,221 --> 00:30:02,675
+open advantage. Maybe something on
+
+783
+00:30:00,446 --> 00:30:04,652
+kind of a shady gray area where, you know,
+
+784
+00:30:02,675 --> 00:30:06,912
+the model applies yours very well
+
+785
+00:30:04,652 --> 00:30:08,576
+deduction or something like that, and so there is no
+
+786
+00:30:06,912 --> 00:30:10,956
+exact answer.
+
+787
+00:30:08,576 --> 00:30:13,193
+Sorry, that was a weird analogy, but...
+
+788
+00:30:10,956 --> 00:30:15,754
+the point is that if you look at
+
+789
+00:30:13,193 --> 00:30:18,279
+range of benchmarks that use
+
+790
+00:30:15,754 --> 00:30:20,407
+LLM as a judge, then you can see how accurate
+
+791
+00:30:18,279 --> 00:30:22,968
+checks, and more open,
+
+792
+00:30:20,407 --> 00:30:25,934
+for example, tell me what you think,
+
+793
+00:30:22,968 --> 00:30:28,018
+but that's generally what I'm looking for.
+
+794
+00:30:25,934 --> 00:30:30,205
+And again, after the lecture, if
+
+795
+00:30:28,018 --> 00:30:32,608
+if you want, you can just take a look at
+
+796
+00:30:30,205 --> 00:30:34,681
+table with
+
+797
+00:30:32,608 --> 00:30:36,882
+the first slide in this section, but
+
+798
+00:30:34,681 --> 00:30:38,631
+you know, there are pros and cons to it
+
+799
+00:30:36,882 --> 00:30:40,422
+each of them. So, before we
+
+800
+00:30:38,631 --> 00:30:42,535
+let's delve into the LLM as a judge when you
+
+801
+00:30:40,422 --> 00:30:44,620
+think about your homework and
+
+802
+00:30:42,535 --> 00:30:46,733
+about how you will give grades,
+
+803
+00:30:44,620 --> 00:30:48,730
+you can just run these checks
+
+804
+00:30:46,733 --> 00:30:49,578
+and weighing which of them is better and which is
+
+805
+00:30:48,730 --> 00:30:52,316
+No.
+
+806
+00:30:49,578 --> 00:30:54,511
+Are there any questions before we move on?
+
+807
+00:30:52,316 --> 00:30:56,559
+to LLM as a judge?
+
+808
+00:30:54,511 --> 00:30:59,172
+Okay, great.
+
+809
+00:30:56,559 --> 00:31:02,423
+Okay, LLM as a judge showed up, uh, in
+
+810
+00:30:59,172 --> 00:31:04,783
+in many different aspects over time. Hmm, I
+
+811
+00:31:02,423 --> 00:31:06,982
+I think that even before the advent of language models
+
+812
+00:31:04,783 --> 00:31:09,213
+as we know them today, from the point of
+
+813
+00:31:06,982 --> 00:31:11,731
+transformers, attention, etc., please
+
+814
+00:31:09,213 --> 00:31:11,731
+blah blah...
+
+815
+00:31:12,800 --> 00:31:17,873
+you know, we tried to use
+
+816
+00:31:15,301 --> 00:31:20,424
+artificial intelligence, hmm, in the most general sense
+
+817
+00:31:17,873 --> 00:31:22,484
+meaning, hmm, for human judgment. So
+
+818
+00:31:20,424 --> 00:31:25,229
+we will not focus on these
+
+819
+00:31:22,484 --> 00:31:28,180
+things. We'll just talk about
+
+820
+00:31:25,229 --> 00:31:31,181
+innovations after 2018-2019, which
+
+821
+00:31:28,180 --> 00:31:33,983
+appeared with Burton Elmore and early, hmm
+
+822
+00:31:31,181 --> 00:31:36,773
+, references, modern LM, which
+
+823
+00:31:33,983 --> 00:31:40,311
+appeared in 2017, etc. So I
+
+824
+00:31:36,773 --> 00:31:40,311
+I will divide this into three phases.
+
+825
+00:31:41,736 --> 00:31:46,713
+First, if you remember the lecture about
+
+826
+00:31:44,066 --> 00:31:49,149
+benchmarks last week where we talked
+
+827
+00:31:46,713 --> 00:31:51,268
+about all these exam style tests etc, and
+
+828
+00:31:49,149 --> 00:31:53,633
+even before that, excuse me when we
+
+829
+00:31:51,268 --> 00:31:57,187
+talked about canonical things like
+
+830
+00:31:53,633 --> 00:31:57,187
+incarnation or hmm, NER, etc.
+
+831
+00:31:57,797 --> 00:32:01,183
+We will talk about how we
+
+832
+00:31:59,305 --> 00:32:03,000
+we use language models to
+
+833
+00:32:01,183 --> 00:32:04,879
+replace things like Blue Score, Exact
+
+834
+00:32:03,000 --> 00:32:06,661
+Match etc. And we will talk about human
+
+835
+00:32:04,879 --> 00:32:08,691
+preferences, and then about human actions, and
+
+836
+00:32:06,661 --> 00:32:11,319
+You know, you've already read the slide. Hmm, yes
+
+837
+00:32:08,691 --> 00:32:13,695
+cool, let's dive in. So, this is one
+
+838
+00:32:11,319 --> 00:32:16,071
+from the first works that will consider this, well, or
+
+839
+00:32:13,695 --> 00:32:18,517
+, probably a little more modern, but something on
+
+840
+00:32:16,071 --> 00:32:20,998
+like, um, will consider this issue quite
+
+841
+00:32:18,517 --> 00:32:22,679
+specifically, um, this article is called G E
+
+842
+00:32:20,998 --> 00:32:25,050
+Val.
+
+843
+00:32:22,679 --> 00:32:27,422
+So, um, the idea is that before
+
+844
+00:32:25,050 --> 00:32:29,493
+we would evaluate the text summary by taking
+
+845
+00:32:27,422 --> 00:32:31,631
+a document that, you know, would get
+
+846
+00:32:29,493 --> 00:32:33,668
+summary link from somewhere and then
+
+847
+00:32:31,631 --> 00:32:35,639
+the model generates a summary, and then we
+
+848
+00:32:33,668 --> 00:32:39,744
+compare the resume with the reference,
+
+849
+00:32:35,639 --> 00:32:39,744
+performing N-gram overlaps, right?
+
+850
+00:32:40,400 --> 00:32:44,954
+So the idea is that, theoretically,
+
+851
+00:32:42,815 --> 00:32:47,370
+, we want the model to generate
+
+852
+00:32:44,954 --> 00:32:49,578
+a resume that has a similar set of tokens and
+
+853
+00:32:47,370 --> 00:32:51,752
+says a similar set of things, um, like
+
+854
+00:32:49,578 --> 00:32:54,153
+some link written by some
+
+855
+00:32:51,752 --> 00:32:55,877
+human experts. So remember that this
+
+856
+00:32:54,153 --> 00:32:57,732
+was before the language models that we
+
+857
+00:32:55,877 --> 00:32:59,472
+we have today, were just as cheap
+
+858
+00:32:57,732 --> 00:33:01,591
+for text generation. We are talking
+
+859
+00:32:59,472 --> 00:33:03,577
+about seven years ago, when the generation
+
+860
+00:33:01,591 --> 00:33:05,603
+text was less cheap, you know. Um,
+
+861
+00:33:03,577 --> 00:33:07,884
+so as you can imagine, um, uh,
+
+862
+00:33:05,603 --> 00:33:10,651
+also in your homework, yes
+
+863
+00:33:07,884 --> 00:33:12,879
+? Remember, for example, with BM25?
+
+864
+00:33:10,651 --> 00:33:15,650
+It seems like you've all taken these tests,
+
+865
+00:33:12,879 --> 00:33:18,213
+isn't that right? Even there, people determined that
+
+866
+00:33:15,650 --> 00:33:20,973
+one of the problems with BM25 is that
+
+867
+00:33:18,213 --> 00:33:23,299
+if you have a query that contains the word "
+
+868
+00:33:20,973 --> 00:33:25,443
+"hmm, I don't know, hmm, queen," and he
+
+869
+00:33:23,299 --> 00:33:27,648
+looking for
+
+870
+00:33:25,443 --> 00:33:29,919
+similar text, it will not match
+
+871
+00:33:27,648 --> 00:33:32,223
+text that has "empress" or "hmm,
+
+872
+00:33:29,919 --> 00:33:34,560
+"princess", or something resembling
+
+873
+00:33:32,223 --> 00:33:36,608
+equal in meaning, but has no semantic
+
+874
+00:33:34,560 --> 00:33:39,307
+similarities, right? So you can
+
+875
+00:33:36,608 --> 00:33:41,703
+apply the same
+
+876
+00:33:39,307 --> 00:33:44,309
+skepticism about the assessment of N-overlap
+
+877
+00:33:41,703 --> 00:33:46,903
+gram for summing up, right? It
+
+878
+00:33:44,309 --> 00:33:49,091
+does not take into account
+
+879
+00:33:46,903 --> 00:33:51,333
+similarity at the level of meaning. So they
+
+880
+00:33:49,091 --> 00:33:54,340
+do this for two purposes. They also
+
+881
+00:33:51,333 --> 00:33:56,137
+is a task for generating dialogues.
+
+882
+00:33:54,340 --> 00:33:58,601
+So it's pretty simple: instead of
+
+883
+00:33:56,137 --> 00:34:00,940
+use of overlapping N-grams evaluate
+
+884
+00:33:58,601 --> 00:34:03,530
+by person.
+
+885
+00:34:00,940 --> 00:34:05,877
+The main thing is, I'm sorry. Instead of overlapping N-
+
+886
+00:34:03,530 --> 00:34:08,429
+evaluate the grammar according to the language model, not
+
+887
+00:34:05,877 --> 00:34:10,738
+person. Hmm, the main thing to pay attention to
+
+888
+00:34:08,429 --> 00:34:13,080
+attention, this is what's really fast in this, hmm,
+
+889
+00:34:10,738 --> 00:34:15,663
+article they notice that, for example,
+
+890
+00:34:13,080 --> 00:34:17,833
+by setting the model to a certain temperature
+
+891
+00:34:15,663 --> 00:34:20,600
+or something like that, it won't generate
+
+892
+00:34:17,833 --> 00:34:23,099
+same result every time. She gives her
+
+893
+00:34:20,600 --> 00:34:25,534
+same score every time. So, the task
+
+894
+00:34:23,099 --> 00:34:27,403
+set up like this: here's a summary, hmm
+
+895
+00:34:25,534 --> 00:34:29,804
+, here is perhaps a brief summary
+
+896
+00:34:27,403 --> 00:34:32,501
+link or something, rate it for
+
+897
+00:34:29,804 --> 00:34:34,808
+on a scale of one to five, right?
+
+898
+00:34:32,501 --> 00:34:36,951
+If you run the language model on that
+
+899
+00:34:34,808 --> 00:34:38,967
+the same pair of solutions as the reference, hmm,
+
+900
+00:34:36,951 --> 00:34:41,637
+model, you don't actually get
+
+901
+00:34:38,967 --> 00:34:43,669
+same result every time. So this is me
+
+902
+00:34:41,637 --> 00:34:46,121
+I think it's very early in a very excellent
+
+903
+00:34:43,669 --> 00:34:48,186
+variant, echoes these cases
+
+904
+00:34:46,121 --> 00:34:49,269
+walkthroughs that we will talk about
+
+905
+00:34:48,186 --> 00:34:51,673
+earlier.
+
+906
+00:34:49,269 --> 00:34:53,565
+To account for this variance, they do
+
+907
+00:34:51,673 --> 00:34:55,777
+a few deployments, and that's where you
+
+908
+00:34:53,565 --> 00:34:58,213
+you get this distribution from below, and then
+
+909
+00:34:55,777 --> 00:35:00,759
+just take the weight of the distribution or the mean
+
+910
+00:34:58,213 --> 00:35:00,759
+value.
+
+911
+00:35:00,885 --> 00:35:05,574
+Um, I mean, um, it's kind of like a very
+
+912
+00:35:03,094 --> 00:35:07,953
+a simple way to express this, for example
+
+913
+00:35:05,574 --> 00:35:10,298
+, you know, in our table we show,
+
+914
+00:35:07,953 --> 00:35:12,881
+which compared to these, uh, traditional
+
+915
+00:35:10,298 --> 00:35:15,396
+comparisons of the semantic form of the text, in
+
+916
+00:35:12,881 --> 00:35:17,673
+you have these big compositions of heuristics that
+
+917
+00:35:15,396 --> 00:35:20,188
+do this, or they perform some
+
+918
+00:35:17,673 --> 00:35:22,397
+intelligent statistical text modeling
+
+919
+00:35:20,188 --> 00:35:25,043
+as a distribution, and then compare these
+
+920
+00:35:22,397 --> 00:35:25,043
+distributions.
+
+921
+00:35:25,502 --> 00:35:32,408
+Uh, let's put all this complexity aside
+
+922
+00:35:28,026 --> 00:35:34,667
+. It turns out that the models are quite good.
+
+923
+00:35:32,408 --> 00:35:36,993
+And so, uh, they show how much
+
+924
+00:35:34,667 --> 00:35:41,320
+well each metric correlates with the score
+
+925
+00:35:36,993 --> 00:35:41,320
+a person along one dimension, right?
+
+926
+00:35:43,720 --> 00:35:48,541
+So both the language and the model will be supposedly, uh
+
+927
+00:35:46,166 --> 00:35:51,096
+, as a person, given the pool of human
+
+928
+00:35:48,541 --> 00:35:53,219
+annotations, taking into account all these, uh, qualities
+
+929
+00:35:51,096 --> 00:35:55,630
+that you are looking for in your resume,
+
+930
+00:35:53,219 --> 00:35:58,077
+evaluate them all, and then they see,
+
+931
+00:35:55,630 --> 00:36:02,308
+how well this metric correlates with
+
+932
+00:35:58,077 --> 00:36:02,308
+human evaluation or liking.
+
+933
+00:36:02,950 --> 00:36:07,252
+So, I think there are a lot of ideas in this
+
+934
+00:36:04,986 --> 00:36:09,683
+articles supposedly develop and become
+
+935
+00:36:07,252 --> 00:36:11,916
+independent things later, but even
+
+936
+00:36:09,683 --> 00:36:14,281
+here you can see a certain mood on
+
+937
+00:36:11,916 --> 00:36:16,514
+like, "Okay, we need to show,
+
+938
+00:36:14,281 --> 00:36:18,846
+that the language model is able to displace, um,
+
+939
+00:36:16,514 --> 00:36:20,883
+any traditional metric, and a good
+
+940
+00:36:18,846 --> 00:36:23,248
+the way to show it is that she
+
+941
+00:36:20,883 --> 00:36:24,135
+corresponds to human preferences, right?
+
+942
+00:36:23,248 --> 00:36:26,509
+Yes?
+
+943
+00:36:24,135 --> 00:36:29,407
+And you'll see it happen again
+
+944
+00:36:26,509 --> 00:36:30,498
+and again throughout the chapter.
+
+945
+00:36:29,407 --> 00:36:32,792
+Steeply.
+
+946
+00:36:30,498 --> 00:36:35,489
+And so, for example, the GPT score, hmm,
+
+947
+00:36:32,792 --> 00:36:38,348
+does something quite similar, hmm, but, hmm,
+
+948
+00:36:35,489 --> 00:36:39,438
+she's starting to generalize things, isn't she?
+
+949
+00:36:38,348 --> 00:36:41,639
+Yes?
+
+950
+00:36:39,438 --> 00:36:43,672
+So, um, besides just a simple link, a
+
+951
+00:36:41,639 --> 00:36:46,108
+then this is what the model generated,
+
+952
+00:36:43,672 --> 00:36:48,330
+compare these two.
+
+953
+00:36:46,108 --> 00:36:50,620
+This is a bit like what happened with T5,
+
+954
+00:36:48,330 --> 00:36:52,945
+hmm, from a modeling perspective, when we
+
+955
+00:36:50,620 --> 00:36:55,441
+took all these tasks and combined them
+
+956
+00:36:52,945 --> 00:36:59,424
+under one general, as if given inputs
+
+957
+00:36:55,441 --> 00:36:59,424
+the data generates the original formula.
+
+958
+00:36:59,642 --> 00:37:04,036
+For GPT evaluation, they extend this to
+
+959
+00:37:01,756 --> 00:37:06,754
+a whole set of different types of tasks, and
+
+960
+00:37:04,036 --> 00:37:09,028
+also different types of measurements.
+
+961
+00:37:06,754 --> 00:37:11,700
+So I think this table is probably
+
+962
+00:37:09,028 --> 00:37:14,508
+the main conclusion from this.
+
+963
+00:37:11,700 --> 00:37:16,890
+Hmm, that is, the summary, the dialogue, the machine
+
+964
+00:37:14,508 --> 00:37:19,486
+translation, you know, Google Translate, hmm,
+
+965
+00:37:16,890 --> 00:37:22,209
+and um, I think there are a few...okay,
+
+966
+00:37:19,486 --> 00:37:25,659
+probably not too much, hmm, here, but in
+
+967
+00:37:22,209 --> 00:37:27,795
+You also have all these dimensions, right?
+
+968
+00:37:25,659 --> 00:37:30,159
+So, if, as in the previous article, we
+
+969
+00:37:27,795 --> 00:37:32,393
+saw in this table, there were four dimensions
+
+970
+00:37:30,159 --> 00:37:34,821
+, you can get really, really, really
+
+971
+00:37:32,393 --> 00:37:38,473
+detailed and detailed analysis, for example
+
+972
+00:37:34,821 --> 00:37:38,473
+, how to evaluate a text, right?
+
+973
+00:37:39,124 --> 00:37:44,049
+Hmm, I think the most interesting thing about this is,
+
+974
+00:37:41,586 --> 00:37:46,655
+what if you look at the articles of our
+
+975
+00:37:44,049 --> 00:37:49,189
+era, you will usually see that many of the
+
+976
+00:37:46,655 --> 00:37:51,152
+them are engaged in text evaluation, hmm,
+
+977
+00:37:49,189 --> 00:37:53,615
+being very, um, exhaustive and
+
+978
+00:37:51,152 --> 00:37:57,007
+exhaustive in their list of what
+
+979
+00:37:53,615 --> 00:37:57,007
+makes the text good.
+
+980
+00:37:58,409 --> 00:38:03,037
+And they're usually suitable for, um,
+
+981
+00:38:00,704 --> 00:38:05,336
+same type of task, hmm, task
+
+982
+00:38:03,037 --> 00:38:07,424
+text generation.
+
+983
+00:38:05,336 --> 00:38:09,451
+And what usually happens is that when
+
+984
+00:38:07,424 --> 00:38:11,290
+language appears, language features appear
+
+985
+00:38:09,451 --> 00:38:13,566
+models, people decide what is possible
+
+986
+00:38:11,290 --> 00:38:15,810
+unify these tasks both from the point of view of
+
+987
+00:38:13,566 --> 00:38:18,117
+how they are presented in the model and how
+
+988
+00:38:15,810 --> 00:38:20,429
+they have to derive their solution, and so on
+
+989
+00:38:18,117 --> 00:38:22,791
+from the point of view of their evaluation. And you see
+
+990
+00:38:20,429 --> 00:38:24,913
+, as a repetition of this aggregation, which we
+
+991
+00:38:22,791 --> 00:38:26,967
+seen with separate linguistic
+
+992
+00:38:24,913 --> 00:38:28,991
+landmarks, it becomes something like
+
+993
+00:38:26,967 --> 00:38:30,995
+superglue, MMLU and the like. And you
+
+994
+00:38:28,991 --> 00:38:33,327
+you see this happening also on
+
+995
+00:38:30,995 --> 00:38:35,601
+at the same level of verification, right? So
+
+996
+00:38:33,327 --> 00:38:38,038
+the most interesting thing is that we do this and then in
+
+997
+00:38:35,601 --> 00:38:40,117
+a certain moment, especially when it appears
+
+998
+00:38:38,038 --> 00:38:42,229
+chatbot arena and machine learning arena
+
+999
+00:38:40,117 --> 00:38:46,208
+learning, they just decide that
+
+1000
+00:38:42,229 --> 00:38:48,336
+the person simply represents all of this.
+
+1001
+00:38:46,208 --> 00:38:50,585
+So we won't go into too much detail anymore.
+
+1002
+00:38:48,336 --> 00:38:53,125
+and specifically analyze the quality of tasks
+
+1003
+00:38:50,585 --> 00:38:53,125
+with text.
+
+1004
+00:38:53,433 --> 00:38:58,064
+But yeah, again, they do this one
+
+1005
+00:38:55,926 --> 00:39:00,451
+high mileage, 19 language models
+
+1006
+00:38:58,064 --> 00:39:02,695
+different sizes for four different
+
+1007
+00:39:00,451 --> 00:39:04,334
+tasks, those 22 aspects that we talked about
+
+1008
+00:39:02,695 --> 00:39:06,602
+talked.
+
+1009
+00:39:04,334 --> 00:39:08,210
+They're passing a bunch of sets through this.
+
+1010
+00:39:06,602 --> 00:39:10,636
+data, and then show that
+
+1011
+00:39:08,210 --> 00:39:12,968
+using a language model as an assessment
+
+1012
+00:39:10,636 --> 00:39:15,779
+more correlated with human preferences
+
+1013
+00:39:12,968 --> 00:39:17,928
+. So it's the same story as before.
+
+1014
+00:39:15,779 --> 00:39:19,979
+The purpose of this article is to
+
+1015
+00:39:17,928 --> 00:39:22,259
+show that this can be extended to
+
+1016
+00:39:19,979 --> 00:39:24,371
+more tasks, and the conclusions relate to
+
+1017
+00:39:22,259 --> 00:39:26,778
+more models.
+
+1018
+00:39:24,371 --> 00:39:29,109
+Cool. OK.
+
+1019
+00:39:26,778 --> 00:39:31,311
+And then this article directly asks the question
+
+1020
+00:39:29,109 --> 00:39:33,513
+, which, as you know, is fundamental
+
+1021
+00:39:31,311 --> 00:39:37,456
+the research question behind
+
+1022
+00:39:33,513 --> 00:39:37,456
+language models and assessment.
+
+1023
+00:39:38,027 --> 00:39:42,223
+And it starts to check sooner
+
+1024
+00:39:39,941 --> 00:39:44,381
+reliability, right?
+
+1025
+00:39:42,223 --> 00:39:46,570
+So, again, human judgment
+
+1026
+00:39:44,381 --> 00:39:49,160
+difficult to reproduce and unstable, as we
+
+1027
+00:39:46,570 --> 00:39:51,898
+already talked about. It's hard to do these repetitions
+
+1028
+00:39:49,160 --> 00:39:53,895
+launches. So, if we have a language model
+
+1029
+00:39:51,898 --> 00:39:56,023
+, can we check if it
+
+1030
+00:39:53,895 --> 00:39:58,314
+is consistent with human nature, and when it comes to
+
+1031
+00:39:56,023 --> 00:40:00,475
+comes to comparison with people, is it
+
+1032
+00:39:58,314 --> 00:40:02,917
+something like dispersion and how
+
+1033
+00:40:00,475 --> 00:40:05,194
+Does she respond or evaluate these things? As
+
+1034
+00:40:02,917 --> 00:40:07,254
+it is compared to human dispersion
+
+1035
+00:40:05,194 --> 00:40:09,439
+when presented with the same set
+
+1036
+00:40:07,254 --> 00:40:11,959
+judgments, right?
+
+1037
+00:40:09,439 --> 00:40:12,675
+And so you know the scheme is pretty simple
+
+1038
+00:40:11,959 --> 00:40:14,939
+.
+
+1039
+00:40:12,675 --> 00:40:16,885
+So you give the language model identical
+
+1040
+00:40:14,939 --> 00:40:19,341
+instructions, samples, questions that
+
+1041
+00:40:16,885 --> 00:40:22,312
+used by expert evaluators
+
+1042
+00:40:19,341 --> 00:40:24,642
+for these two general tasks.
+
+1043
+00:40:22,312 --> 00:40:26,973
+So, as you might have noticed, these tasks
+
+1044
+00:40:24,642 --> 00:40:30,122
+much more open than those we
+
+1045
+00:40:26,973 --> 00:40:30,122
+considered earlier.
+
+1046
+00:40:30,647 --> 00:40:35,050
+And so, the generation of open history, and
+
+1047
+00:40:32,915 --> 00:40:37,352
+then yes, we represent linguistically
+
+1048
+00:40:35,050 --> 00:40:39,907
+models and human evaluators a short
+
+1049
+00:40:37,352 --> 00:40:42,398
+description and history for assessment.
+
+1050
+00:40:39,907 --> 00:40:44,201
+And then there are these four evaluation criteria
+
+1051
+00:40:42,398 --> 00:40:46,476
+, isn't it? So unlike
+
+1052
+00:40:44,201 --> 00:40:48,690
+previous case, when the decisions were
+
+1053
+00:40:46,476 --> 00:40:50,904
+a little more precisely, we ask the question whether
+
+1054
+00:40:48,690 --> 00:40:52,080
+maybe it handles open ones better
+
+1055
+00:40:50,904 --> 00:40:54,006
+tasks.
+
+1056
+00:40:52,080 --> 00:40:56,304
+Um, and well, I guess the conclusion is here.
+
+1057
+00:40:54,006 --> 00:40:58,669
+repeated, but, um, it's the same as
+
+1058
+00:40:56,304 --> 00:41:00,900
+earlier, so yes, language models are great
+
+1059
+00:40:58,669 --> 00:41:03,333
+agreed with experts, which is great, and
+
+1060
+00:41:00,900 --> 00:41:05,766
+they are actually quite stable in that
+
+1061
+00:41:03,333 --> 00:41:08,200
+meaning that they give you the same answers,
+
+1062
+00:41:05,766 --> 00:41:10,923
+but they are more lenient than experts
+
+1063
+00:41:08,200 --> 00:41:13,846
+, regarding unnatural text.
+
+1064
+00:41:10,923 --> 00:41:16,211
+So, this line of introduction...I don't think that
+
+1065
+00:41:13,846 --> 00:41:19,392
+we will touch on this separately on
+
+1066
+00:41:16,211 --> 00:41:22,101
+today's lectures, but if you're interested
+
+1067
+00:41:19,392 --> 00:41:25,068
+, it starts to lean towards a separate
+
+1068
+00:41:22,101 --> 00:41:26,873
+research question: if I have
+
+1069
+00:41:25,068 --> 00:41:29,453
+Opus 5.5, GPT-6.1 Soul, I don't know,
+
+1070
+00:41:26,873 --> 00:41:32,463
+Gemini 4 and Muse 1, and they all generate
+
+1071
+00:41:29,453 --> 00:41:35,258
+resume or something like that, but my model
+
+1072
+00:41:32,463 --> 00:41:37,739
+evaluation—it's just Opus 5.5.
+
+1073
+00:41:35,258 --> 00:41:39,965
+Does Opus 5.5 rate its own materials?
+
+1074
+00:41:37,739 --> 00:41:42,557
+better, you know, compared to others
+
+1075
+00:41:39,965 --> 00:41:45,197
+models, right? And this is a separate series of works,
+
+1076
+00:41:42,557 --> 00:41:47,703
+which this is beginning to hint at.
+
+1077
+00:41:45,197 --> 00:41:49,750
+We won't go into that, but I
+
+1078
+00:41:47,703 --> 00:41:52,362
+I think this is a very interesting set,
+
+1079
+00:41:49,750 --> 00:41:54,727
+for example, a more specific category,
+
+1080
+00:41:52,362 --> 00:41:56,269
+such as LLM, like the reliability of judges that we
+
+1081
+00:41:54,727 --> 00:41:58,694
+we check.
+
+1082
+00:41:56,269 --> 00:42:00,939
+And what they show is that yes,
+
+1083
+00:41:58,694 --> 00:42:04,967
+models, at least a year or two ago, as
+
+1084
+00:42:00,939 --> 00:42:04,967
+usually have preferences for
+
+1085
+00:42:05,579 --> 00:42:11,251
+their own generations. Yes. Cool.
+
+1086
+00:42:08,704 --> 00:42:13,872
+OK. Now we move on to human
+
+1087
+00:42:11,251 --> 00:42:16,440
+preferences. So, earlier we talked about
+
+1088
+00:42:13,872 --> 00:42:19,058
+whether language models are better than traditional ones
+
+1089
+00:42:16,440 --> 00:42:20,821
+NLP metrics? And we said "yes" to
+
+1090
+00:42:19,058 --> 00:42:23,290
+many of them.
+
+1091
+00:42:20,821 --> 00:42:25,550
+So, you know, as we've seen, verification
+
+1092
+00:42:23,290 --> 00:42:28,124
+continues to rely on, you know, or
+
+1093
+00:42:25,550 --> 00:42:30,523
+Verification validation relies on the fact that
+
+1094
+00:42:28,124 --> 00:42:33,211
+to show that she is very responsive
+
+1095
+00:42:30,523 --> 00:42:35,434
+human preferences. So then there arises
+
+1096
+00:42:33,211 --> 00:42:37,658
+a natural question: can language models
+
+1097
+00:42:35,434 --> 00:42:39,784
+completely resemble human preferences,
+
+1098
+00:42:37,658 --> 00:42:42,077
+isn't that right? And so there are three questions to answer
+
+1099
+00:42:39,784 --> 00:42:44,197
+we will answer in the next three articles.
+
+1100
+00:42:42,077 --> 00:42:46,364
+Can we learn to judge by human
+
+1101
+00:42:44,197 --> 00:42:48,372
+preferences, right? So, if we have
+
+1102
+00:42:46,364 --> 00:42:50,317
+language model, as it is after training
+
+1103
+00:42:48,372 --> 00:42:52,485
+to teach or just do something
+
+1104
+00:42:50,317 --> 00:42:54,526
+data interference on top of it so that it
+
+1105
+00:42:52,485 --> 00:42:57,097
+imitated what you and I give
+
+1106
+00:42:54,526 --> 00:42:59,025
+advantage. Uh, maybe it's a separate person.
+
+1107
+00:42:57,097 --> 00:43:01,236
+. This usually applies to large
+
+1108
+00:42:59,025 --> 00:43:03,421
+human population, right? Uh, maybe?
+
+1109
+00:43:01,236 --> 00:43:05,729
+language model with prompts to replace people
+
+1110
+00:43:03,421 --> 00:43:07,524
+-writers? So it might be like
+
+1111
+00:43:05,729 --> 00:43:09,945
+our preferences? This could be
+
+1112
+00:43:07,524 --> 00:43:12,617
+operationalizing our preferences, or
+
+1113
+00:43:09,945 --> 00:43:14,765
+wrong? Um, and the third one is always a question
+
+1114
+00:43:12,617 --> 00:43:17,244
+type: okay if we use
+
+1115
+00:43:14,765 --> 00:43:19,285
+language model as a substitute, as far as it
+
+1116
+00:43:17,244 --> 00:43:21,606
+reliable?
+
+1117
+00:43:19,285 --> 00:43:24,223
+Um, so, um, I would say that this industry
+
+1118
+00:43:21,606 --> 00:43:26,765
+research is quite interesting because it
+
+1119
+00:43:24,223 --> 00:43:29,761
+represents a significant part of what...O
+
+1120
+00:43:26,765 --> 00:43:29,761
+, yes, the question...
+
+1121
+00:43:31,021 --> 00:43:34,631
+Yes. Aha.
+
+1122
+00:43:32,353 --> 00:43:37,012
+This applies to unnatural text.
+
+1123
+00:43:34,631 --> 00:43:38,952
+Oh, unnatural text. Well, the question is
+
+1124
+00:43:37,012 --> 00:43:41,083
+is what the hell is going on,
+
+1125
+00:43:38,952 --> 00:43:43,339
+Does this unnatural text apply? Ahem,
+
+1126
+00:43:41,083 --> 00:43:46,005
+this can be considered a very strange form
+
+1127
+00:43:43,339 --> 00:43:48,465
+reward hacking, right? So
+
+1128
+00:43:46,005 --> 00:43:50,730
+Okay, maybe not surprising. Perhaps,
+
+1129
+00:43:48,465 --> 00:43:53,188
+simple thing, we'll see it, um, on
+
+1130
+00:43:50,730 --> 00:43:55,260
+a few slides later. Uh, what are they?
+
+1131
+00:43:53,188 --> 00:43:57,362
+found with summarization and some
+
+1132
+00:43:55,260 --> 00:43:59,134
+responses of language models, is that
+
+1133
+00:43:57,362 --> 00:44:01,386
+that the language model evaluator will
+
+1134
+00:43:59,134 --> 00:44:03,744
+biased towards longer answers. If
+
+1135
+00:44:01,386 --> 00:44:05,941
+you are not limited, for example, to how much
+
+1136
+00:44:03,744 --> 00:44:08,203
+Your summary may be long, and your
+
+1137
+00:44:05,941 --> 00:44:10,173
+the grading rubric does not take this into account,
+
+1138
+00:44:08,203 --> 00:44:12,499
+then the model can simply say: "
+
+1139
+00:44:10,173 --> 00:44:14,890
+Okay, I'm learning to create a summary where
+
+1140
+00:44:12,499 --> 00:44:17,089
+I'm just repeating the same sentence.
+
+1141
+00:44:14,890 --> 00:44:19,720
+over and over again". This is a simple hack from
+
+1142
+00:44:17,089 --> 00:44:22,177
+reward, where the summary is one sentence
+
+1143
+00:44:19,720 --> 00:44:24,739
+, but if I just say the same thing
+
+1144
+00:44:22,177 --> 00:44:27,196
+sentence three times, then for some reason the judge
+
+1145
+00:44:24,739 --> 00:44:30,042
+LM will evaluate something that is repeated three times
+
+1146
+00:44:27,196 --> 00:44:33,663
+better than this one sentence. Does this have
+
+1147
+00:44:30,042 --> 00:44:36,763
+sense? Did I lose? Yes,
+
+1148
+00:44:33,663 --> 00:44:39,129
+That's right. That's right. Yes, that's why I think
+
+1149
+00:44:36,763 --> 00:44:41,095
+that's a great question you raised,
+
+1150
+00:44:39,129 --> 00:44:43,561
+because, especially in this mode
+
+1151
+00:44:41,095 --> 00:44:45,827
+human preferences, etc., it's definitely gray in
+
+1152
+00:44:43,561 --> 00:44:48,090
+in the sense that we project onto it
+
+1153
+00:44:45,827 --> 00:44:50,097
+own preferences. And therefore "unnatural" in
+
+1154
+00:44:48,090 --> 00:44:52,007
+in a very detailed sense it can mean for
+
+1155
+00:44:50,097 --> 00:44:53,618
+For you and for me, things are completely different. But I
+
+1156
+00:44:52,007 --> 00:44:55,160
+...in their case they just have
+
+1157
+00:44:53,618 --> 00:44:56,702
+meaning that, as everyone agrees, it is
+
+1158
+00:44:55,160 --> 00:44:58,243
+really strange when you have a short
+
+1159
+00:44:56,702 --> 00:45:00,550
+a statement that repeats the same thing
+
+1160
+00:44:58,243 --> 00:45:03,248
+sentence 10 times. Yes. Great question.
+
+1161
+00:45:00,550 --> 00:45:05,691
+Hmm, cool. So yeah, continuing here, I
+
+1162
+00:45:03,248 --> 00:45:07,794
+I think I really like this.
+
+1163
+00:45:05,691 --> 00:45:10,203
+research, and perhaps it will be
+
+1164
+00:45:07,794 --> 00:45:12,340
+interesting for you too, is that a significant part of it
+
+1165
+00:45:10,203 --> 00:45:14,647
+part actually amounted to,
+
+1166
+00:45:12,340 --> 00:45:16,988
+for example, OpenAI did in the early stages
+
+1167
+00:45:14,647 --> 00:45:19,499
+when they were just a non-profit
+
+1168
+00:45:16,988 --> 00:45:21,466
+organization that published articles on
+
+1169
+00:45:19,499 --> 00:45:23,772
+kind of nervous, so, you know, we
+
+1170
+00:45:21,466 --> 00:45:25,882
+Let's delve into some of them, shall we?
+
+1171
+00:45:23,772 --> 00:45:28,201
+So, one of the first, which is quite
+
+1172
+00:45:25,882 --> 00:45:30,796
+popular, and I think we are especially
+
+1173
+00:45:28,201 --> 00:45:34,111
+we highlight this direction of work, it consists in
+
+1174
+00:45:30,796 --> 00:45:34,111
+because he actually
+
+1175
+00:45:37,079 --> 00:45:41,597
+preceded everything that led to RLHF,
+
+1176
+00:45:39,304 --> 00:45:43,991
+which I think people were talking about if
+
+1177
+00:45:41,597 --> 00:45:45,879
+not in this course, then in separate courses
+
+1178
+00:45:43,991 --> 00:45:48,003
+language models, where RLHF usually
+
+1179
+00:45:45,879 --> 00:45:50,464
+refers to this paradigm, such as
+
+1180
+00:45:48,003 --> 00:45:52,825
+human reinforcement learning
+
+1181
+00:45:50,464 --> 00:45:54,645
+feedback, where we took the basic
+
+1182
+00:45:52,825 --> 00:45:56,904
+model, we applied it to it
+
+1183
+00:45:54,645 --> 00:45:59,163
+setting up SFT instructions to have
+
+1184
+00:45:56,904 --> 00:46:01,456
+opportunity to have a dialogue, but it was one of
+
+1185
+00:45:59,163 --> 00:46:03,884
+the first cases of application of certain
+
+1186
+00:46:01,456 --> 00:46:05,974
+post-workout rewards based on
+
+1187
+00:46:03,884 --> 00:46:09,863
+advantages of RL as bilingual models as
+
+1188
+00:46:05,974 --> 00:46:09,863
+teaching methodology, right?
+
+1189
+00:46:10,055 --> 00:46:15,048
+So I won't go into detail about
+
+1190
+00:46:12,641 --> 00:46:16,916
+how it works, but it's very similar to
+
+1191
+00:46:15,048 --> 00:46:19,977
+GRPO, which we talked about when
+
+1192
+00:46:16,916 --> 00:46:22,495
+looked at the data and estimates, right?
+
+1193
+00:46:19,977 --> 00:46:24,911
+So this section starts again with
+
+1194
+00:46:22,495 --> 00:46:26,808
+a similar preface, like "okay, Rouge",
+
+1195
+00:46:24,911 --> 00:46:29,302
+and such resumes of references still exist
+
+1196
+00:46:26,808 --> 00:46:31,257
+traditional NLP metrics.
+
+1197
+00:46:29,302 --> 00:46:33,426
+They only reflect quality, but
+
+1198
+00:46:31,257 --> 00:46:34,755
+do not directly consider it, or do not
+
+1199
+00:46:33,426 --> 00:46:36,621
+Yes?
+
+1200
+00:46:34,755 --> 00:46:38,939
+So can we train the model
+
+1201
+00:46:36,621 --> 00:46:41,320
+predict what they prefer
+
+1202
+00:46:38,939 --> 00:46:43,509
+people, and in this case the goal of the simulation
+
+1203
+00:46:41,320 --> 00:46:45,376
+is not so much about simply
+
+1204
+00:46:43,509 --> 00:46:47,725
+to see if the model produces similar
+
+1205
+00:46:45,376 --> 00:46:49,592
+results, how much is there to show
+
+1206
+00:46:47,725 --> 00:46:52,230
+that it is able to predict that
+
+1207
+00:46:49,592 --> 00:46:54,830
+implies a person.
+
+1208
+00:46:52,230 --> 00:46:57,510
+So it's a bit subtle, but, you know, um, it's
+
+1209
+00:46:54,830 --> 00:46:59,518
+again, I think I know how best
+
+1210
+00:46:57,510 --> 00:47:01,290
+to formulate it. This is more about
+
+1211
+00:46:59,518 --> 00:47:03,644
+prediction of what is given
+
+1212
+00:47:01,290 --> 00:47:06,766
+preference people. Um, modeling people,
+
+1213
+00:47:03,644 --> 00:47:09,178
+Yes? And so, um,
+
+1214
+00:47:06,766 --> 00:47:11,523
+The motivation is quite similar to the previous one. So
+
+1215
+00:47:09,178 --> 00:47:13,766
+don't worry if I lost you a little
+
+1216
+00:47:11,523 --> 00:47:15,845
+. In the end, this is just an attempt to see if
+
+1217
+00:47:13,766 --> 00:47:18,424
+can models estimate what we give
+
+1218
+00:47:15,845 --> 00:47:20,841
+advantage. The most interesting thing about this article is
+
+1219
+00:47:18,424 --> 00:47:21,953
+the learning paradigm they propose
+
+1220
+00:47:20,841 --> 00:47:24,128
+.
+
+1221
+00:47:21,953 --> 00:47:26,179
+Initially, it is an evaluation paradigm, but
+
+1222
+00:47:24,128 --> 00:47:28,167
+then it is very well suited for
+
+1223
+00:47:26,179 --> 00:47:30,405
+language model training, for example,
+
+1224
+00:47:28,167 --> 00:47:32,673
+converting the standard into data, as we have already
+
+1225
+00:47:30,405 --> 00:47:34,189
+seen many times in this course, right?
+
+1226
+00:47:32,673 --> 00:47:36,526
+Yes?
+
+1227
+00:47:34,189 --> 00:47:38,899
+So they just use LM
+
+1228
+00:47:36,526 --> 00:47:41,383
+Arena on a large scale, and if people
+
+1229
+00:47:38,899 --> 00:47:43,946
+using this, it's very similar data,
+
+1230
+00:47:41,383 --> 00:47:46,124
+which LM Arena sold to companies.
+
+1231
+00:47:43,946 --> 00:47:47,848
+This is all data about human preferences, right?
+
+1232
+00:47:46,124 --> 00:47:49,973
+wrong?
+
+1233
+00:47:47,848 --> 00:47:52,488
+I have, uh, a generation A model,
+
+1234
+00:47:49,973 --> 00:47:54,790
+generation B models, a person sets
+
+1235
+00:47:52,488 --> 00:47:57,093
+preferences, and then I train the model
+
+1236
+00:47:54,790 --> 00:47:59,537
+reward that takes these two, uh, two
+
+1237
+00:47:57,093 --> 00:48:03,470
+generation of models and predicts which of
+
+1238
+00:47:59,537 --> 00:48:05,515
+People prefer them, right?
+
+1239
+00:48:03,470 --> 00:48:07,904
+So it's a very simple, uh, model.
+
+1240
+00:48:05,515 --> 00:48:10,291
+rewards based on preferences.
+
+1241
+00:48:07,904 --> 00:48:12,797
+Given A or B, I ask for a model
+
+1242
+00:48:10,291 --> 00:48:14,354
+to predict. So, it's essentially just
+
+1243
+00:48:12,797 --> 00:48:16,606
+Arena chatbot and MT-bench, but you
+
+1244
+00:48:14,354 --> 00:48:17,482
+you train a model on such data, right?
+
+1245
+00:48:16,606 --> 00:48:20,051
+Yes?
+
+1246
+00:48:17,482 --> 00:48:22,127
+That is, collecting data to generate tuples
+
+1247
+00:48:20,051 --> 00:48:24,626
+, uh, something like a conclusion one,
+
+1248
+00:48:22,127 --> 00:48:25,841
+two conclusions, which one was the better of the two
+
+1249
+00:48:24,626 --> 00:48:27,906
+.
+
+1250
+00:48:25,841 --> 00:48:30,157
+Once you have this, uh, huge
+
+1251
+00:48:27,906 --> 00:48:31,914
+list of tuples, uh, training records
+
+1252
+00:48:30,157 --> 00:48:33,887
+, then you can train the model
+
+1253
+00:48:31,914 --> 00:48:35,860
+rewards on top of it. And the model
+
+1254
+00:48:33,887 --> 00:48:38,015
+rewards just says: okay, me
+
+1255
+00:48:35,860 --> 00:48:40,018
+taught to imitate human preferences,
+
+1256
+00:48:38,015 --> 00:48:42,143
+studying for this purpose: having these two
+
+1257
+00:48:40,018 --> 00:48:44,525
+samples, I'm going to predict which one
+
+1258
+00:48:42,143 --> 00:48:47,010
+People like them more.
+
+1259
+00:48:44,525 --> 00:48:49,318
+Once you have this reward model,
+
+1260
+00:48:47,010 --> 00:48:51,839
+you can apply it as something on
+
+1261
+00:48:49,318 --> 00:48:54,289
+the kind that generates rewards for
+
+1262
+00:48:51,839 --> 00:48:56,232
+models, uh, for models, uh, for language
+
+1263
+00:48:54,289 --> 00:48:58,710
+models, sorry.
+
+1264
+00:48:56,232 --> 00:49:00,834
+So, to explain this more clearly, now
+
+1265
+00:48:58,710 --> 00:49:03,383
+, you know, we can include these
+
+1266
+00:49:00,834 --> 00:49:05,719
+tasks like summarizing, uh, you know
+
+1267
+00:49:03,383 --> 00:49:08,127
+, uh, I don't know, for example, understanding
+
+1268
+00:49:05,719 --> 00:49:10,605
+jokes or things that are a little more
+
+1269
+00:49:08,127 --> 00:49:12,800
+are open, and we have a model that generates
+
+1270
+00:49:10,605 --> 00:49:15,314
+solution, and then instead of
+
+1271
+00:49:12,800 --> 00:49:17,898
+pay human annotators for grading
+
+1272
+00:49:15,314 --> 00:49:20,128
+these things and participating in the learning cycle, we
+
+1273
+00:49:17,898 --> 00:49:23,026
+completely remove the person from the cycle
+
+1274
+00:49:20,128 --> 00:49:25,404
+learning, right? So, the reward model
+
+1275
+00:49:23,026 --> 00:49:27,617
+-this is what returns the reward to this. THERE ARE
+
+1276
+00:49:25,404 --> 00:49:30,171
+-uh, the model generates, uh, like this, it
+
+1277
+00:49:27,617 --> 00:49:32,691
+generates several summaries, and then the model
+
+1278
+00:49:30,171 --> 00:49:35,205
+rewards chooses which one is the best
+
+1279
+00:49:32,691 --> 00:49:37,681
+, and that's how we train the model. Does it have
+
+1280
+00:49:35,205 --> 00:49:39,371
+Does this make sense? I hope I didn't lose people.
+
+1281
+00:49:37,681 --> 00:49:41,803
+in the middle. Hmm, it's like we're not
+
+1282
+00:49:39,371 --> 00:49:43,810
+we use unit tests. It's simple.
+
+1283
+00:49:41,803 --> 00:49:45,913
+to explain, yes, theoretically, this
+
+1284
+00:49:43,810 --> 00:49:48,480
+the reward model may well be
+
+1285
+00:49:45,913 --> 00:49:50,740
+a person. Can you imagine learning
+
+1286
+00:49:48,480 --> 00:49:53,139
+model, having an army of about 10,000
+
+1287
+00:49:50,740 --> 00:49:55,538
+human annotators who just sit and
+
+1288
+00:49:53,139 --> 00:49:57,832
+ready to receive generations of models,
+
+1289
+00:49:55,538 --> 00:50:00,405
+as soon as they arrive, evaluate them and,
+
+1290
+00:49:57,832 --> 00:50:02,549
+like, they send the reward back, don't they?
+
+1291
+00:50:00,405 --> 00:50:04,830
+Yes? It is clear that this does not work with
+
+1292
+00:50:02,549 --> 00:50:07,206
+several reasons, both from a cost perspective,
+
+1293
+00:50:04,830 --> 00:50:09,430
+and from the point of view of technical feasibility
+
+1294
+00:50:07,206 --> 00:50:11,686
+. So we train the reward model as
+
+1295
+00:50:09,430 --> 00:50:13,832
+human replacement. So the point here is that
+
+1296
+00:50:11,686 --> 00:50:16,136
+show that, in addition to benchmarking, about
+
+1297
+00:50:13,832 --> 00:50:17,587
+which we've talked about a lot, is the way in which
+
+1298
+00:50:16,136 --> 00:50:19,701
+data on preferences was
+
+1299
+00:50:17,587 --> 00:50:21,973
+operationalized in such a way that
+
+1300
+00:50:19,701 --> 00:50:23,930
+teach the model to imitate imitation, and
+
+1301
+00:50:21,973 --> 00:50:25,673
+then imitate more human
+
+1302
+00:50:23,930 --> 00:50:28,750
+preferences.
+
+1303
+00:50:25,673 --> 00:50:31,169
+Cool. OK. OK. Um, and then in
+
+1304
+00:50:28,750 --> 00:50:33,556
+this article they are making an early prototype
+
+1305
+00:50:31,169 --> 00:50:36,009
+this, and then they just show that
+
+1306
+00:50:33,556 --> 00:50:38,396
+seem to repeat previous articles that we
+
+1307
+00:50:36,009 --> 00:50:40,560
+have seen that this learning paradigm works
+
+1308
+00:50:38,396 --> 00:50:43,162
+very good
+
+1309
+00:50:40,560 --> 00:50:45,655
+In previous articles we showed that
+
+1310
+00:50:43,162 --> 00:50:47,744
+metrics, uh, we checked metrics, uh-
+
+1311
+00:50:45,655 --> 00:50:49,675
+Well, regarding that, we checked
+
+1312
+00:50:47,744 --> 00:50:52,007
+verification.
+
+1313
+00:50:49,675 --> 00:50:53,909
+Here we verify that this paradigm
+
+1314
+00:50:52,007 --> 00:50:56,278
+training that includes this, uh,
+
+1315
+00:50:53,909 --> 00:50:58,556
+verification at scale, works very
+
+1316
+00:50:56,278 --> 00:51:00,621
+good. So, by the way, I'm training the model on
+
+1317
+00:50:58,556 --> 00:51:02,573
+human preferences and use it
+
+1318
+00:51:00,621 --> 00:51:04,666
+to provide a reward signal,
+
+1319
+00:51:02,573 --> 00:51:06,618
+when I do training after training
+
+1320
+00:51:04,666 --> 00:51:08,767
+on a separate language model, and I show,
+
+1321
+00:51:06,618 --> 00:51:10,832
+that the language model improves in generation
+
+1322
+00:51:08,767 --> 00:51:11,624
+a text that you and I really like
+
+1323
+00:51:10,832 --> 00:51:14,178
+.
+
+1324
+00:51:11,624 --> 00:51:16,543
+Steeply. OK. Good.
+
+1325
+00:51:14,178 --> 00:51:19,872
+And then you'll see a few more next ones
+
+1326
+00:51:16,543 --> 00:51:19,872
+articles that do this.
+
+1327
+00:51:20,049 --> 00:51:24,422
+So, in the previous one we just looked at
+
+1328
+00:51:22,486 --> 00:51:26,759
+summarization, and StructGPT is very,
+
+1329
+00:51:24,422 --> 00:51:28,929
+very similar to a milestone big article where
+
+1330
+00:51:26,759 --> 00:51:31,366
+they did it, but they, of course,
+
+1331
+00:51:28,929 --> 00:51:33,476
+applied to this a bunch of other tasks
+
+1332
+00:51:31,366 --> 00:51:35,608
+, isn't it?
+
+1333
+00:51:33,476 --> 00:51:37,864
+So, again, another repetition
+
+1334
+00:51:35,608 --> 00:51:39,934
+paradigms: you make it work for
+
+1335
+00:51:37,864 --> 00:51:42,221
+one NLP task, and then you can
+
+1336
+00:51:39,934 --> 00:51:44,207
+apply the same procedure to the whole
+
+1337
+00:51:42,221 --> 00:51:46,595
+a set of things, right? So before
+
+1338
+00:51:44,207 --> 00:51:48,787
+by summing on the right, as you can see, we
+
+1339
+00:51:46,595 --> 00:51:51,076
+we can throw many different kinds
+
+1340
+00:51:48,787 --> 00:51:53,971
+open-ended text generation tasks
+
+1341
+00:51:51,076 --> 00:51:56,476
+end, and it will work. Steeply. And then you
+
+1342
+00:51:53,971 --> 00:51:58,831
+you get something like RLHF. So this is
+
+1343
+00:51:56,476 --> 00:52:01,152
+funny because these two are like two separate
+
+1344
+00:51:58,831 --> 00:52:03,539
+diagrams from these two works, but, you know,
+
+1345
+00:52:01,152 --> 00:52:05,993
+it's really something like a spiritual thing, it's
+
+1346
+00:52:03,539 --> 00:52:08,661
+as the communication of the same things in
+
+1347
+00:52:05,993 --> 00:52:10,288
+end of the day, right? Collect annotations
+
+1348
+00:52:08,661 --> 00:52:12,732
+.
+
+1349
+00:52:10,288 --> 00:52:15,139
+I think the main thing that's interesting here is
+
+1350
+00:52:12,732 --> 00:52:17,255
+what, as we said before with LLM
+
+1351
+00:52:15,139 --> 00:52:19,835
+as a judge, you can create
+
+1352
+00:52:17,255 --> 00:52:22,698
+evaluation in various ways.
+
+1353
+00:52:19,835 --> 00:52:24,474
+Is this some kind of rubric? This is a preference.
+
+1354
+00:52:22,698 --> 00:52:26,797
+? Is this so different?
+
+1355
+00:52:24,474 --> 00:52:29,057
+Depending on the task, you can collect
+
+1356
+00:52:26,797 --> 00:52:31,955
+many different human preferences regarding
+
+1357
+00:52:29,057 --> 00:52:33,941
+text generation.
+
+1358
+00:52:31,955 --> 00:52:36,052
+And then you just update the method
+
+1359
+00:52:33,941 --> 00:52:38,380
+training the reward model so that it
+
+1360
+00:52:36,052 --> 00:52:40,917
+was more adaptable to all these different
+
+1361
+00:52:38,380 --> 00:52:43,512
+types of formulations of this data. So, this is
+
+1362
+00:52:40,917 --> 00:52:46,085
+everything that happens here. This is almost the one
+
+1363
+00:52:43,512 --> 00:52:48,699
+same recipe as before. And again
+
+1364
+00:52:46,085 --> 00:52:51,923
+yes, they show, you know, improvement
+
+1365
+00:52:48,699 --> 00:52:54,813
+in open things. So cool. Good. And I
+
+1366
+00:52:51,923 --> 00:52:56,747
+I'll speed up a bit. I'm a little behind. Therefore
+
+1367
+00:52:54,813 --> 00:52:58,830
+, Chatbot Arena, I think we can
+
+1368
+00:52:56,747 --> 00:53:00,943
+just a quick run through of this topic, because
+
+1369
+00:52:58,830 --> 00:53:03,147
+this may be the second or third time that
+
+1370
+00:53:00,943 --> 00:53:05,516
+we see it, don't we? And just like
+
+1371
+00:53:03,147 --> 00:53:08,132
+and before, I think the main contribution
+
+1372
+00:53:05,516 --> 00:53:10,395
+this article, if you read carefully
+
+1373
+00:53:08,132 --> 00:53:12,905
+this is to show how
+
+1374
+00:53:10,395 --> 00:53:15,322
+explore different types of assessment elements
+
+1375
+00:53:12,905 --> 00:53:17,482
+variations. So they do what we're talking about.
+
+1376
+00:53:15,322 --> 00:53:19,897
+said before, explicit, like in pairs
+
+1377
+00:53:17,482 --> 00:53:20,546
+voting, rating one answer
+
+1378
+00:53:19,897 --> 00:53:23,008
+.
+
+1379
+00:53:20,546 --> 00:53:25,936
+And if you're referring to a language model,
+
+1380
+00:53:23,008 --> 00:53:28,334
+does she appreciate it a little better?
+
+1381
+00:53:25,936 --> 00:53:32,318
+They create many examples of how
+
+1382
+00:53:28,334 --> 00:53:32,318
+these different settings look like.
+
+1383
+00:53:34,087 --> 00:53:38,203
+I think the main contribution of Chatbot
+
+1384
+00:53:36,060 --> 00:53:40,482
+Arena is what they do
+
+1385
+00:53:38,203 --> 00:53:43,367
+many confidence limits regarding reliability
+
+1386
+00:53:40,482 --> 00:53:43,367
+language model.
+
+1387
+00:53:43,435 --> 00:53:47,648
+For example, how well is she
+
+1388
+00:53:45,304 --> 00:53:49,945
+reflects actual human judgment, and
+
+1389
+00:53:47,648 --> 00:53:52,096
+then regarding its reliability. So, you know,
+
+1390
+00:53:49,945 --> 00:53:54,448
+if you want to explore this article
+
+1391
+00:53:52,096 --> 00:53:56,532
+in detail, there are many mathematical
+
+1392
+00:53:54,448 --> 00:53:58,716
+calculations that demonstrate how
+
+1393
+00:53:56,532 --> 00:54:01,063
+show that such language models are very
+
+1394
+00:53:58,716 --> 00:54:03,403
+work well as a judge.
+
+1395
+00:54:01,063 --> 00:54:05,419
+So one thing to note here
+
+1396
+00:54:03,403 --> 00:54:07,305
+, and what we will consider in the next
+
+1397
+00:54:05,419 --> 00:54:11,191
+slide, this is what they show
+
+1398
+00:54:07,305 --> 00:54:11,191
+the presence of prejudices, right?
+
+1399
+00:54:11,492 --> 00:54:15,193
+So, one of the simple things that
+
+1400
+00:54:13,359 --> 00:54:17,226
+appeared, it's that you have two
+
+1401
+00:54:15,193 --> 00:54:19,594
+answers depending on whether it is
+
+1402
+00:54:17,226 --> 00:54:22,094
+answer A, or answer B, and it is A or
+
+1403
+00:54:19,594 --> 00:54:24,666
+B leads to certain inconsistencies
+
+1404
+00:54:22,094 --> 00:54:26,750
+in judgment, right?
+
+1405
+00:54:24,666 --> 00:54:29,090
+Therefore, the bias of the position of different
+
+1406
+00:54:26,750 --> 00:54:31,399
+language model evaluators to which they
+
+1407
+00:54:29,090 --> 00:54:33,386
+applied consistency, is the percentage
+
+1408
+00:54:31,399 --> 00:54:35,663
+cases where, for example, when you
+
+1409
+00:54:33,386 --> 00:54:37,715
+change the results, for example, A becomes B
+
+1410
+00:54:35,663 --> 00:54:40,055
+, B becomes A, the model still fits
+
+1411
+00:54:37,715 --> 00:54:40,738
+somewhat agreed upon in this preference
+
+1412
+00:54:40,055 --> 00:54:43,068
+.
+
+1413
+00:54:40,738 --> 00:54:45,433
+And as you can see, yes, it is a bias towards
+
+1414
+00:54:43,068 --> 00:54:48,016
+the first option in a large percentage
+
+1415
+00:54:45,433 --> 00:54:48,016
+cases.
+
+1416
+00:54:51,015 --> 00:54:55,234
+So you see a number of works that
+
+1417
+00:54:52,957 --> 00:54:57,746
+exhibit various prejudices, such as
+
+1418
+00:54:55,234 --> 00:54:59,990
+biases regarding the order of responses or
+
+1419
+00:54:57,746 --> 00:55:02,166
+regarding the length of the answers, or different
+
+1420
+00:54:59,990 --> 00:55:05,339
+false signals that don't really bother you
+
+1421
+00:55:02,166 --> 00:55:05,339
+They're worried, aren't they?
+
+1422
+00:55:07,504 --> 00:55:11,987
+And it's kind of like, hmm, it's not quite
+
+1423
+00:55:09,600 --> 00:55:14,374
+unnatural text, but it's just something on
+
+1424
+00:55:11,987 --> 00:55:16,439
+like unnatural or unreasonable
+
+1425
+00:55:14,374 --> 00:55:21,092
+prejudices that arise in large
+
+1426
+00:55:16,439 --> 00:55:23,420
+scale. And that's what they find.
+
+1427
+00:55:21,092 --> 00:55:25,780
+I think with a lot of things like
+
+1428
+00:55:23,420 --> 00:55:28,076
+intervention to suppress such bad
+
+1429
+00:55:25,780 --> 00:55:30,464
+preferences, it's actually quite simple, or
+
+1430
+00:55:28,076 --> 00:55:30,464
+wrong?
+
+1431
+00:55:31,058 --> 00:55:35,863
+You can create a whole dataset, hmm
+
+1432
+00:55:33,528 --> 00:55:38,265
+, questions and answers, take the same
+
+1433
+00:55:35,863 --> 00:55:40,465
+questions and confuse the order of what
+
+1434
+00:55:38,265 --> 00:55:42,901
+you should give preference, and you
+
+1435
+00:55:40,465 --> 00:55:46,369
+just using data to, you know
+
+1436
+00:55:42,901 --> 00:55:50,178
+, kill a mole, hmm, that kind of behavior.
+
+1437
+00:55:46,369 --> 00:55:52,200
+Makes sense, right? Yes, cool.
+
+1438
+00:55:50,178 --> 00:55:54,530
+Okay, and again, I think that
+
+1439
+00:55:52,200 --> 00:55:56,689
+the most interesting thing here is that, since they
+
+1440
+00:55:54,530 --> 00:55:58,952
+created an entire platform for collecting
+
+1441
+00:55:56,689 --> 00:56:01,419
+human, human issues, and she doesn't
+
+1442
+00:55:58,952 --> 00:56:03,784
+limited to traditional NLP tasks
+
+1443
+00:56:01,419 --> 00:56:05,635
+, which we saw earlier, they show
+
+1444
+00:56:03,784 --> 00:56:08,034
+something like: "Well, with Chatbot Arena,
+
+1445
+00:56:05,635 --> 00:56:10,228
+if you create a good platform and a little
+
+1446
+00:56:08,034 --> 00:56:12,250
+gamify it, make it more
+
+1447
+00:56:10,228 --> 00:56:16,478
+presentable to the world, people
+
+1448
+00:56:12,250 --> 00:56:16,478
+will ask various questions."
+
+1449
+00:56:18,118 --> 00:56:22,711
+And for a variety of issues, covering
+
+1450
+00:56:20,366 --> 00:56:24,606
+very broad categories, we can just
+
+1451
+00:56:22,711 --> 00:56:27,988
+show that the judge is in many ways
+
+1452
+00:56:24,606 --> 00:56:27,988
+agrees with the person.
+
+1453
+00:56:29,497 --> 00:56:34,012
+So, one of these tables corresponds to
+
+1454
+00:56:31,754 --> 00:56:36,140
+question: how different is LM as
+
+1455
+00:56:34,012 --> 00:56:38,043
+judge of consistency with people and
+
+1456
+00:56:36,140 --> 00:56:39,914
+sequence when it comes to
+
+1457
+00:56:38,043 --> 00:56:42,204
+assessment of issues related to
+
+1458
+00:56:39,914 --> 00:56:44,559
+coding, math, or subtraction
+
+1459
+00:56:42,204 --> 00:56:44,559
+data?
+
+1460
+00:56:45,189 --> 00:56:49,777
+Today, it probably seems quite
+
+1461
+00:56:47,312 --> 00:56:52,003
+It's obvious that this can be generalized, but
+
+1462
+00:56:49,777 --> 00:56:53,824
+back then we humans weren't so enthusiastic
+
+1463
+00:56:52,003 --> 00:56:54,721
+the idea of ​​transference.
+
+1464
+00:56:53,824 --> 00:56:56,275
+Yes.
+
+1465
+00:56:54,721 --> 00:56:58,536
+Steeply.
+
+1466
+00:56:56,275 --> 00:57:00,765
+Okay, and last but not least,
+
+1467
+00:56:58,536 --> 00:57:03,060
+before we move on to the section about
+
+1468
+00:57:00,765 --> 00:57:05,122
+model of language as an agent, a question we
+
+1469
+00:57:03,060 --> 00:57:07,450
+already seen, this: can you teach
+
+1470
+00:57:05,122 --> 00:57:10,696
+open source model to evaluate by
+
+1471
+00:57:07,450 --> 00:57:13,962
+using rubrics, right?
+
+1472
+00:57:10,696 --> 00:57:13,962
+This is, um, from
+
+1473
+00:57:13,978 --> 00:57:19,567
+group from CMU or from a graduate student who
+
+1474
+00:57:16,358 --> 00:57:22,253
+currently studying at CMU.
+
+1475
+00:57:19,567 --> 00:57:24,540
+They used many previous
+
+1476
+00:57:22,253 --> 00:57:26,791
+OpenAI's work, including four GPT models
+
+1477
+00:57:24,540 --> 00:57:29,191
+-3, and one of them was not open
+
+1478
+00:57:26,791 --> 00:57:29,191
+code.
+
+1479
+00:57:29,344 --> 00:57:34,056
+This article offers a good recipe
+
+1480
+00:57:31,781 --> 00:57:36,104
+, which clearly describes and provides specific
+
+1481
+00:57:34,056 --> 00:57:40,080
+resources for the model training cycle
+
+1482
+00:57:36,104 --> 00:57:43,140
+the reward we saw before, right?
+
+1483
+00:57:40,080 --> 00:57:44,920
+So, as you can see
+
+1484
+00:57:43,140 --> 00:57:48,035
+, we have a detailed assessment with
+
+1485
+00:57:44,920 --> 00:57:50,429
+custom grading rubrics.
+
+1486
+00:57:48,035 --> 00:57:52,824
+They take material that was already in
+
+1487
+00:57:50,429 --> 00:57:53,775
+literature on RLHF, and embody it in
+
+1488
+00:57:52,824 --> 00:57:55,858
+life.
+
+1489
+00:57:53,775 --> 00:57:58,099
+Um, and yes, they take a bunch of models from
+
+1490
+00:57:55,858 --> 00:58:00,706
+open source, many different categories,
+
+1491
+00:57:58,099 --> 00:58:03,238
+many different instructions. This recipe
+
+1492
+00:58:00,706 --> 00:58:03,238
+simply
+
+1493
+00:58:03,326 --> 00:58:10,223
+populates the model with the behavior we are talking about
+
+1494
+00:58:05,696 --> 00:58:10,223
+were talking all this time. So, cool.
+
+1495
+00:58:10,936 --> 00:58:15,710
+And then, um, the main report, which, um,
+
+1496
+00:58:13,216 --> 00:58:18,205
+yes, you will see this heat map, as well as
+
+1497
+00:58:15,710 --> 00:58:20,664
+in other works, um, which just shows
+
+1498
+00:58:18,205 --> 00:58:23,372
+that every pun, um, sorry, every
+
+1499
+00:58:20,664 --> 00:58:25,866
+the square represents how much this judge
+
+1500
+00:58:23,372 --> 00:58:28,722
+correlates with people, and rubrics on a certain
+
+1501
+00:58:25,866 --> 00:58:28,722
+data set.
+
+1502
+00:58:29,123 --> 00:58:33,606
+So usually when you want to show this
+
+1503
+00:58:31,494 --> 00:58:35,587
+, um, with this work, it's not
+
+1504
+00:58:33,606 --> 00:58:36,982
+as much reference work as
+
+1505
+00:58:35,587 --> 00:58:39,350
+modeling.
+
+1506
+00:58:36,982 --> 00:58:41,555
+In modeling work, you usually want
+
+1507
+00:58:39,350 --> 00:58:43,891
+show that my model is comparable to
+
+1508
+00:58:41,555 --> 00:58:46,194
+the current state, and the paradigm of learning,
+
+1509
+00:58:43,891 --> 00:58:48,497
+which I have proposed is generalizing, and
+
+1510
+00:58:46,194 --> 00:58:50,964
+it works well for all sorts of different
+
+1511
+00:58:48,497 --> 00:58:53,070
+types of training that meet standards
+
+1512
+00:58:50,964 --> 00:58:55,772
+, and it is not reconfigured to one
+
+1513
+00:58:53,070 --> 00:58:57,834
+a specific thing.
+
+1514
+00:58:55,772 --> 00:59:00,277
+Steeply. OK.
+
+1515
+00:58:57,834 --> 00:59:02,332
+Um, yes, I think, a short excerpt before
+
+1516
+00:59:00,277 --> 00:59:04,988
+the way we end this chapter,
+
+1517
+00:59:02,332 --> 00:59:05,714
+shows roughly what the rubrics look like
+
+1518
+00:59:04,988 --> 00:59:07,840
+.
+
+1519
+00:59:05,714 --> 00:59:10,296
+Um, we already talked about this, um,
+
+1520
+00:59:07,840 --> 00:59:12,753
+we hinted at this a little earlier, um, but
+
+1521
+00:59:10,296 --> 00:59:15,341
+something like Prometheus and erm RLHF, or
+
+1522
+00:59:12,753 --> 00:59:17,782
+wrong? There are different ways to assess whether
+
+1523
+00:59:15,341 --> 00:59:20,349
+wrong? So, um, on the right, in pairs
+
+1524
+00:59:17,782 --> 00:59:22,405
+things we are very familiar with. Left,
+
+1525
+00:59:20,349 --> 00:59:24,522
+you can force the model to generate
+
+1526
+00:59:22,405 --> 00:59:26,209
+separate scores for each of them, and then
+
+1527
+00:59:24,522 --> 00:59:28,696
+compare these scores.
+
+1528
+00:59:26,209 --> 00:59:30,887
+Um, I don't think so, at least I don't
+
+1529
+00:59:28,696 --> 00:59:35,153
+I haven't seen a single article that clearly
+
+1530
+00:59:30,887 --> 00:59:35,153
+showed that one was better than the other.
+
+1531
+00:59:35,253 --> 00:59:40,017
+I think people make up a lot of these
+
+1532
+00:59:37,651 --> 00:59:42,115
+different assessment paradigms just for
+
+1533
+00:59:40,017 --> 00:59:44,414
+in order to demonstrate that for
+
+1534
+00:59:42,115 --> 00:59:46,380
+different types of headings where you want to
+
+1535
+00:59:44,414 --> 00:59:48,645
+the model generated a score based on
+
+1536
+00:59:46,380 --> 00:59:51,044
+preferences or something else, um, goal
+
+1537
+00:59:48,645 --> 00:59:52,843
+downstream learning is
+
+1538
+00:59:51,044 --> 00:59:56,735
+to take into account preferences,
+
+1539
+00:59:52,843 --> 00:59:58,046
+presented in different ways.
+
+1540
+00:59:56,735 --> 01:00:00,061
+Cool.
+
+1541
+00:59:58,046 --> 01:00:02,433
+OK. Good.
+
+1542
+01:00:00,061 --> 01:00:04,386
+Um, yes, for the initial questions we
+
+1543
+01:00:02,433 --> 01:00:07,233
+we put, each of these works, uh,
+
+1544
+01:00:04,386 --> 01:00:09,414
+is dedicated to answering them.
+
+1545
+01:00:07,233 --> 01:00:11,247
+Good. I have about 20 left.
+
+1546
+01:00:09,414 --> 01:00:13,313
+minutes, so I'll speed up a bit with
+
+1547
+01:00:11,247 --> 01:00:16,781
+the last few chapters, but is there
+
+1548
+01:00:13,313 --> 01:00:19,550
+any questions before I continue?
+
+1549
+01:00:16,781 --> 01:00:21,613
+Perfectly. Good. OK. And last but not least
+
+1550
+01:00:19,550 --> 01:00:23,766
+less important: I think this is the best of
+
+1551
+01:00:21,613 --> 01:00:25,682
+three, something like that, which is the most
+
+1552
+01:00:23,766 --> 01:00:27,452
+developing, uh, advanced, something on
+
+1553
+01:00:25,682 --> 01:00:30,403
+the kind of thing people research
+
+1554
+01:00:27,452 --> 01:00:32,374
+today, right? That is
+
+1555
+01:00:30,403 --> 01:00:34,691
+, you know, since we had,
+
+1556
+01:00:32,374 --> 01:00:37,076
+the language model produced some artifact,
+
+1557
+01:00:34,691 --> 01:00:39,318
+usually just some text output.
+
+1558
+01:00:37,076 --> 01:00:41,600
+Um, can the model choose between them or
+
+1559
+01:00:39,318 --> 01:00:43,698
+apply the correct assessment to them?
+
+1560
+01:00:41,600 --> 01:00:45,631
+Um, it makes the observation that, as
+
+1561
+01:00:43,698 --> 01:00:47,672
+well, language models are becoming very
+
+1562
+01:00:45,631 --> 01:00:49,714
+powerful. Um, they can do
+
+1563
+01:00:47,672 --> 01:00:51,757
+much more interesting things than just
+
+1564
+01:00:49,714 --> 01:00:53,866
+evaluation, not just generating
+
+1565
+01:00:51,757 --> 01:00:56,146
+a piece of text, right? And therefore,
+
+1566
+01:00:53,866 --> 01:00:58,636
+good motivation you can give yourself
+
+1567
+01:00:56,146 --> 01:01:00,985
+imagine this: you have a generated language
+
+1568
+01:00:58,636 --> 01:01:03,335
+model, for example, Minecraft reproduction
+
+1569
+01:01:00,985 --> 01:01:05,684
+or something like that, and you want to evaluate,
+
+1570
+01:01:03,335 --> 01:01:07,470
+how well it plays Minecraft
+
+1571
+01:01:05,684 --> 01:01:09,405
+, isn't it?
+
+1572
+01:01:07,470 --> 01:01:11,801
+Well, if you want to take Minecraft as
+
+1573
+01:01:09,405 --> 01:01:13,835
+its code form, something like something
+
+1574
+01:01:11,801 --> 01:01:16,165
+, which can be run in a browser or
+
+1575
+01:01:13,835 --> 01:01:18,494
+elsewhere, it's very difficult to just throw everything away
+
+1576
+01:01:16,165 --> 01:01:21,646
+this in the context window of the language model and
+
+1577
+01:01:18,494 --> 01:01:23,725
+just ask for an answer, right?
+
+1578
+01:01:21,646 --> 01:01:25,711
+So just as language models have their
+
+1579
+01:01:23,725 --> 01:01:28,007
+kind of agents when they decide
+
+1580
+01:01:25,711 --> 01:01:30,211
+problem, why not make language models
+
+1581
+01:01:28,007 --> 01:01:32,191
+agents when they assess the problem,
+
+1582
+01:01:30,211 --> 01:01:34,386
+isn't that right? So for something like
+
+1583
+01:01:32,191 --> 01:01:36,546
+game development, you can imagine that
+
+1584
+01:01:34,386 --> 01:01:38,663
+this is very well motivated. Language model
+
+1585
+01:01:36,546 --> 01:01:40,243
+actually able to press different buttons
+
+1586
+01:01:38,663 --> 01:01:41,993
+and navigate to different screens,
+
+1587
+01:01:40,243 --> 01:01:43,687
+make sure the button works,
+
+1588
+01:01:41,993 --> 01:01:45,690
+make sure that the screen and its
+
+1589
+01:01:43,687 --> 01:01:47,271
+aesthetics look good, and what, you know
+
+1590
+01:01:45,690 --> 01:01:49,106
+if you use different
+
+1591
+01:01:47,271 --> 01:01:51,359
+button combinations or something, everything
+
+1592
+01:01:49,106 --> 01:01:54,076
+It works, doesn't it? And that's just for games
+
+1593
+01:01:51,359 --> 01:01:56,547
+. You can imagine a multitude of digital
+
+1594
+01:01:54,076 --> 01:01:58,468
+artifacts, where the language model as an agent, em
+
+1595
+01:01:56,547 --> 01:02:01,189
+, is a very effective paradigm
+
+1596
+01:01:58,468 --> 01:02:01,189
+evaluation.
+
+1597
+01:02:01,924 --> 01:02:06,130
+So, um, a few things we'll look at
+
+1598
+01:02:04,294 --> 01:02:08,500
+, and which are somewhat different from
+
+1599
+01:02:06,130 --> 01:02:10,904
+previous questions, is whether language can
+
+1600
+01:02:08,500 --> 01:02:14,540
+model to determine whether the agent's trajectory
+
+1601
+01:02:10,904 --> 01:02:14,540
+successfully completed the task?
+
+1602
+01:02:16,232 --> 01:02:21,377
+So the first thing to do is something
+
+1603
+01:02:18,751 --> 01:02:23,825
+like a resume or something like that, provide
+
+1604
+01:02:21,377 --> 01:02:26,273
+the trajectory model it followed,
+
+1605
+01:02:23,825 --> 01:02:27,799
+when trying to complete the task Swee
+
+1606
+01:02:26,273 --> 01:02:30,205
+Bench or Terminal Bench, or something
+
+1607
+01:02:27,799 --> 01:02:32,299
+similar.
+
+1608
+01:02:30,205 --> 01:02:34,098
+Without showing the model a unit test, or
+
+1609
+01:02:32,299 --> 01:02:36,162
+can the model just look at
+
+1610
+01:02:34,098 --> 01:02:38,465
+problem, look at the trajectory and
+
+1611
+01:02:36,162 --> 01:02:41,130
+to tell you whether
+
+1612
+01:02:38,465 --> 01:02:42,323
+the trajectory successfully completed the task or
+
+1613
+01:02:41,130 --> 01:02:44,561
+no, or not?
+
+1614
+01:02:42,323 --> 01:02:47,096
+And this is a good introduction to what if
+
+1615
+01:02:44,561 --> 01:02:49,038
+the model is able to understand the trajectory well
+
+1616
+01:02:47,096 --> 01:02:51,376
+agent, can she then just
+
+1617
+01:02:49,038 --> 01:02:52,650
+perform the assessment as an agent yourself, or
+
+1618
+01:02:51,376 --> 01:02:56,311
+No?
+
+1619
+01:02:52,650 --> 01:02:58,724
+And again, the issue of reliability.
+
+1620
+01:02:56,311 --> 01:03:00,870
+So, another small difference that
+
+1621
+01:02:58,724 --> 01:03:02,949
+worth noting is that
+
+1622
+01:03:00,870 --> 01:03:05,329
+except for final state evaluation
+
+1623
+01:03:02,949 --> 01:03:07,374
+environment, we are now also thinking about
+
+1624
+01:03:05,329 --> 01:03:11,236
+evaluation by trajectory or by
+
+1625
+01:03:07,374 --> 01:03:13,828
+the sequence of solving the problem.
+
+1626
+01:03:11,236 --> 01:03:13,828
+Cool.
+
+1627
+01:03:14,826 --> 01:03:19,115
+Web Voyager is one of the first works that
+
+1628
+01:03:16,754 --> 01:03:21,309
+considers this for web benchmarks and for
+
+1629
+01:03:19,115 --> 01:03:24,839
+such web tasks, which we talk about a lot
+
+1630
+01:03:21,309 --> 01:03:24,839
+were talking at the moment.
+
+1631
+01:03:26,611 --> 01:03:32,185
+So you can imagine, let's say,
+
+1632
+01:03:29,302 --> 01:03:34,645
+you want to evaluate the model on its ability
+
+1633
+01:03:32,185 --> 01:03:36,992
+recreate airbnb.com or something similar
+
+1634
+01:03:34,645 --> 01:03:36,992
+, right?
+
+1635
+01:03:37,771 --> 01:03:42,286
+One way to do this would be:
+
+1636
+01:03:40,120 --> 01:03:45,313
+ok, i have the airbnb source code,
+
+1637
+01:03:42,286 --> 01:03:47,681
+the model generates the source code.
+
+1638
+01:03:45,313 --> 01:03:50,049
+I can write a bunch of unit tests,
+
+1639
+01:03:47,681 --> 01:03:52,317
+generated based on source code
+
+1640
+01:03:50,049 --> 01:03:54,618
+airbnb and then I can run the solution
+
+1641
+01:03:52,317 --> 01:03:57,523
+models based on this set of tests,
+
+1642
+01:03:54,618 --> 01:04:00,480
+created based on the link, right? And this
+
+1643
+01:03:57,523 --> 01:04:03,548
+it would work. The problem is that we have
+
+1644
+01:04:00,480 --> 01:04:06,046
+there is no airbnb source code.
+
+1645
+01:04:03,548 --> 01:04:09,653
+We can only see the website and, you know
+
+1646
+01:04:06,046 --> 01:04:11,565
+, a public artifact, right?
+
+1647
+01:04:09,653 --> 01:04:13,938
+So with Web Voyager, as they say, it's possible,
+
+1648
+01:04:11,565 --> 01:04:16,312
+instead of requiring source code
+
+1649
+01:04:13,938 --> 01:04:18,719
+, the way to overcome this is to
+
+1650
+01:04:16,312 --> 01:04:21,059
+have a language model, or in this case in
+
+1651
+01:04:18,719 --> 01:04:23,070
+you have a user request to send,
+
+1652
+01:04:21,059 --> 01:04:25,477
+request for return, in any case
+
+1653
+01:04:23,070 --> 01:04:27,917
+case, the model can do something on
+
+1654
+01:04:25,477 --> 01:04:30,290
+kind of randomly wandering around a website
+
+1655
+01:04:27,917 --> 01:04:32,730
+, and this random walk actually becomes
+
+1656
+01:04:30,290 --> 01:04:35,264
+something like an assessment trajectory,
+
+1657
+01:04:32,730 --> 01:04:37,696
+if that makes sense, right? So, you have
+
+1658
+01:04:35,264 --> 01:04:40,013
+there is a language model, it switches to
+
+1659
+01:04:37,696 --> 01:04:42,715
+airbnb.com, clicks on login, then on
+
+1660
+01:04:40,013 --> 01:04:44,579
+booking and then, you know, switches
+
+1661
+01:04:42,715 --> 01:04:46,892
+price and all that.
+
+1662
+01:04:44,579 --> 01:04:49,597
+This trajectory itself should be
+
+1663
+01:04:46,892 --> 01:04:51,945
+reproduced on a model solution, which
+
+1664
+01:04:49,597 --> 01:04:55,269
+trying to recreate airbnb.com, right?
+
+1665
+01:04:51,945 --> 01:04:57,654
+Yes? And thus you
+
+1666
+01:04:55,269 --> 01:04:59,877
+use language models as agents
+
+1667
+01:04:57,654 --> 01:05:02,295
+to generate a certain trajectory, which
+
+1668
+01:04:59,877 --> 01:05:04,779
+serves for verification, and it seems to replace
+
+1669
+01:05:02,295 --> 01:05:06,531
+the need to have an original source
+
+1670
+01:05:04,779 --> 01:05:08,851
+code, right?
+
+1671
+01:05:06,531 --> 01:05:10,841
+So methodologically what they do is
+
+1672
+01:05:08,851 --> 01:05:12,963
+similar to what was in previous ones
+
+1673
+01:05:10,841 --> 01:05:15,317
+Web Arena articles where we talked about
+
+1674
+01:05:12,963 --> 01:05:17,538
+, how do you take these different surfaces that are not
+
+1675
+01:05:15,317 --> 01:05:19,958
+are definitely very susceptible to the fact that
+
+1676
+01:05:17,538 --> 01:05:22,445
+the language model is capable of doing it on its own, and
+
+1677
+01:05:19,958 --> 01:05:26,037
+take a surface, create constraints
+
+1678
+01:05:22,445 --> 01:05:26,037
+frames and clickable things.
+
+1679
+01:05:26,109 --> 01:05:30,697
+For example, if people were playing with Selenium
+
+1680
+01:05:28,420 --> 01:05:32,831
+or web scraping like this one, Beautiful
+
+1681
+01:05:30,697 --> 01:05:34,965
+Soup or something, you create a web-
+
+1682
+01:05:32,831 --> 01:05:37,063
+site, download it, provide
+
+1683
+01:05:34,965 --> 01:05:39,731
+clickable things along with the
+
+1684
+01:05:37,063 --> 01:05:42,523
+screenshot, and you give the agent the opportunity
+
+1685
+01:05:39,731 --> 01:05:44,922
+move around, right?
+
+1686
+01:05:42,523 --> 01:05:47,100
+So save screenshots of the agent navigation
+
+1687
+01:05:44,922 --> 01:05:49,089
+where he clicked and went from this web
+
+1688
+01:05:47,100 --> 01:05:51,047
+-site on this one, and then let the model-
+
+1689
+01:05:49,089 --> 01:05:53,913
+the evaluator will review the trajectory and
+
+1690
+01:05:51,047 --> 01:05:56,224
+the final answer.
+
+1691
+01:05:53,913 --> 01:05:58,536
+So this is essentially an attempt to create something
+
+1692
+01:05:56,224 --> 01:06:01,012
+like a language model estimator for
+
+1693
+01:05:58,536 --> 01:06:03,486
+web tasks, right?
+
+1694
+01:06:01,012 --> 01:06:06,329
+And then they, of course, show that it is
+
+1695
+01:06:03,486 --> 01:06:08,564
+works pretty well.
+
+1696
+01:06:06,329 --> 01:06:11,005
+So I think it's worth taking a look at this
+
+1697
+01:06:08,564 --> 01:06:13,137
+article, if you are interested in such a topic, this is
+
+1698
+01:06:11,005 --> 01:06:15,579
+that they do some ablations,
+
+1699
+01:06:13,137 --> 01:06:18,054
+for example, when we provide models only
+
+1700
+01:06:15,579 --> 01:06:20,290
+text, or in this case they provide
+
+1701
+01:06:18,054 --> 01:06:22,318
+all the tools, all the screenshots, all the
+
+1702
+01:06:20,290 --> 01:06:24,863
+trajectory, everything you need for
+
+1703
+01:06:22,318 --> 01:06:27,059
+evaluation.
+
+1704
+01:06:24,863 --> 01:06:29,413
+And then for many of these things they
+
+1705
+01:06:27,059 --> 01:06:31,422
+replace the model or represent only
+
+1706
+01:06:29,413 --> 01:06:33,713
+a subset of this information that is not
+
+1707
+01:06:31,422 --> 01:06:35,973
+does not include any visual components,
+
+1708
+01:06:33,713 --> 01:06:37,938
+for example, how it affects the assessment,
+
+1709
+01:06:35,973 --> 01:06:40,331
+isn't that right?
+
+1710
+01:06:37,938 --> 01:06:42,691
+So overall, I think that says something.
+
+1711
+01:06:40,331 --> 01:06:45,186
+that when you apply a language model
+
+1712
+01:06:42,691 --> 01:06:47,681
+as an agent for evaluation, it is worth considering
+
+1713
+01:06:45,186 --> 01:06:49,872
+, starting with the deployment of this task
+
+1714
+01:06:47,681 --> 01:06:51,828
+what artifacts do you actually want
+
+1715
+01:06:49,872 --> 01:06:54,905
+provide a model to ask for it
+
+1716
+01:06:51,828 --> 01:06:56,917
+to give a rating?
+
+1717
+01:06:54,905 --> 01:07:00,026
+Cool. OK.
+
+1718
+01:06:56,917 --> 01:07:02,261
+And there is a high level of agreement here.
+
+1719
+01:07:00,026 --> 01:07:04,801
+And then, just like the web and Kua
+
+1720
+01:07:02,261 --> 01:07:07,138
+interacted in benchmarking mode, you have
+
+1721
+01:07:04,801 --> 01:07:09,610
+there is an extension like, okay, let's
+
+1722
+01:07:07,138 --> 01:07:12,788
+let's move away from web things and look at
+
+1723
+01:07:09,610 --> 01:07:15,240
+using a computer, right?
+
+1724
+01:07:12,788 --> 01:07:17,283
+So the motivation here is things like this
+
+1725
+01:07:15,240 --> 01:07:19,259
+, like, you know, the world of OSes, such as web-
+
+1726
+01:07:17,283 --> 01:07:21,813
+agents and device agents that
+
+1727
+01:07:19,259 --> 01:07:24,175
+are assessed only using handwritten
+
+1728
+01:07:21,813 --> 01:07:26,043
+benchmarks, right? For example, if
+
+1729
+01:07:24,175 --> 01:07:28,551
+you look at the OS world, this whole
+
+1730
+01:07:26,043 --> 01:07:30,556
+the verification was generated by a human. Ahem,
+
+1731
+01:07:28,551 --> 01:07:32,753
+in this case it's more like
+
+1732
+01:07:30,556 --> 01:07:34,758
+check or more on the question of whether
+
+1733
+01:07:32,753 --> 01:07:37,178
+can the model estimate the trajectory and
+
+1734
+01:07:34,758 --> 01:07:39,066
+use this to improve the agent
+
+1735
+01:07:37,178 --> 01:07:41,087
+? So, it's something like: okay,
+
+1736
+01:07:39,066 --> 01:07:43,606
+let's say you don't have any more
+
+1737
+01:07:41,087 --> 01:07:45,675
+a written check written by a human.
+
+1738
+01:07:43,606 --> 01:07:47,831
+Can we just look at the
+
+1739
+01:07:45,675 --> 01:07:49,755
+trajectory directly and skip
+
+1740
+01:07:47,831 --> 01:07:51,969
+the entire need to involve human
+
+1741
+01:07:49,755 --> 01:07:53,922
+annotators, such as creating modular
+
+1742
+01:07:51,969 --> 01:07:55,816
+tests etc. for the trajectory, and just
+
+1743
+01:07:53,922 --> 01:07:57,885
+let the model come up with something
+
+1744
+01:07:55,816 --> 01:07:59,937
+like: well, it looks like the trajectory here is not
+
+1745
+01:07:57,885 --> 01:08:02,330
+passed.
+
+1746
+01:07:59,937 --> 01:08:04,824
+We can immediately spread this as a signal
+
+1747
+01:08:02,330 --> 01:08:06,726
+rewards to improve the model's performance
+
+1748
+01:08:04,824 --> 01:08:08,478
+higher, right?
+
+1749
+01:08:06,726 --> 01:08:10,498
+So, we offer automatically
+
+1750
+01:08:08,478 --> 01:08:12,756
+evaluate user instructions and
+
+1751
+01:08:10,498 --> 01:08:14,657
+arbitrary trajectories of agents using
+
+1752
+01:08:12,756 --> 01:08:16,738
+, again, general neural
+
+1753
+01:08:14,657 --> 01:08:18,694
+domain models. This is yours.
+
+1754
+01:08:16,738 --> 01:08:20,767
+a kind of return to the paradigm of the model
+
+1755
+01:08:18,694 --> 01:08:23,413
+the reward we saw earlier, right?
+
+1756
+01:08:20,767 --> 01:08:26,269
+Yes? And the rest just says that
+
+1757
+01:08:23,413 --> 01:08:26,269
+there are two ways
+
+1758
+01:08:26,303 --> 01:08:31,180
+awarding rewards, right? Therefore,
+
+1759
+01:08:28,683 --> 01:08:33,678
+the "signature then explanation" approach, where
+
+1760
+01:08:31,180 --> 01:08:36,155
+VLM looks at screenshots and then language
+
+1761
+01:08:33,678 --> 01:08:36,155
+model.
+
+1762
+01:08:36,205 --> 01:08:40,967
+So, you know, since the language model is not
+
+1763
+01:08:38,502 --> 01:08:43,299
+has the ability to understand visually,
+
+1764
+01:08:40,967 --> 01:08:45,834
+you take a weaker VLM, which is capable of just
+
+1765
+01:08:43,299 --> 01:08:47,962
+based on the screenshot, annotate, for example
+
+1766
+01:08:45,834 --> 01:08:50,057
+, describe what is happening, and then
+
+1767
+01:08:47,962 --> 01:08:52,219
+the language model reasons based on these
+
+1768
+01:08:50,057 --> 01:08:55,213
+text annotations, whether the agent has reached
+
+1769
+01:08:52,219 --> 01:08:57,733
+success, right?
+
+1770
+01:08:55,213 --> 01:08:59,749
+The second approach is that there is no
+
+1771
+01:08:57,733 --> 01:09:01,963
+need to do such OCR, and then
+
+1772
+01:08:59,749 --> 01:09:03,936
+to reason based on OCR. Can we
+
+1773
+01:09:01,963 --> 01:09:05,769
+just take a very strong vision model and
+
+1774
+01:09:03,936 --> 01:09:08,326
+to make it directly
+
+1775
+01:09:05,769 --> 01:09:10,648
+was evaluating the trajectory, right?
+
+1776
+01:09:08,326 --> 01:09:12,999
+And yes, there are a few examples here, right?
+
+1777
+01:09:10,648 --> 01:09:15,243
+? Here is the initial formulation of the problem.
+
+1778
+01:09:12,999 --> 01:09:17,392
+The model really clicks, scrolls, and has
+
+1779
+01:09:15,243 --> 01:09:19,541
+a kind of web trajectory that we already
+
+1780
+01:09:17,392 --> 01:09:21,691
+seen before and then you have something on
+
+1781
+01:09:19,541 --> 01:09:23,871
+kind of a model that explains what seems to be
+
+1782
+01:09:21,691 --> 01:09:25,609
+the user intended to post LGT M
+
+1783
+01:09:23,871 --> 01:09:27,681
+, and the task was completed successfully,
+
+1784
+01:09:25,609 --> 01:09:29,910
+despite the early stop. It's like
+
+1785
+01:09:27,681 --> 01:09:32,301
+verdict, um, and then, you know, the evaluator
+
+1786
+01:09:29,910 --> 01:09:34,596
+correctly evaluates the performance of the task as
+
+1787
+01:09:32,301 --> 01:09:38,371
+successful, despite the fact that the task
+
+1788
+01:09:34,596 --> 01:09:40,493
+ended with an exception, right?
+
+1789
+01:09:38,371 --> 01:09:42,745
+So this article has shown, and this is also
+
+1790
+01:09:40,493 --> 01:09:44,868
+visible in some trajectories of the encoder
+
+1791
+01:09:42,745 --> 01:09:46,923
+agent that models are not really very
+
+1792
+01:09:44,868 --> 01:09:49,405
+do a good job of defining,
+
+1793
+01:09:46,923 --> 01:09:53,104
+given the trajectory, whether the model is successful
+
+1794
+01:09:49,405 --> 01:09:53,104
+completed the task, right?
+
+1795
+01:09:53,585 --> 01:09:57,874
+So such a judgment about the trajectory is not
+
+1796
+01:09:55,811 --> 01:09:59,727
+worked as well as we thought
+
+1797
+01:09:57,874 --> 01:10:02,738
+right away, right?
+
+1798
+01:09:59,727 --> 01:10:05,568
+Um, yes, we're a little short on time. So I
+
+1799
+01:10:02,738 --> 01:10:07,955
+I'll skip the graphics a bit. Um, agent like
+
+1800
+01:10:05,568 --> 01:10:10,912
+the judge is investigating this for, um, you know,
+
+1801
+01:10:07,955 --> 01:10:13,062
+all sorts of different areas, right? So again
+
+1802
+01:10:10,912 --> 01:10:15,384
+well, as before, not only the web, not
+
+1803
+01:10:13,062 --> 01:10:17,603
+only Kua, we consider coding, we
+
+1804
+01:10:15,384 --> 01:10:19,625
+We consider everything that would be worth it.
+
+1805
+01:10:17,603 --> 01:10:21,705
+suggest an agent. Um, and they
+
+1806
+01:10:19,625 --> 01:10:23,934
+show that they offer a separate
+
+1807
+01:10:21,705 --> 01:10:26,350
+benchmark to demonstrate this case
+
+1808
+01:10:23,934 --> 01:10:28,726
+using. Um, and as you can see, there's a whole
+
+1809
+01:10:26,350 --> 01:10:31,243
+a list of headings that go with each
+
+1810
+01:10:28,726 --> 01:10:33,565
+request. Um, and that's why they're showing it again
+
+1811
+01:10:31,243 --> 01:10:35,991
+, as in all these works, they always
+
+1812
+01:10:33,565 --> 01:10:38,279
+show that the language model as a judge, um
+
+1813
+01:10:35,991 --> 01:10:40,905
+, or in this case the agent as judge,
+
+1814
+01:10:38,279 --> 01:10:43,311
+better than any previous method. It
+
+1815
+01:10:40,905 --> 01:10:45,288
+is consistent with human preferences,
+
+1816
+01:10:43,311 --> 01:10:47,951
+um, but there are some problems and a certain
+
+1817
+01:10:45,288 --> 01:10:49,825
+consistency, etc. Hmm, that's so cool. IN
+
+1818
+01:10:47,951 --> 01:10:51,472
+anyway, I took a little run around
+
+1819
+01:10:49,825 --> 01:10:53,630
+this section because, um, we don't
+
+1820
+01:10:51,472 --> 01:10:55,486
+We are going to go through it completely today.
+
+1821
+01:10:53,630 --> 01:10:57,459
+, but I hope this makes sense. Is there
+
+1822
+01:10:55,486 --> 01:11:00,350
+some quick questions about this
+
+1823
+01:10:57,459 --> 01:11:03,027
+section? No? Good. Good. Um, so,
+
+1824
+01:11:00,350 --> 01:11:05,450
+bias in the verification of judgments. We already
+
+1825
+01:11:03,027 --> 01:11:07,431
+hinted at this earlier. This simply indicates
+
+1826
+01:11:05,450 --> 01:11:09,348
+on, um, this idea that, as in the case of
+
+1827
+01:11:07,431 --> 01:11:11,298
+your language models when you
+
+1828
+01:11:09,348 --> 01:11:13,726
+create a reward model, you
+
+1829
+01:11:11,298 --> 01:11:15,931
+you need to make sure that
+
+1830
+01:11:13,726 --> 01:11:18,018
+they provide rewards for correct
+
+1831
+01:11:15,931 --> 01:11:19,442
+reasons, right? And therefore two thematic
+
+1832
+01:11:18,018 --> 01:11:21,161
+the studies we will look at,
+
+1833
+01:11:19,442 --> 01:11:22,610
+relate even before we have already seen
+
+1834
+01:11:21,161 --> 01:11:24,377
+that the reward model can be
+
+1835
+01:11:22,610 --> 01:11:25,924
+biased, for example, by the order of your
+
+1836
+01:11:24,377 --> 01:11:27,811
+answers, and you don't want that, but
+
+1837
+01:11:25,924 --> 01:11:29,984
+also in length. So I am very tidy.
+
+1838
+01:11:27,811 --> 01:11:32,161
+I'll take a quick look. So, this is an article that
+
+1839
+01:11:29,984 --> 01:11:34,537
+very directly addresses this, that we
+
+1840
+01:11:32,161 --> 01:11:37,016
+You saw it in the previous article, right?
+
+1841
+01:11:34,537 --> 01:11:38,597
+Um, and so, oh, this is a repetition of the text from
+
+1842
+01:11:37,016 --> 01:11:40,725
+previous.
+
+1843
+01:11:38,597 --> 01:11:42,886
+Um, but yeah, it's a very simple thing where we
+
+1844
+01:11:40,725 --> 01:11:45,045
+we change the order of the answers and just
+
+1845
+01:11:42,886 --> 01:11:46,776
+we check whether the models are consistent. IN
+
+1846
+01:11:45,045 --> 01:11:48,902
+The article shows that the models are not
+
+1847
+01:11:46,776 --> 01:11:51,120
+agreed upon, and then they develop
+
+1848
+01:11:48,902 --> 01:11:53,342
+a way to make them more consistent, or
+
+1849
+01:11:51,120 --> 01:11:55,825
+wrong? Hmm, and yes, the article has some
+
+1850
+01:11:53,342 --> 01:11:57,301
+mathematical calculations. I think there
+
+1851
+01:11:55,825 --> 01:11:59,186
+there is something like that they
+
+1852
+01:11:57,301 --> 01:12:01,243
+develop many formalizations that
+
+1853
+01:11:59,186 --> 01:12:03,461
+properly resolve this issue. Hmm
+
+1854
+01:12:01,243 --> 01:12:05,692
+, you can read the article more carefully,
+
+1855
+01:12:03,461 --> 01:12:08,136
+if you want to understand how. But in any case
+
+1856
+01:12:05,692 --> 01:12:10,422
+In any case, that's one thing. Hmm, another thing, that's it
+
+1857
+01:12:08,136 --> 01:12:12,709
+, which, um, along with the chat stuff-
+
+1858
+01:12:10,422 --> 01:12:14,996
+bots, we've probably already talked about
+
+1859
+01:12:12,709 --> 01:12:17,473
+article about Alpaca earlier. Hmm, what about Alpaca?
+
+1860
+01:12:14,996 --> 01:12:20,105
+they did something like: okay,
+
+1861
+01:12:17,473 --> 01:12:22,466
+let's look at using GPT-4o
+
+1862
+01:12:20,105 --> 01:12:24,827
+or GPT-4 mini as judges instead of humans,
+
+1863
+01:12:22,466 --> 01:12:29,266
+to provide automated
+
+1864
+01:12:24,827 --> 01:12:29,266
+benchmarking instruction execution.
+
+1865
+01:12:29,683 --> 01:12:33,758
+Uh, in the next article by Jan Leike,
+
+1866
+01:12:31,720 --> 01:12:36,164
+one of the first members of the Alpaca group,
+
+1867
+01:12:33,758 --> 01:12:38,736
+it's about what they discovered that if
+
+1868
+01:12:36,164 --> 01:12:41,041
+not limit the length of the summary or
+
+1869
+01:12:38,736 --> 01:12:43,547
+the length of the model output, then your model
+
+1870
+01:12:41,041 --> 01:12:45,919
+rewards will start to learn and shift
+
+1871
+01:12:43,547 --> 01:12:48,258
+her in such a way that she will be shifted to
+
+1872
+01:12:45,919 --> 01:12:51,795
+completion lengths, and longer answers
+
+1873
+01:12:48,258 --> 01:12:51,795
+will be better, right?
+
+1874
+01:12:52,321 --> 01:12:56,258
+And this is clearly not a good thing, especially
+
+1875
+01:12:54,460 --> 01:12:58,420
+when it comes to something like
+
+1876
+01:12:56,258 --> 01:13:01,299
+summation. So here they are.
+
+1877
+01:12:58,420 --> 01:13:01,299
+apply
+
+1878
+01:13:01,874 --> 01:13:06,496
+general high-level ideas, for example
+
+1879
+01:13:04,185 --> 01:13:08,618
+, we are going to explore the settings,
+
+1880
+01:13:06,496 --> 01:13:10,802
+where we apply a length penalty as for
+
+1881
+01:13:08,618 --> 01:13:12,639
+benchmark, as well as the target
+
+1882
+01:13:10,802 --> 01:13:14,083
+after training on compliance
+
+1883
+01:13:12,639 --> 01:13:16,509
+instructions.
+
+1884
+01:13:14,083 --> 01:13:18,769
+Let's see what happens. Um, and what
+
+1885
+01:13:16,509 --> 01:13:21,126
+they show here, this is what, yes, as in
+
+1886
+01:13:18,769 --> 01:13:23,255
+case with these original models,
+
+1887
+01:13:21,126 --> 01:13:25,743
+if you just appreciate, um, in this way
+
+1888
+01:13:23,255 --> 01:13:27,642
+to your usual assessment setup
+
+1889
+01:13:25,743 --> 01:13:29,836
+Alpaca, uh, you'll see that, you know,
+
+1890
+01:13:27,642 --> 01:13:31,735
+verbose, uh, endings always
+
+1891
+01:13:29,836 --> 01:13:33,798
+get better scores than more
+
+1892
+01:13:31,735 --> 01:13:35,997
+concise, and this shows that
+
+1893
+01:13:33,798 --> 01:13:38,037
+models tend to wear longer things. As
+
+1894
+01:13:35,997 --> 01:13:41,319
+only we control the length, points
+
+1895
+01:13:38,037 --> 01:13:44,480
+are becoming more normalized.
+
+1896
+01:13:41,319 --> 01:13:44,480
+Steeply. OK.
+
+1897
+01:13:45,026 --> 01:13:49,683
+And then AutoMetrics, this is Michael's article, from
+
+1898
+01:13:47,164 --> 01:13:52,201
+some tasks, some tasks
+
+1899
+01:13:49,683 --> 01:13:55,754
+at the end of an open-ended text
+
+1900
+01:13:52,201 --> 01:13:55,754
+, is quite easy to estimate.
+
+1901
+01:13:56,920 --> 01:14:01,259
+You know, the questions aren't particularly difficult,
+
+1902
+01:13:59,191 --> 01:14:05,260
+so you don't need an expert to
+
+1903
+01:14:01,259 --> 01:14:05,260
+rate this instruction, right?
+
+1904
+01:14:06,987 --> 01:14:11,421
+And here AutoMetrics considers what it is
+
+1905
+01:14:08,931 --> 01:14:13,571
+motivated, good, there are some new tasks
+
+1906
+01:14:11,421 --> 01:14:15,856
+, where, for example, this paradigm, such as
+
+1907
+01:14:13,571 --> 01:14:18,449
+the presence of these new tasks, and then
+
+1908
+01:14:15,856 --> 01:14:20,906
+generating a bunch of human preferences that
+
+1909
+01:14:18,449 --> 01:14:23,434
+vote between different endings, this
+
+1910
+01:14:20,906 --> 01:14:25,669
+quite expensive.
+
+1911
+01:14:23,434 --> 01:14:28,030
+And can we use it very quickly?
+
+1912
+01:14:25,669 --> 01:14:30,328
+something like bootstrap, just a handful
+
+1913
+01:14:28,030 --> 01:14:32,514
+human labels that create an evaluator
+
+1914
+01:14:30,328 --> 01:14:34,300
+, which imitates this judgment, right? So this,
+
+1915
+01:14:32,514 --> 01:14:36,265
+I think that's what you used to call it.
+
+1916
+01:14:34,300 --> 01:14:38,497
+learning from multiple attempts, but it's like
+
+1917
+01:14:36,265 --> 01:14:40,372
+when you have a much more limited selection
+
+1918
+01:14:38,497 --> 01:14:44,069
+data, can you properly
+
+1919
+01:14:40,372 --> 01:14:44,069
+imitate human evaluators?
+
+1920
+01:14:44,254 --> 01:14:48,888
+The idea is that Michael developed
+
+1921
+01:14:46,491 --> 01:14:53,126
+this big set of metrics along with something
+
+1922
+01:14:48,888 --> 01:14:53,126
+like, and then filters those metrics.
+
+1923
+01:14:53,178 --> 01:14:57,582
+So there's a whole pipeline, but the idea is
+
+1924
+01:14:55,427 --> 01:14:59,990
+in that we define a certain set
+
+1925
+01:14:57,582 --> 01:15:02,112
+metrics that most closely match this
+
+1926
+01:14:59,990 --> 01:15:05,505
+specific task, according to
+
+1927
+01:15:02,112 --> 01:15:07,557
+this human judgment.
+
+1928
+01:15:05,505 --> 01:15:09,992
+So I think the simplified way is
+
+1929
+01:15:07,557 --> 01:15:12,461
+understand this is that you have
+
+1930
+01:15:09,992 --> 01:15:14,775
+much like a metrics bank, and in
+
+1931
+01:15:12,461 --> 01:15:14,775
+there are you
+
+1932
+01:15:16,021 --> 01:15:20,878
+a different set of tasks that you can
+
+1933
+01:15:18,155 --> 01:15:22,491
+to assess than the human population.
+
+1934
+01:15:20,878 --> 01:15:24,517
+How can you create more
+
+1935
+01:15:22,491 --> 01:15:26,890
+personalized metrics for such
+
+1936
+01:15:24,517 --> 01:15:29,105
+tasks and such evaluations of language models
+
+1937
+01:15:26,890 --> 01:15:31,802
+, sorry, and such human evaluators
+
+1938
+01:15:29,105 --> 01:15:31,802
+very quickly?
+
+1939
+01:15:31,823 --> 01:15:36,571
+So, it's like it's set up for more
+
+1940
+01:15:34,059 --> 01:15:38,876
+specific groups of people who evaluate, um
+
+1941
+01:15:36,571 --> 01:15:41,539
+, and types of tasks, um, and very quickly
+
+1942
+01:15:38,876 --> 01:15:44,191
+generate judges for them.
+
+1943
+01:15:41,539 --> 01:15:46,213
+So, excuse me. This is very fast. I know that
+
+1944
+01:15:44,191 --> 01:15:48,622
+I have about three minutes left.
+
+1945
+01:15:46,213 --> 01:15:52,082
+So to get through the rest of this, um, regarding
+
+1946
+01:15:48,622 --> 01:15:52,082
+nondeterminism, um, we
+
+1947
+01:15:52,502 --> 01:15:56,129
+considered this issue at the beginning,
+
+1948
+01:15:54,424 --> 01:15:58,357
+for example, when you have several
+
+1949
+01:15:56,129 --> 01:16:00,715
+deployments. This is a kind of departure from
+
+1950
+01:15:58,357 --> 01:16:03,005
+language model as judges. For example, how
+
+1951
+01:16:00,715 --> 01:16:05,384
+correctly report on this course, or not
+
+1952
+01:16:03,005 --> 01:16:07,407
+Yes? And you've seen this slide before.
+
+1953
+01:16:05,384 --> 01:16:09,666
+So, um, to look at each of them
+
+1954
+01:16:07,407 --> 01:16:11,543
+specifically, right? The transition to K was,
+
+1955
+01:16:09,666 --> 01:16:13,611
+um, submitted to the article about
+
+1956
+01:16:11,543 --> 01:16:15,809
+human evaluation. There have already been some
+
+1957
+01:16:13,611 --> 01:16:17,799
+coding issues that addressed this
+
+1958
+01:16:15,809 --> 01:16:19,471
+, um, but this is the one where they somehow clearly
+
+1959
+01:16:17,799 --> 01:16:21,929
+expressed.
+
+1960
+01:16:19,471 --> 01:16:24,318
+And in this case, especially for yours,
+
+1961
+01:16:21,929 --> 01:16:26,223
+uh, your homework is two, uh-
+
+1962
+01:16:24,318 --> 01:16:28,681
+eh, I think the K pass is worth it
+
+1963
+01:16:26,223 --> 01:16:30,863
+to use as a key indicator,
+
+1964
+01:16:28,681 --> 01:16:33,252
+if you find that, uh, you're throwing
+
+1965
+01:16:30,863 --> 01:16:35,399
+challenge the language model with a task that is
+
+1966
+01:16:33,252 --> 01:16:37,719
+fundamentally quite complicated, and you
+
+1967
+01:16:35,399 --> 01:16:41,312
+it only matters that it is passed
+
+1968
+01:16:37,719 --> 01:16:41,312
+at least once, right?
+
+1969
+01:16:41,709 --> 01:16:46,204
+So, the math on the right, uh, so,
+
+1970
+01:16:43,991 --> 01:16:48,728
+the high-level goal here is that you
+
+1971
+01:16:46,204 --> 01:16:51,218
+you want an indicator that simply reports
+
+1972
+01:16:48,728 --> 01:16:52,827
+, how often the model solves the problem although
+
+1973
+01:16:51,218 --> 01:16:54,464
+once?
+
+1974
+01:16:52,827 --> 01:16:56,442
+Uh, the reason we have these
+
+1975
+01:16:54,464 --> 01:16:58,482
+combinatorics and such mathematical
+
+1976
+01:16:56,442 --> 01:17:00,398
+expectations, and all that math
+
+1977
+01:16:58,482 --> 01:17:02,438
+around this, is to
+
+1978
+01:17:00,398 --> 01:17:04,792
+calculate this indicator
+
+1979
+01:17:02,438 --> 01:17:07,238
+agnostic to order. Uh, and you can
+
+1980
+01:17:04,792 --> 01:17:09,551
+read the article a little more specifically, but
+
+1981
+01:17:07,238 --> 01:17:11,699
+she basically says: okay if
+
+1982
+01:17:09,551 --> 01:17:14,038
+we'll do five deployments, uh, and in
+
+1983
+01:17:11,699 --> 01:17:16,515
+You have several numbers, right? So, five in
+
+1984
+01:17:14,038 --> 01:17:18,345
+in this case it will be n, and your k will be three
+
+1985
+01:17:16,515 --> 01:17:20,643
+. Okay, let's do five.
+
+1986
+01:17:18,345 --> 01:17:22,479
+deployments. Uh, what is our passage for three?
+
+1987
+01:17:20,643 --> 01:17:24,750
+, given that we are doing five
+
+1988
+01:17:22,479 --> 01:17:27,190
+deployments, right? So, the idea is to
+
+1989
+01:17:24,750 --> 01:17:29,396
+because your passage in the third stage of
+
+1990
+01:17:27,190 --> 01:17:31,735
+essentially means that if we do three
+
+1991
+01:17:29,396 --> 01:17:34,021
+attempts, how many times will it pass at least
+
+1992
+01:17:31,735 --> 01:17:35,906
+one of these three times? And you can
+
+1993
+01:17:34,021 --> 01:17:38,055
+perform such a calculation so that
+
+1994
+01:17:35,906 --> 01:17:40,436
+make sure that the result you
+
+1995
+01:17:38,055 --> 01:17:43,193
+you are reporting, is agnostic to the order
+
+1996
+01:17:40,436 --> 01:17:45,708
+of these attempts, if that makes sense. Cool.
+
+1997
+01:17:43,193 --> 01:17:48,559
+OK. Uh, k passing attempts–this is the baseline
+
+1998
+01:17:45,708 --> 01:17:50,963
+the inverse of this, right?
+
+1999
+01:17:48,559 --> 01:17:52,700
+So this is kind of a test scenario.
+
+2000
+01:17:50,963 --> 01:17:55,272
+Tau, where, as you know, in the sphere
+
+2001
+01:17:52,700 --> 01:17:57,509
+customer service or something else
+
+2002
+01:17:55,272 --> 01:18:00,047
+it is more important to you that the language model
+
+2003
+01:17:57,509 --> 01:18:02,352
+solved the problem correctly every time
+
+2004
+01:18:00,047 --> 01:18:04,723
+, and so this result simply measures,
+
+2005
+01:18:02,352 --> 01:18:07,228
+for example, if you make n attempts and you
+
+2006
+01:18:04,723 --> 01:18:09,599
+calculate by calculating k passing attempts
+
+2007
+01:18:07,228 --> 01:18:11,369
+or something like that, how many times, if
+
+2008
+01:18:09,599 --> 01:18:13,440
+you will make these three attempts, which
+
+2009
+01:18:11,369 --> 01:18:15,778
+the probability that each attempt
+
+2010
+01:18:13,440 --> 01:18:18,082
+will lead to passage, and this is another way
+
+2011
+01:18:15,778 --> 01:18:20,186
+reporting on this metric, and then, uh,
+
+2012
+01:18:18,082 --> 01:18:22,658
+it just explains very clearly why
+
+2013
+01:18:20,186 --> 01:18:24,797
+the average is potentially not good
+
+2014
+01:18:22,658 --> 01:18:27,080
+idea, right?
+
+2015
+01:18:24,797 --> 01:18:29,429
+So to make this very specific, well
+
+2016
+01:18:27,080 --> 01:18:31,647
+, you guys will create one task for
+
+2017
+01:18:29,429 --> 01:18:33,898
+homework, two, and you can
+
+2018
+01:18:31,647 --> 01:18:35,693
+imagine when you do the deployment and
+
+2019
+01:18:33,898 --> 01:18:37,748
+run Gemini 3.8 for all of these
+
+2020
+01:18:35,693 --> 01:18:39,729
+tasks, it can look very
+
+2021
+01:18:37,748 --> 01:18:42,082
+different, right? So, I think, in
+
+2022
+01:18:39,729 --> 01:18:44,373
+in the case of homework you will create
+
+2023
+01:18:42,082 --> 01:18:46,602
+only one task, but if you create
+
+2024
+01:18:44,373 --> 01:18:48,127
+benchmark where you have several
+
+2025
+01:18:46,602 --> 01:18:50,079
+tasks, right?
+
+2026
+01:18:48,127 --> 01:18:52,332
+Agent A and Agent B solve it,
+
+2027
+01:18:50,079 --> 01:18:53,906
+obviously in very different ways. If
+
+2028
+01:18:52,332 --> 01:18:55,791
+you will simply report the average
+
+2029
+01:18:53,906 --> 01:18:57,708
+value, it will look the same, or
+
+2030
+01:18:55,791 --> 01:18:59,738
+wrong? But if you report the
+
+2031
+01:18:57,708 --> 01:19:01,768
+successful execution of k vs. successful
+
+2032
+01:18:59,738 --> 01:19:03,953
+execution of k, you will get very different
+
+2033
+01:19:01,768 --> 01:19:05,798
+numbers for performance A and B, and again
+
+2034
+01:19:03,953 --> 01:19:07,890
+well, in the end, it all depends on
+
+2035
+01:19:05,798 --> 01:19:09,551
+task, in terms of which one
+
+2036
+01:19:07,890 --> 01:19:11,858
+you will inform, not necessarily
+
+2037
+01:19:09,551 --> 01:19:14,551
+to use absolutely correct, or
+
+2038
+01:19:11,858 --> 01:19:16,290
+wrong? Steeply. OK. So, I think,
+
+2039
+01:19:14,551 --> 01:19:18,394
+to sum it up, uh, with Pass K,
+
+2040
+01:19:16,290 --> 01:19:20,621
+you know, yeah, it's kind of, you know,
+
+2041
+01:19:18,394 --> 01:19:22,756
+maybe you have a super complicated math problem
+
+2042
+01:19:20,621 --> 01:19:24,891
+task, you are not afraid to spend on it
+
+2043
+01:19:22,756 --> 01:19:27,321
+a lot of calculations, all you care about is
+
+2044
+01:19:24,891 --> 01:19:30,088
+so that it is solved once. Pass K
+
+2045
+01:19:27,321 --> 01:19:33,241
+you are more concerned about reliability. Good.
+
+2046
+01:19:30,088 --> 01:19:35,601
+Cool. OK. This is the last slide. I think
+
+2047
+01:19:33,241 --> 01:19:37,516
+, I won't see you guys at the next one
+
+2048
+01:19:35,601 --> 01:19:39,786
+lectures where next week we
+
+2049
+01:19:37,516 --> 01:19:42,031
+Let's talk about safety. Uh, on
+
+2050
+01:19:39,786 --> 01:19:43,886
+The next lecture will be attended by, uh,
+
+2051
+01:19:42,031 --> 01:19:46,054
+Carlos and Alex, who are part of
+
+2052
+01:19:43,886 --> 01:19:47,788
+the original Sweebench team. So they
+
+2053
+01:19:46,054 --> 01:19:49,934
+uh, we'll spend some time with them
+
+2054
+01:19:47,788 --> 01:19:51,962
+like a guest lecture on Monday, and
+
+2055
+01:19:49,934 --> 01:19:54,078
+Then I'll see you for the last time at the lecture.
+
+2056
+01:19:51,962 --> 01:19:58,536
+coding agents, uh, after Thanksgiving
+
+2057
+01:19:54,078 --> 01:19:58,536
+. Cool. Thank you all. Thank you.
+

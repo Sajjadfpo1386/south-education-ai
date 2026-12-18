@@ -1,0 +1,4008 @@
+﻿1
+00:00:00,041 --> 00:00:01,583
+AI-powered scaling is the
+
+2
+00:00:01,583 --> 00:00:05,458
+name of the game on today's episode,
+but panelists, I'd love to know this.
+
+3
+00:00:05,500 --> 00:00:08,125
+What's one thing in your life
+that you'd love to scale up?
+
+4
+00:00:08,125 --> 00:00:11,458
+For me, I'm thinking it's the number
+of pizza slices I'm eating in a week.
+
+5
+00:00:11,500 --> 00:00:12,500
+I run a lot.
+
+6
+00:00:12,500 --> 00:00:15,875
+I think with the right agent,
+I can get that up to 3 or 4.
+
+7
+00:00:16,000 --> 00:00:17,000
+Just the opposite.
+
+8
+00:00:17,000 --> 00:00:21,000
+I run, but I want to eat more pizza,
+so I need my agents to go
+
+9
+00:00:21,000 --> 00:00:24,166
+do more running for me
+so that I can afford to eat more pizzas.
+
+10
+00:00:24,250 --> 00:00:27,083
+It has to be able to take strokes
+off of my golf game.
+
+11
+00:00:27,083 --> 00:00:27,708
+That's that.
+
+12
+00:00:27,708 --> 00:00:28,833
+We need to maximize that.
+
+13
+00:00:28,833 --> 00:00:32,125
+So it's not an accelerating of.
+I have plenty of strokes.
+
+14
+00:00:32,125 --> 00:00:33,416
+I need them to go the other way.
+
+15
+00:00:38,333 --> 00:00:40,791
+Hello and welcome to 
+Security Intelligence,
+
+16
+00:00:40,791 --> 00:00:44,583
+IBM's weekly cybersecurity podcast,
+where our expert panelists
+
+17
+00:00:44,625 --> 00:00:48,666
+turn the biggest industry news stories
+into practical takeaways that you can use.
+
+18
+00:00:49,000 --> 00:00:52,083
+I'm your host, Patrick Lucas Austin,
+and we've got an interesting
+
+19
+00:00:52,083 --> 00:00:55,500
+set of news stories for you today,
+as well as an interesting set of panelists
+
+20
+00:00:55,500 --> 00:00:56,500
+joining us today.
+
+21
+00:00:56,500 --> 00:01:00,375
+We have Dave McGinnis,
+VP, Global Cyber Threat,
+
+22
+00:01:00,708 --> 00:01:04,291
+Jeff Crume, Distinguished
+Engineer and Security Architect.
+
+23
+00:01:04,291 --> 00:01:06,166
+And joining us later, we've got J.R.
+
+24
+00:01:06,166 --> 00:01:09,750
+Rao, IBM Fellow
+and CTO of Security Research.
+
+25
+00:01:09,791 --> 00:01:12,791
+Thanks for joining us, everyone.
+
+26
+00:01:15,291 --> 00:01:17,500
+It appears that CISA is responding
+
+27
+00:01:17,500 --> 00:01:21,500
+to numerous AI attacks on 
+federal and state agencies.
+
+28
+00:01:22,500 --> 00:01:26,458
+If you thought offensive AI was 
+a headache, wait till you hear
+
+29
+00:01:26,458 --> 00:01:27,500
+about agentic
+
+30
+00:01:27,500 --> 00:01:30,833
+offensive frameworks
+that are giving CISA a huge headache.
+
+31
+00:01:31,125 --> 00:01:35,791
+CISA said it's seen and responded
+to numerous incidents involving AOFs
+
+32
+00:01:35,875 --> 00:01:39,500
+in the US across "federal civilian
+
+33
+00:01:39,500 --> 00:01:44,125
+executive branch agencies, state,
+local, tribal and territorial
+
+34
+00:01:44,125 --> 00:01:47,958
+governments and critical 
+infrastructure organizations."
+
+35
+00:01:48,041 --> 00:01:51,666
+So, you know, no big deal,
+I guess. CISA said that platforms like
+
+36
+00:01:51,708 --> 00:01:56,500
+Xbow, Cato, PentestGPT,
+HexStrike and CyberStrike AI
+
+37
+00:01:56,541 --> 00:02:00,500
+are all these AI-powered
+pen testing platforms designed
+
+38
+00:02:00,500 --> 00:02:04,208
+to automate attacks
+targeting exploitable vulnerabilities.
+
+39
+00:02:04,333 --> 00:02:09,333
+Before we go a little deeper into this,
+I would love to talk about AOFs in general.
+
+40
+00:02:09,333 --> 00:02:12,375
+And I think, Jeff,
+I'd love to direct this question to you.
+
+41
+00:02:12,625 --> 00:02:15,833
+What is an AOF? What do we need them for?
+
+42
+00:02:15,833 --> 00:02:20,500
+What are teams using them for
+and why is this a bad thing?
+
+43
+00:02:20,583 --> 00:02:25,333
+Maybe I'm going to nominate this
+for the new acronym of the year for 2027,
+
+44
+00:02:25,875 --> 00:02:30,125
+as this is one we're all going
+to need to learn and become familiar with.
+
+45
+00:02:30,333 --> 00:02:34,041
+So it's an agentic offensive framework,
+another way of saying
+
+46
+00:02:34,208 --> 00:02:37,958
+AI agents leveraged to run attacks.
+
+47
+00:02:38,041 --> 00:02:41,375
+And when they do that, it basically means
+
+48
+00:02:41,375 --> 00:02:44,458
+the attacker
+doesn't have as much work to do, nor
+
+49
+00:02:44,500 --> 00:02:49,083
+do they have to require as much expertise
+in order to run the attack.
+
+50
+00:02:49,166 --> 00:02:50,125
+So, for instance,
+
+51
+00:02:50,125 --> 00:02:53,166
+when the good guys are using agents
+and we're using them to write code
+
+52
+00:02:53,166 --> 00:02:57,833
+and do all sorts of other things,
+they become a force multiplier for us.
+
+53
+00:02:57,875 --> 00:03:00,875
+Well, that's what the bad guys realized
+they could do as well.
+
+54
+00:03:00,916 --> 00:03:02,291
+They could take those same kinds
+
+55
+00:03:02,291 --> 00:03:06,458
+of agent capabilities
+and use them as a force multiplier.
+
+56
+00:03:06,583 --> 00:03:11,708
+Then it becomes basically point
+and click here to hack. The agent
+
+57
+00:03:11,708 --> 00:03:16,208
+then takes the required 
+level of expertise way down.
+
+58
+00:03:16,291 --> 00:03:19,208
+The bar continues to get lower and lower,
+
+59
+00:03:19,208 --> 00:03:24,083
+and the ability of people to amplify their
+attacks and do lots of damage
+
+60
+00:03:25,291 --> 00:03:26,500
+goes only higher.
+
+61
+00:03:26,500 --> 00:03:28,583
+Because these agents don't get tired,
+they don't mind
+
+62
+00:03:28,583 --> 00:03:31,291
+just continuing to try and bang their head
+against the wall.
+
+63
+00:03:31,291 --> 00:03:33,666
+And if they don't work well,
+then the next one will.
+
+64
+00:03:33,666 --> 00:03:39,166
+Or the next 999 that are in line behind
+it will eventually be able to do that.
+
+65
+00:03:39,166 --> 00:03:42,333
+And the fact that these are attacking
+government
+
+66
+00:03:42,333 --> 00:03:45,333
+systems is what's
+getting a lot of people's attention.
+
+67
+00:03:45,375 --> 00:03:48,541
+And I was just just a couple of days ago
+
+68
+00:03:48,583 --> 00:03:52,833
+on a call-in show for CBC
+
+69
+00:03:52,833 --> 00:03:56,916
+Radio in Canada, a national
+radio show up there.
+
+70
+00:03:57,000 --> 00:04:01,250
+And the nature of the show
+was about this particular topic
+
+71
+00:04:01,333 --> 00:04:02,250
+where they were asking,
+
+72
+00:04:02,250 --> 00:04:04,375
+you know, people were calling in
+and saying, hey, look,
+
+73
+00:04:04,375 --> 00:04:07,916
+if the government
+can't protect themselves, how can I do it?
+
+74
+00:04:08,166 --> 00:04:10,958
+Well, I wouldn't assume that 
+the government necessarily has
+
+75
+00:04:10,958 --> 00:04:14,291
+all the resources and all the capabilities
+to do all of these things.
+
+76
+00:04:14,500 --> 00:04:18,875
+They are a prime target
+and chronically underfunded.
+
+77
+00:04:19,000 --> 00:04:19,291
+I mean,
+
+78
+00:04:19,291 --> 00:04:22,458
+I've never talked to a government agency
+that said, you know what?
+
+79
+00:04:22,500 --> 00:04:25,083
+We've got too much money,
+too many resources.
+
+80
+00:04:25,083 --> 00:04:28,083
+We really can afford 
+to send some of these back.
+
+81
+00:04:28,333 --> 00:04:32,666
+So they're often
+one of the high-value targets,
+
+82
+00:04:32,875 --> 00:04:35,833
+but don't necessarily
+always have all of the resources.
+
+83
+00:04:35,833 --> 00:04:38,041
+I mean, they've got a lot of hard
+working people, smart people.
+
+84
+00:04:38,041 --> 00:04:41,791
+But just because people are breaking in
+and they're doing this
+
+85
+00:04:41,791 --> 00:04:44,000
+to the Canadian government,
+they're doing it to the U.S.
+
+86
+00:04:44,000 --> 00:04:47,041
+government, it's a concern 
+all the way around.
+
+87
+00:04:47,083 --> 00:04:51,458
+And I think it's only going to continue
+to be the case as AOFs,
+
+88
+00:04:51,750 --> 00:04:56,500
+our new acronym of the year
+for 2027, continue to take hold.
+
+89
+00:04:56,541 --> 00:04:58,125
+I'm a big fan of the new acronym.
+
+90
+00:04:59,208 --> 00:05:02,291
+Dave, Jeff mentions how 
+the government is sort
+
+91
+00:05:02,291 --> 00:05:06,083
+of not always the best
+equipped to deal with something like this.
+
+92
+00:05:06,125 --> 00:05:12,000
+What does an organization need in order
+to be equipped to respond to an
+
+93
+00:05:12,041 --> 00:05:16,833
+AI-powered attack like this, which are
+often, according to this report?
+
+94
+00:05:16,875 --> 00:05:20,208
+You know, relying on the same tactics
+that traditional hackers are using,
+
+95
+00:05:20,291 --> 00:05:23,791
+just basically a lot more of it
+and a lot faster.
+
+96
+00:05:23,958 --> 00:05:26,958
+If I could underscore a couple of things
+Jeff mentioned.
+
+97
+00:05:27,125 --> 00:05:29,166
+Agents don't get tired.
+
+98
+00:05:29,166 --> 00:05:31,250
+They don't get frustrated.
+
+99
+00:05:31,250 --> 00:05:32,333
+They don't complain.
+
+100
+00:05:32,333 --> 00:05:34,625
+They don't need
+a restroom break.
+
+101
+00:05:34,625 --> 00:05:36,291
+They don't get thirsty.
+
+102
+00:05:36,291 --> 00:05:39,166
+They just go. And
+
+103
+00:05:39,166 --> 00:05:41,375
+what's worse is
+they can learn from each other.
+
+104
+00:05:41,375 --> 00:05:44,166
+And, you know, that's 
+built in AI, right?
+
+105
+00:05:44,166 --> 00:05:46,583
+Like recursive
+learning is part of the shtick.
+
+106
+00:05:46,583 --> 00:05:47,875
+So,
+
+107
+00:05:49,291 --> 00:05:50,916
+the good news,
+
+108
+00:05:50,916 --> 00:05:55,458
+if there is in this story,
+is the point that you just made,
+
+109
+00:05:55,458 --> 00:05:58,750
+which is they're not attacking
+
+110
+00:05:58,833 --> 00:06:01,750
+with something that you don't know
+how to fix.
+
+111
+00:06:01,750 --> 00:06:02,041
+Right?
+
+112
+00:06:02,041 --> 00:06:04,708
+Or something that you'd know
+how to put a compensating control around.
+
+113
+00:06:04,708 --> 00:06:05,166
+Right?
+
+114
+00:06:05,166 --> 00:06:09,083
+So whether they're government
+or they're enterprise or really anything,
+
+115
+00:06:10,125 --> 00:06:13,125
+the vulnerabilities exist
+in your infrastructure.
+
+116
+00:06:13,250 --> 00:06:16,458
+That's the reality of 
+what we're talking about.
+
+117
+00:06:16,458 --> 00:06:20,750
+So they can be not hungry
+and not frustrated
+
+118
+00:06:20,750 --> 00:06:22,541
+and spin up as many versions of themselves
+
+119
+00:06:22,541 --> 00:06:24,291
+and get better and better 
+at what they want.
+
+120
+00:06:24,291 --> 00:06:26,791
+But if there are no holes,
+
+121
+00:06:26,791 --> 00:06:29,500
+or there's enough diversions and tactics
+
+122
+00:06:29,500 --> 00:06:32,666
+that allow that to be a 
+compensating control,
+
+123
+00:06:33,666 --> 00:06:35,083
+then you're in a good place, right?
+
+124
+00:06:35,083 --> 00:06:38,291
+So it's the same ability, sorry,
+
+125
+00:06:38,333 --> 00:06:41,375
+the same capabilities
+that we've needed forever.
+
+126
+00:06:41,375 --> 00:06:43,583
+And this is something that Jeff and I
+have talked about on this podcast
+
+127
+00:06:43,583 --> 00:06:47,916
+repeatedly is, this isn't alien technology
+
+128
+00:06:47,916 --> 00:06:51,916
+attacking alien technology. Like,
+we know what they're attacking.
+
+129
+00:06:51,916 --> 00:06:53,541
+We know how to fix the problem.
+
+130
+00:06:53,541 --> 00:06:56,500
+We know how to lock down identities.
+We know how to secure networks.
+
+131
+00:06:56,500 --> 00:06:58,000
+We know how to do these things.
+
+132
+00:06:58,000 --> 00:07:00,500
+The trouble
+is, we're kind of in this—and
+
+133
+00:07:00,500 --> 00:07:02,333
+I'm going to hate myself
+
+134
+00:07:02,333 --> 00:07:04,666
+for saying this word—
+but we're in this like vulmageddon.
+
+135
+00:07:04,666 --> 00:07:04,875
+Right.
+
+136
+00:07:04,875 --> 00:07:08,000
+Like, there's a new vulnerability
+or 12 every day.
+
+137
+00:07:08,041 --> 00:07:11,166
+But like, we do know 
+what the solutions are.
+
+138
+00:07:11,958 --> 00:07:13,791
+We just have to do them faster.
+
+139
+00:07:13,791 --> 00:07:14,500
+And it has to,
+
+140
+00:07:14,500 --> 00:07:16,916
+it can't just be one part either.
+
+141
+00:07:16,916 --> 00:07:19,083
+It has to be that holistic dream
+that we used to talk
+
+142
+00:07:19,083 --> 00:07:22,083
+about a couple of years ago,
+where, you know, our identities in sync
+
+143
+00:07:22,083 --> 00:07:25,916
+with our network controls, which is in
+sync with our endpoints and controls.
+
+144
+00:07:26,083 --> 00:07:28,041
+All of those things need to line up.
+
+145
+00:07:28,041 --> 00:07:31,041
+And then our threat programs
+are in the background with the ability
+
+146
+00:07:31,041 --> 00:07:34,041
+to actually respond
+and take care of the attack
+
+147
+00:07:34,166 --> 00:07:36,375
+with high levels
+of confidence and accuracy.
+
+148
+00:07:37,750 --> 00:07:40,750
+So yeah, I mean, I think it's
+
+149
+00:07:41,333 --> 00:07:45,000
+best not to worry about who's
+attacking.
+
+150
+00:07:45,250 --> 00:07:47,041
+The defenses are all the same.
+
+151
+00:07:47,041 --> 00:07:50,083
+We just have to do them much, much,
+much faster than we're currently doing.
+
+152
+00:07:50,208 --> 00:07:53,083
+And I need to dream more holistically
+
+153
+00:07:53,083 --> 00:07:56,083
+because I realize
+I've been dreaming more piecemeal.
+
+154
+00:07:56,416 --> 00:08:00,250
+But the reality is that, you know,
+if you think about
+
+155
+00:08:00,291 --> 00:08:03,291
+if the attackers are using AI agents
+
+156
+00:08:03,625 --> 00:08:07,833
+as this horde of ants
+that just keep eating away
+
+157
+00:08:07,833 --> 00:08:12,083
+at the system, well,
+then why shouldn't we do the same thing?
+
+158
+00:08:12,458 --> 00:08:16,250
+Why shouldn't we use AI 
+in order to find where
+
+159
+00:08:16,250 --> 00:08:20,458
+these vulnerabilities are in order
+to become our force multiplier as well?
+
+160
+00:08:20,541 --> 00:08:25,125
+I think this is all ultimately
+going to end up being an AI versus AI,
+
+161
+00:08:25,583 --> 00:08:31,083
+and whoever has the best AI and whoever
+is best at using and controlling
+
+162
+00:08:31,291 --> 00:08:34,416
+and deploying their
+AI will be the one that wins.
+
+163
+00:08:34,458 --> 00:08:36,708
+If I rephrase his talk around what
+
+164
+00:08:36,708 --> 00:08:38,875
+the AOFs actually are
+and what they're doing,
+
+165
+00:08:38,875 --> 00:08:39,125
+right,
+
+166
+00:08:39,125 --> 00:08:41,875
+there's a democratization of
+of hacking.
+
+167
+00:08:41,875 --> 00:08:44,875
+So the bottom third is now
+at least as good as the middle third.
+
+168
+00:08:45,583 --> 00:08:48,583
+There's no reason
+defense can't do the same thing.
+
+169
+00:08:48,583 --> 00:08:52,583
+There's no reason whatsoever that
+we can't use these tools on our defensive
+
+170
+00:08:52,583 --> 00:08:56,125
+behalf, versus just kind of
+waiting for them to do that.
+
+171
+00:08:56,458 --> 00:08:57,958
+So, you know, that leads into my next question.
+
+172
+00:08:57,958 --> 00:09:01,791
+What tools do defenders have to combat
+this sort of automated
+
+173
+00:09:01,791 --> 00:09:02,833
+attack?
+
+174
+00:09:03,875 --> 00:09:07,041
+And I guess how can we,
+
+175
+00:09:07,250 --> 00:09:07,500
+yeah,
+
+176
+00:09:07,500 --> 00:09:12,333
+how can we sort of level the playing field
+if it seems like attackers
+
+177
+00:09:12,333 --> 00:09:15,583
+are always one step ahead
+and do not have to follow the rules, while
+
+178
+00:09:15,583 --> 00:09:19,833
+defenders do have to follow the rules
+because one slip up can mean a breach.
+
+179
+00:09:19,916 --> 00:09:23,041
+The agents aren't doing something
+necessarily exotic.
+
+180
+00:09:23,250 --> 00:09:26,875
+They're just able to do what
+we've been able to do all along.
+
+181
+00:09:27,166 --> 00:09:32,125
+They just do it at a greater volume and
+velocity than a human is able to do it.
+
+182
+00:09:32,333 --> 00:09:35,125
+So it can try all of these,
+
+183
+00:09:35,125 --> 00:09:37,916
+you know, random possibilities
+and doesn't have to be efficient.
+
+184
+00:09:37,916 --> 00:09:39,958
+It just needs one to break through.
+
+185
+00:09:39,958 --> 00:09:43,041
+Well, we can use the same 
+kind of technology to
+
+186
+00:09:43,083 --> 00:09:47,708
+test our vulnerabilities in our systems,
+and that's one thing we should do.
+
+187
+00:09:47,958 --> 00:09:50,833
+We can use it as a way—
+
+188
+00:09:50,833 --> 00:09:54,166
+For instance, in the
+code development pipeline,
+
+189
+00:09:54,166 --> 00:09:57,708
+I just had a video that went out
+on the channel live today
+
+190
+00:09:57,916 --> 00:10:01,500
+that is talking about using 
+DevSecOps principles
+
+191
+00:10:01,583 --> 00:10:05,958
+and applying those to agentic frameworks
+that are creating code
+
+192
+00:10:05,958 --> 00:10:09,125
+and deploying that across the software
+development lifecycle.
+
+193
+00:10:09,291 --> 00:10:13,500
+We can leverage that to our benefit
+so that it finds these bugs
+
+194
+00:10:13,541 --> 00:10:15,125
+before they ever go out.
+
+195
+00:10:15,125 --> 00:10:19,166
+And if we can make it so that it never
+goes out, we don't have to fix it later.
+
+196
+00:10:19,208 --> 00:10:22,416
+And that's the possibility 
+is shifting all of this
+
+197
+00:10:22,416 --> 00:10:25,500
+left, earlier in the development process.
+
+198
+00:10:25,791 --> 00:10:30,166
+We can also use this same 
+kind of technology to help us
+
+199
+00:10:30,208 --> 00:10:35,125
+once there has been a breach
+to figure out how, why, what was the source?
+
+200
+00:10:35,125 --> 00:10:39,083
+What was the root cause, what was damaged?
+
+201
+00:10:39,166 --> 00:10:40,500
+What was the priority?
+
+202
+00:10:40,500 --> 00:10:42,333
+What wasn't a priority?
+
+203
+00:10:42,333 --> 00:10:46,625
+Become the analyst
+that basically goes out and investigates
+
+204
+00:10:46,666 --> 00:10:49,791
+all of this stuff and finds out 
+the information that we need
+
+205
+00:10:49,791 --> 00:10:53,500
+that would have taken a human analyst
+a really long time to do.
+
+206
+00:10:53,750 --> 00:10:58,458
+We can, you know, launch
+our horde of agents on this problem,
+
+207
+00:10:58,583 --> 00:11:02,583
+let them all go out and come back
+and tell us what their consensus was.
+
+208
+00:11:02,708 --> 00:11:05,708
+And then ultimately,
+the human makes the decision.
+
+209
+00:11:05,708 --> 00:11:09,791
+But those are just a few examples
+of how we could leverage agents
+
+210
+00:11:09,875 --> 00:11:11,791
+to improve the defense side.
+
+211
+00:11:11,791 --> 00:11:14,541
+Specific tools and specific techniques.
+
+212
+00:11:14,541 --> 00:11:16,875
+They're all there.
+
+213
+00:11:16,875 --> 00:11:23,000
+There isn't a security vendor 
+today that is relevant at all
+
+214
+00:11:23,000 --> 00:11:26,791
+if they're not talking about how they have
+agents and they have AI capabilities.
+
+215
+00:11:26,916 --> 00:11:29,208
+So that's one place you could look.
+
+216
+00:11:30,333 --> 00:11:31,541
+I'm unaware of any
+
+217
+00:11:31,541 --> 00:11:34,750
+cloud providers
+that don't have AI capabilities
+
+218
+00:11:35,375 --> 00:11:38,583
+that they expose and allow 
+their clients to use.
+
+219
+00:11:39,541 --> 00:11:41,708
+I mean, like, really the only place
+
+220
+00:11:41,708 --> 00:11:44,708
+that doesn't spout AI is OT,
+
+221
+00:11:46,083 --> 00:11:48,250
+for maybe some obvious reasons there.
+
+222
+00:11:48,250 --> 00:11:51,083
+But, you know, compensating controls
+can have this.
+
+223
+00:11:51,083 --> 00:11:51,458
+Right.
+
+224
+00:11:51,458 --> 00:11:56,000
+So it's less about, oh, there's
+this magic bullet.
+
+225
+00:11:56,083 --> 00:11:56,416
+Right.
+
+226
+00:11:56,416 --> 00:12:00,333
+And they're going to be very, you know,
+hyper personalized to that environment.
+
+227
+00:12:00,583 --> 00:12:00,958
+Right.
+
+228
+00:12:00,958 --> 00:12:03,916
+And so I think the challenge
+
+229
+00:12:03,916 --> 00:12:07,750
+that that we're working through 
+for ourselves and for our clients
+
+230
+00:12:07,875 --> 00:12:11,958
+is what's the right mix,
+what's the best place to do
+
+231
+00:12:11,958 --> 00:12:14,083
+the things that Jeff
+was just talking about.
+
+232
+00:12:14,083 --> 00:12:17,916
+We've known how to pen test and add
+SIM and vuln scan
+
+233
+00:12:17,916 --> 00:12:21,666
+to find where the problems were
+for a very, very long time.
+
+234
+00:12:22,208 --> 00:12:24,416
+So we could do that.
+
+235
+00:12:24,416 --> 00:12:26,541
+We know how to do lessons
+learned on the back end.
+
+236
+00:12:26,541 --> 00:12:27,333
+And
+
+237
+00:12:28,500 --> 00:12:29,291
+it's
+
+238
+00:12:29,291 --> 00:12:32,291
+been time and cost prohibitive in the past.
+
+239
+00:12:32,458 --> 00:12:33,500
+Not so much anymore.
+
+240
+00:12:33,500 --> 00:12:37,583
+Again, I can wake up in the morning
+and have a more robust and more thorough
+
+241
+00:12:37,625 --> 00:12:39,833
+investigation of what happened,
+where it happened,
+
+242
+00:12:39,833 --> 00:12:42,625
+where else could it happen,
+what follow on activities might happen.
+
+243
+00:12:42,625 --> 00:12:43,250
+That's all
+
+244
+00:12:43,250 --> 00:12:44,583
+available to us.
+
+245
+00:12:44,583 --> 00:12:47,250
+So, I don't think anyone 
+should be looking for
+
+246
+00:12:47,250 --> 00:12:51,875
+like, okay, I'm going to go out and buy
+the A, B, C suite of AI defending tools.
+
+247
+00:12:52,041 --> 00:12:53,916
+It's not going to be that way.
+
+248
+00:12:53,916 --> 00:12:58,000
+Security's always been
+something that the closer it is to
+
+249
+00:12:58,041 --> 00:13:00,708
+the thing it's trying to protect,
+it's always a little bit better.
+
+250
+00:13:00,708 --> 00:13:03,500
+But you need multiple layers,
+
+251
+00:13:03,500 --> 00:13:06,500
+you need multiple techniques,
+you need compensating controls.
+
+252
+00:13:06,583 --> 00:13:06,916
+Right.
+
+253
+00:13:06,916 --> 00:13:11,375
+And I think it's trying
+to kind of catch up and then get
+
+254
+00:13:11,375 --> 00:13:14,458
+that to be part of our ongoing
+cadence and mindset.
+
+255
+00:13:14,541 --> 00:13:16,666
+Before we move on to our next story,
+
+256
+00:13:16,666 --> 00:13:20,041
+I'd like to suggest that
+those watching on YouTube like, subscribe
+
+257
+00:13:20,041 --> 00:13:23,375
+and leave a comment on our YouTube video
+so you never miss an episode.
+
+258
+00:13:27,416 --> 00:13:28,791
+For our second story,
+
+259
+00:13:28,791 --> 00:13:32,708
+we have another
+AI-powered attack, this time
+
+260
+00:13:33,041 --> 00:13:37,708
+using React2Shell, the remote code
+execution vulnerability.
+
+261
+00:13:37,916 --> 00:13:40,916
+This campaign called React2Keys
+
+262
+00:13:41,416 --> 00:13:45,666
+targets Node.js servers,
+but unlike your standard breach
+
+263
+00:13:45,666 --> 00:13:49,625
+or smash and grab,
+these attackers are employing multiple
+
+264
+00:13:49,666 --> 00:13:54,791
+AI services and tools to validate
+and rank stolen keys and crypto creds
+
+265
+00:13:54,791 --> 00:13:57,625
+based on effectiveness and usefulness
+
+266
+00:13:57,625 --> 00:13:59,625
+to see whether they can use them
+to move money around.
+
+267
+00:13:59,625 --> 00:14:03,250
+I think that's a very interesting
+use of AI.
+
+268
+00:14:04,333 --> 00:14:07,583
+I can tell that, Jeff, you've got a smirk
+on your face when you heard that.
+
+269
+00:14:08,125 --> 00:14:13,000
+Just to get a little deeper into it,
+the hackers used multiple AI tools,
+
+270
+00:14:13,375 --> 00:14:18,250
+including Claude, Google Gemini to verify
+Google API keys.
+
+271
+00:14:19,125 --> 00:14:23,791
+Called an open router
+to test Solana API keys, and
+
+272
+00:14:25,791 --> 00:14:29,083
+what I find the most galling, using stolen
+Claude Code
+
+273
+00:14:29,125 --> 00:14:33,208
+tokens to bill victims for this activity
+that they are engaging in.
+
+274
+00:14:34,000 --> 00:14:37,000
+I find that particularly insulting.
+
+275
+00:14:37,791 --> 00:14:40,500
+Jeff, I'm wondering if if this sounds like
+
+276
+00:14:40,500 --> 00:14:45,000
+a natural evolution
+of the spread of
+
+277
+00:14:45,041 --> 00:14:49,083
+more advanced AI models
+or if this is a very
+
+278
+00:14:50,041 --> 00:14:55,083
+intelligent, resourceful attacker here
+kind of doing a little innovation.
+
+279
+00:14:55,125 --> 00:14:56,958
+Yeah, that's a good question.
+
+280
+00:14:56,958 --> 00:14:58,916
+But I'm detecting a theme.
+
+281
+00:14:58,916 --> 00:15:02,500
+Are you saying that
+AI is involved in in attacking?
+
+282
+00:15:02,500 --> 00:15:06,958
+Jeff, you might not have heard this before,
+but AI agents, they're not always,
+
+283
+00:15:07,166 --> 00:15:09,208
+not always good.
+
+284
+00:15:09,208 --> 00:15:10,291
+They're not always here to help. Wow.
+
+285
+00:15:10,291 --> 00:15:11,416
+Okay, okay.
+
+286
+00:15:11,416 --> 00:15:14,583
+All right,
+all right, okay, I'll bear that in mind.
+
+287
+00:15:14,750 --> 00:15:15,166
+Yeah.
+
+288
+00:15:15,166 --> 00:15:19,416
+This is just another example
+of what is going to feel like
+
+289
+00:15:19,416 --> 00:15:24,083
+Groundhog Day for us, because we're going
+to see more and more and more of this,
+
+290
+00:15:24,666 --> 00:15:30,250
+where agents get used to automate
+and simplify for the attacker,
+
+291
+00:15:30,291 --> 00:15:31,833
+the attack process.
+
+292
+00:15:31,833 --> 00:15:34,000
+And what are they going to steal?
+
+293
+00:15:34,000 --> 00:15:37,416
+Well, they're going to steal credentials,
+among other things.
+
+294
+00:15:37,416 --> 00:15:41,166
+But why would they steal credentials?
+And credentials being your user ID,
+
+295
+00:15:41,166 --> 00:15:45,416
+password combinations, API keys, tokens,
+this kind of stuff.
+
+296
+00:15:45,708 --> 00:15:47,041
+Database credentials.
+
+297
+00:15:47,041 --> 00:15:48,083
+Why would they want that?
+
+298
+00:15:48,083 --> 00:15:52,000
+Well, because once you've got the keys
+then you can do whatever you want.
+
+299
+00:15:52,083 --> 00:15:54,041
+And and that's what they'll do.
+
+300
+00:15:54,041 --> 00:15:57,708
+I love... well I hate, but it's interesting,
+
+301
+00:15:57,708 --> 00:16:01,500
+I guess I should say, that
+
+302
+00:16:01,791 --> 00:16:06,416
+agents maybe are getting smart enough
+to value and prioritize
+
+303
+00:16:06,583 --> 00:16:10,791
+all the ill-gotten booty 
+that they have acquired.
+
+304
+00:16:10,916 --> 00:16:13,791
+You know, that all these things
+that they've stolen,
+
+305
+00:16:13,791 --> 00:16:14,708
+they're
+
+306
+00:16:14,708 --> 00:16:17,583
+starting to realize, oh, yeah,
+some of the stuff's better than others.
+
+307
+00:16:17,583 --> 00:16:20,125
+And this is where we want to target.
+
+308
+00:16:20,125 --> 00:16:23,208
+And if a system is able to learn,
+
+309
+00:16:23,375 --> 00:16:27,041
+and that would be
+one of the characteristics of an AI system
+
+310
+00:16:27,041 --> 00:16:30,583
+is that it learns over time,
+then it should be able to do that.
+
+311
+00:16:30,583 --> 00:16:32,125
+It should start figuring out.
+
+312
+00:16:32,125 --> 00:16:34,583
+Oh yeah, I got these.
+But that didn't help very much.
+
+313
+00:16:34,583 --> 00:16:37,625
+But when I got one of these,
+that helped a lot and therefore
+
+314
+00:16:37,625 --> 00:16:41,541
+let me get more of those
+and less of other things.
+
+315
+00:16:41,541 --> 00:16:44,416
+So I do think we're going to continue
+to see that.
+
+316
+00:16:44,416 --> 00:16:47,500
+And the fact again, the pace of how
+
+317
+00:16:47,500 --> 00:16:51,000
+this stuff is happening,
+it's happening within minutes.
+
+318
+00:16:51,291 --> 00:16:53,916
+You know, what used to take months,
+
+319
+00:16:54,875 --> 00:16:55,708
+weeks,
+
+320
+00:16:55,708 --> 00:16:56,833
+days.
+
+321
+00:16:56,833 --> 00:16:58,500
+But it's not hours now,
+
+322
+00:16:58,500 --> 00:17:00,291
+it's minutes for some of these things.
+
+323
+00:17:00,291 --> 00:17:05,416
+You put a service online
+and the the it's ants to a picnic.
+
+324
+00:17:05,541 --> 00:17:09,583
+One finds it and then they all find it.
+
+325
+00:17:09,625 --> 00:17:12,166
+And then it's an ant picnic now,
+
+326
+00:17:12,166 --> 00:17:13,875
+not a human picnic anymore.
+
+327
+00:17:13,875 --> 00:17:17,583
+It's interesting considering
+the speed and the depth of this attack.
+
+328
+00:17:18,625 --> 00:17:22,166
+Researchers at CloudSEK
+who reported on the attack,
+
+329
+00:17:23,000 --> 00:17:26,208
+after gaining access to the attacker's
+own infrastructure
+
+330
+00:17:26,208 --> 00:17:31,291
+and mapping their activity,
+they found the logs and files.
+
+331
+00:17:31,500 --> 00:17:34,416
+A 1.9 million line exfiltration
+
+332
+00:17:34,416 --> 00:17:37,875
+log with 900,000 files, including,
+
+333
+00:17:38,208 --> 00:17:41,583
+like you're saying, Jeff, AWS access
+keys, Google Cloud
+
+334
+00:17:41,666 --> 00:17:47,541
+account keys and API keys, GitHub access
+tokens, the list goes on.
+
+335
+00:17:47,583 --> 00:17:49,000
+And this was done over the course
+
+336
+00:17:49,000 --> 00:17:53,208
+of, according to CloudSEK, about ten days.
+
+337
+00:17:53,458 --> 00:17:56,791
+So I'm in awe.
+
+338
+00:17:57,000 --> 00:17:57,250
+You know,
+
+339
+00:17:57,250 --> 00:18:01,083
+like you're saying, it's interesting
+that this was able to happen,
+
+340
+00:18:01,125 --> 00:18:05,250
+that so many organizations
+were able to be breached like this.
+
+341
+00:18:06,416 --> 00:18:07,041
+Dave, I'm
+
+342
+00:18:07,041 --> 00:18:11,166
+wondering what the aftermath of this
+looks like for these organizations.
+
+343
+00:18:11,166 --> 00:18:13,750
+You have compromised
+access keys and tokens.
+
+344
+00:18:13,750 --> 00:18:16,250
+Do you rotate these credentials?
+
+345
+00:18:16,250 --> 00:18:20,750
+Do you audit your AI usage
+to see if you were billed for the attack?
+
+346
+00:18:21,500 --> 00:18:24,875
+What does a company do
+after getting news
+
+347
+00:18:24,875 --> 00:18:25,583
+like this.
+
+348
+00:18:25,583 --> 00:18:28,583
+A week and a half, 400 orgs.
+
+349
+00:18:28,666 --> 00:18:31,541
+That suggests we're not terribly good at
+
+350
+00:18:31,541 --> 00:18:32,666
+the same compensating
+
+351
+00:18:32,666 --> 00:18:36,041
+controls and patching and reconfigure
+and things that are required,
+
+352
+00:18:36,750 --> 00:18:39,208
+and that it's a common thing.
+
+353
+00:18:39,208 --> 00:18:42,208
+400 seems to be a pretty good sample set.
+
+354
+00:18:42,375 --> 00:18:45,500
+I think the Jeff's point again around,
+
+355
+00:18:46,916 --> 00:18:50,500
+you know, it's an accelerant to 
+getting to actions on intent, right?
+
+356
+00:18:50,541 --> 00:18:51,375
+If you go back—
+
+357
+00:18:51,375 --> 00:18:53,791
+I'm probably dating myself
+by using something out of the kill chain.
+
+358
+00:18:53,791 --> 00:18:55,791
+It seems so cute now.
+
+359
+00:18:55,791 --> 00:18:58,291
+It's like everything's
+always at the end.
+
+360
+00:18:59,291 --> 00:19:00,666
+But, you know, they're there.
+
+361
+00:19:00,666 --> 00:19:02,833
+It's—
+
+362
+00:19:02,833 --> 00:19:03,500
+there's a
+
+363
+00:19:03,500 --> 00:19:05,708
+bigger purpose there.
+
+364
+00:19:05,708 --> 00:19:08,916
+Hackers can spend less time
+figuring out how to get in
+
+365
+00:19:09,041 --> 00:19:10,583
+and trying to figure out, well,
+
+366
+00:19:10,583 --> 00:19:12,583
+what do they want to do now
+that they're in.
+
+367
+00:19:12,583 --> 00:19:15,666
+And so then this cascade
+and the complexity
+
+368
+00:19:15,666 --> 00:19:18,833
+of the follow on actions
+are really interesting.
+
+369
+00:19:19,791 --> 00:19:22,500
+So how do we combat?
+
+370
+00:19:22,500 --> 00:19:25,250
+We're right back to fundamentals.
+
+371
+00:19:25,250 --> 00:19:28,083
+And I think it just kind of lends itself
+
+372
+00:19:28,083 --> 00:19:31,541
+to this concept that you've kind of got
+to solve it all at once.
+
+373
+00:19:31,875 --> 00:19:32,291
+Right?
+
+374
+00:19:32,291 --> 00:19:34,083
+Which isn't that difficult.
+
+375
+00:19:34,083 --> 00:19:36,375
+Thing is, we've been talking about,
+these aren't aliens.
+
+376
+00:19:36,375 --> 00:19:37,958
+It's our own infrastructure.
+
+377
+00:19:37,958 --> 00:19:38,333
+Right.
+
+378
+00:19:38,333 --> 00:19:41,958
+But, you know, there really hasn't
+been time in the past to go back and post
+
+379
+00:19:41,958 --> 00:19:45,625
+one of these things
+and just scour your entire enterprise.
+
+380
+00:19:45,875 --> 00:19:46,583
+Right.
+
+381
+00:19:46,583 --> 00:19:49,750
+That would have taken weeks of humans
+
+382
+00:19:49,750 --> 00:19:53,083
+to go do or massive teams
+if you wanted to shrink the timeline.
+
+383
+00:19:53,166 --> 00:19:54,541
+Well, we can do that now, right?
+
+384
+00:19:54,541 --> 00:20:00,291
+We also have AI. If we spin the 
+circle back around–
+
+385
+00:20:01,500 --> 00:20:04,583
+But I do think that
+your question more directly like
+
+386
+00:20:04,750 --> 00:20:08,416
+should we be looking at AI usage.
+
+387
+00:20:08,625 --> 00:20:10,750
+Yeah, of course you should.
+
+388
+00:20:10,750 --> 00:20:11,083
+Right.
+
+389
+00:20:11,083 --> 00:20:14,250
+Like that has to be a part
+of your infrastructure.
+
+390
+00:20:14,541 --> 00:20:15,708
+And, you know,
+
+391
+00:20:15,708 --> 00:20:18,000
+people used to look at their cloud bills
+and go, wait, wait, wait, wait.
+
+392
+00:20:18,000 --> 00:20:20,083
+I didn't spin up all these servers.
+
+393
+00:20:20,083 --> 00:20:23,083
+Well hold on, maybe I should put that
+in my governance system as well.
+
+394
+00:20:23,916 --> 00:20:27,208
+If AI isn't in yours,
+it really should be.
+
+395
+00:20:27,208 --> 00:20:32,208
+And as far past the attack an indicator
+
+396
+00:20:32,458 --> 00:20:37,875
+that my bill went up is, 
+it still should be there.
+
+397
+00:20:38,333 --> 00:20:39,958
+Like, oh, wait a minute,
+we missed something,
+
+398
+00:20:39,958 --> 00:20:41,625
+even if that's the final failsafe.
+
+399
+00:20:41,625 --> 00:20:45,708
+So yeah, I think this idea that
+
+400
+00:20:47,083 --> 00:20:48,083
+you know,
+
+401
+00:20:48,083 --> 00:20:51,625
+this is how they got in
+and I've fixed that.
+
+402
+00:20:52,041 --> 00:20:54,500
+That's not big enough anymore.
+
+403
+00:20:54,500 --> 00:20:54,833
+Right.
+
+404
+00:20:54,833 --> 00:20:58,458
+And so I don't care how you found it
+or what you got down to root cause.
+
+405
+00:20:58,625 --> 00:20:59,083
+Right.
+
+406
+00:20:59,083 --> 00:21:02,875
+The broader response and the 
+broader application of lessons
+
+407
+00:21:02,875 --> 00:21:06,583
+learned are going to set everyone up
+for a better response.
+
+408
+00:21:06,583 --> 00:21:10,125
+And, like I said, like in a week
+and a half, you've popped 400.
+
+409
+00:21:10,166 --> 00:21:13,291
+That goes straight back to
+it's not days, weeks.
+
+410
+00:21:13,458 --> 00:21:13,833
+Right.
+
+411
+00:21:13,833 --> 00:21:17,916
+That would have been an army of
+of people, hackers
+
+412
+00:21:17,958 --> 00:21:21,083
+to kind of get that across,
+or at least some
+
+413
+00:21:21,166 --> 00:21:25,375
+highly exposed vulnerabilities
+that are easy to get to.
+
+414
+00:21:25,416 --> 00:21:26,000
+So one
+
+415
+00:21:26,000 --> 00:21:30,000
+day, we're going to look back on the past
+and reflect and say, remember back
+
+416
+00:21:30,000 --> 00:21:33,000
+in the good old days when it took
+a week and a half to do all of this?
+
+417
+00:21:34,083 --> 00:21:35,208
+That's next
+
+418
+00:21:35,208 --> 00:21:36,500
+week, right?
+
+419
+00:21:36,500 --> 00:21:38,916
+Yeah, exactly.
+
+420
+00:21:38,916 --> 00:21:42,000
+And your point about fundamentals, look,
+
+421
+00:21:42,750 --> 00:21:46,208
+they probably– I don't know
+the details on this one, but probably
+
+422
+00:21:46,208 --> 00:21:50,291
+a lot of these credentials were hard-coded,
+and we know better.
+
+423
+00:21:50,625 --> 00:21:50,958
+Okay.
+
+424
+00:21:50,958 --> 00:21:55,000
+So I think everyone needs to go
+put a rubber band around their wrist.
+
+425
+00:21:55,166 --> 00:21:57,833
+And whenever you find a hard-coded
+credential,
+
+426
+00:21:57,833 --> 00:21:59,791
+you just need to pull back and let go.
+
+427
+00:21:59,791 --> 00:22:03,708
+And maybe if you get enough
+of that sort of negative reinforcement,
+
+428
+00:22:03,708 --> 00:22:05,208
+we'll start to learn.
+
+429
+00:22:05,208 --> 00:22:09,125
+We can't be hard-coding these things in.
+If they're hard-coded in,
+
+430
+00:22:09,125 --> 00:22:10,708
+somebody could eventually discover them.
+
+431
+00:22:10,708 --> 00:22:13,708
+Then if they get them, well,
+then they've got the keys to the kingdom.
+
+432
+00:22:13,708 --> 00:22:17,416
+So we have got to unlearn this
+
+433
+00:22:17,416 --> 00:22:21,791
+behavior that has become easy
+during the development process to do that.
+
+434
+00:22:21,833 --> 00:22:23,958
+And we have better solutions.
+
+435
+00:22:23,958 --> 00:22:26,958
+We have tools that can,
+
+436
+00:22:27,125 --> 00:22:31,208
+vaults that can store credentials,
+and then we can pull them out
+
+437
+00:22:31,208 --> 00:22:33,458
+when we need them,
+as opposed to just hard-coding them
+
+438
+00:22:33,458 --> 00:22:36,500
+and leaving them out there for,
+who knows, to see.
+
+439
+00:22:36,500 --> 00:22:39,708
+So like some sort of zero
+trust environment or something like that.
+
+440
+00:22:40,250 --> 00:22:41,708
+Something like that. Yeah.
+
+441
+00:22:41,708 --> 00:22:43,750
+You should probably copyright that term.
+
+442
+00:22:44,833 --> 00:22:45,583
+Something like that.
+
+443
+00:22:45,583 --> 00:22:48,458
+Yeah. Nobody's ever heard of that, though.
+
+444
+00:22:48,458 --> 00:22:51,458
+You might make some money off
+of that one, Dave.
+
+445
+00:22:54,916 --> 00:22:57,750
+I think we can move on to our final story,
+
+446
+00:22:57,750 --> 00:23:01,833
+this one more holiday oriented than the
+than the last two.
+
+447
+00:23:01,833 --> 00:23:02,833
+Unfortunately,
+
+448
+00:23:02,833 --> 00:23:05,833
+it's about retailers
+
+449
+00:23:05,875 --> 00:23:08,458
+getting the squeeze, like everyone else,
+
+450
+00:23:08,458 --> 00:23:11,458
+via AI cyberattacks
+ahead of the holiday season.
+
+451
+00:23:11,708 --> 00:23:15,375
+Unfortunately,
+many of these retailers are uninsured.
+
+452
+00:23:16,208 --> 00:23:21,000
+Unlike other industries,
+the small to medium sized retail
+
+453
+00:23:21,000 --> 00:23:24,333
+industry, only 43%, have cyber
+
+454
+00:23:24,333 --> 00:23:28,208
+insurance, compared
+to 81% of financial services companies
+
+455
+00:23:28,208 --> 00:23:31,208
+and 71% of technology
+
+456
+00:23:31,500 --> 00:23:34,291
+companies, according to insurer CFC.
+
+457
+00:23:34,291 --> 00:23:37,916
+This comes from a Reuters report
+detailing the threat of ransomware
+
+458
+00:23:37,916 --> 00:23:41,375
+and the lack of preparedness
+in the retail industry.
+
+459
+00:23:42,000 --> 00:23:44,041
+I'm wondering,
+
+460
+00:23:44,041 --> 00:23:46,250
+in this report, it says that retailers
+
+461
+00:23:46,250 --> 00:23:49,500
+don't don't spend money
+on cyber insurance.
+
+462
+00:23:49,500 --> 00:23:53,541
+As a holiday approaches, they spend money
+on things like testing and resilience.
+
+463
+00:23:53,625 --> 00:23:56,958
+That sounds like a good idea 
+from my perspective.
+
+464
+00:23:57,000 --> 00:23:58,541
+Jeff, I'm wondering if there is
+
+465
+00:23:58,541 --> 00:24:02,708
+maybe something missing
+when you focus on testing and resilience
+
+466
+00:24:02,708 --> 00:24:06,541
+and don't cover your bases
+when it comes to cyber insurance.
+
+467
+00:24:06,708 --> 00:24:08,708
+Yeah, nobody likes to pay for insurance.
+
+468
+00:24:08,708 --> 00:24:11,000
+I mean, I just don't know
+anybody that does.
+
+469
+00:24:11,000 --> 00:24:13,875
+We do it because we have to,
+not because we want to.
+
+470
+00:24:13,875 --> 00:24:18,250
+If your industry doesn't require you
+to have cyber insurance,
+
+471
+00:24:18,250 --> 00:24:21,250
+and a lot of people
+will probably just save on the premiums.
+
+472
+00:24:21,833 --> 00:24:25,916
+I'll tell you, I think there's also
+some concerns for even those that have it.
+
+473
+00:24:26,458 --> 00:24:29,500
+I was at DEFCON
+this past summer presenting,
+
+474
+00:24:29,500 --> 00:24:34,625
+and they had a run every morning there,
+the DEFCON run, and I ended up going out
+
+475
+00:24:34,958 --> 00:24:36,333
+like a bunch of other crazy people
+
+476
+00:24:36,333 --> 00:24:39,583
+and running in the the Las Vegas
+desert heat in
+
+477
+00:24:39,625 --> 00:24:43,083
+late August. But I ended up
+paired up with a guy who happens to work
+
+478
+00:24:43,083 --> 00:24:47,125
+for a cybersecurity insurance company
+and had a great conversation
+
+479
+00:24:47,125 --> 00:24:50,375
+as we were trying
+to catch our breath about,
+
+480
+00:24:51,125 --> 00:24:54,583
+you know, I was asking him,
+so how do you vet these companies?
+
+481
+00:24:54,583 --> 00:24:55,916
+How do you make sure that you're not
+
+482
+00:24:55,916 --> 00:25:00,125
+having to pay out all the time,
+that they've done their due diligence?
+
+483
+00:25:00,333 --> 00:25:04,333
+Because if they haven't, well,
+then you could go under.
+
+484
+00:25:04,333 --> 00:25:08,291
+And he said, well, you know,
+not everybody's doing a lot of that.
+
+485
+00:25:09,000 --> 00:25:10,875
+And that concerns me.
+
+486
+00:25:10,875 --> 00:25:14,583
+If there ends up being a tidal wave
+
+487
+00:25:14,875 --> 00:25:18,916
+of attacks that are successful, 
+it's sort of like
+
+488
+00:25:18,958 --> 00:25:20,541
+if a hurricane blows through
+
+489
+00:25:20,541 --> 00:25:24,666
+and everybody had insurance,
+but they all had poorly built houses,
+
+490
+00:25:24,875 --> 00:25:27,875
+then all of a sudden the insurance company
+can't cover the losses.
+
+491
+00:25:27,875 --> 00:25:32,250
+And so cyber insurance is an area that
+
+492
+00:25:32,916 --> 00:25:36,416
+I think we all need to pay
+a lot more attention to.
+
+493
+00:25:36,458 --> 00:25:37,375
+It's not just that, okay,
+
+494
+00:25:37,375 --> 00:25:40,458
+I paid my premium,
+
+495
+00:25:40,458 --> 00:25:41,416
+so therefore I'm covered.
+
+496
+00:25:41,416 --> 00:25:45,416
+Well, not if the company's out of business
+because they can't cover the cost of
+
+497
+00:25:45,458 --> 00:25:48,041
+claims now. I hope they all get it right.
+
+498
+00:25:48,041 --> 00:25:49,666
+But I'm just telling you,
+
+499
+00:25:49,666 --> 00:25:53,125
+look, as a security person,
+we're here to worry about everything.
+
+500
+00:25:53,208 --> 00:25:56,291
+So yeah, that's just one more thing
+that we can worry about.
+
+501
+00:25:56,291 --> 00:26:01,291
+But but looking at this, as you know,
+'tis the season apparently for ransomware.
+
+502
+00:26:01,541 --> 00:26:04,625
+And ransomware continues to rise.
+
+503
+00:26:04,625 --> 00:26:08,833
+And that's also more
+than a little disappointing
+
+504
+00:26:08,833 --> 00:26:10,875
+because ransomware
+has been around for a long time.
+
+505
+00:26:10,875 --> 00:26:14,375
+And yet here we're still seeing it hit
+record levels
+
+506
+00:26:14,500 --> 00:26:18,708
+and we know how to defeat
+a lot of these ransomware attacks.
+
+507
+00:26:19,583 --> 00:26:22,500
+You know, there's basically
+two main types of ransomware attacks.
+
+508
+00:26:22,500 --> 00:26:23,708
+There's the one where
+
+509
+00:26:23,708 --> 00:26:27,291
+the guy says, I've got your data
+and I'm not going to give it back.
+
+510
+00:26:27,375 --> 00:26:28,000
+And the other
+
+511
+00:26:28,000 --> 00:26:32,208
+where they say, I've got your data
+and I'm about to give it to everyone else.
+
+512
+00:26:32,625 --> 00:26:35,500
+Well, if you have all of your data
+
+513
+00:26:35,500 --> 00:26:40,666
+backed up in good, immutable backups,
+well then you say to the first guy,
+
+514
+00:26:40,916 --> 00:26:45,291
+you know, go ahead, I've got my data
+too and I'm going to restore. Get lost.
+
+515
+00:26:45,833 --> 00:26:49,041
+If it's the other
+where the the attacker is saying,
+
+516
+00:26:49,041 --> 00:26:50,500
+I'm about to give it to everyone else.
+
+517
+00:26:50,500 --> 00:26:53,416
+Well, then you just want to say, 
+you know what?
+
+518
+00:26:53,416 --> 00:26:55,708
+Enjoy your encrypted copy of my data.
+
+519
+00:26:55,708 --> 00:26:58,666
+You can't read it, okay,
+because I encrypted it.
+
+520
+00:26:58,666 --> 00:27:03,083
+Because I used multi-factor authentication
+to limit your access to it
+
+521
+00:27:03,083 --> 00:27:03,833
+in the first place.
+
+522
+00:27:03,833 --> 00:27:06,833
+Again, back to the fundamentals
+Dave was talking about.
+
+523
+00:27:06,875 --> 00:27:09,083
+We know how to do this kind of stuff.
+
+524
+00:27:09,083 --> 00:27:11,958
+You touched on being ready for an attack,
+
+525
+00:27:11,958 --> 00:27:15,833
+having your data secured
+and backed up, having it encrypted.
+
+526
+00:27:15,958 --> 00:27:20,625
+I'm wondering, Dave, when it comes to
+cyber insurance, how can a company
+
+527
+00:27:20,625 --> 00:27:25,666
+prepare to adopt, or purchase
+a cyber insurance policy?
+
+528
+00:27:25,708 --> 00:27:27,833
+What things do they need to consider?
+
+529
+00:27:27,833 --> 00:27:29,041
+What
+
+530
+00:27:29,041 --> 00:27:30,916
+obstacles would be in the way
+
+531
+00:27:30,916 --> 00:27:33,625
+from you making that phone call
+and saying, hey, sign us up?
+
+532
+00:27:33,625 --> 00:27:36,583
+The cyber insurance
+industry is going to do what
+
+533
+00:27:36,583 --> 00:27:39,875
+they do in other industries
+when they go to do insurance.
+
+534
+00:27:39,875 --> 00:27:40,708
+So there's
+
+535
+00:27:42,166 --> 00:27:43,750
+particular things:
+
+536
+00:27:43,750 --> 00:27:47,041
+No smoking, lower policy. 
+You two run,
+
+537
+00:27:47,083 --> 00:27:47,375
+right.
+
+538
+00:27:47,375 --> 00:27:49,708
+So you clearly have 
+better premiums than I do.
+
+539
+00:27:49,708 --> 00:27:51,875
+So, yeah.
+
+540
+00:27:51,875 --> 00:27:56,250
+Well the pizzas might be– 
+I'm not going to balance my lack of activity.
+
+541
+00:27:56,500 --> 00:27:58,000
+But,
+
+542
+00:27:58,000 --> 00:28:01,250
+I mean, they're going to take 
+that similar approach.
+
+543
+00:28:01,375 --> 00:28:05,625
+So the question is really
+well what is that going to do?
+
+544
+00:28:05,625 --> 00:28:08,916
+I think what it'll do
+is it'll drive a mindset change.
+
+545
+00:28:09,291 --> 00:28:09,583
+Right.
+
+546
+00:28:09,583 --> 00:28:13,916
+So if I'm a CSO or a CIO,
+let's go CIO, right,
+
+547
+00:28:13,958 --> 00:28:16,958
+in one of these smaller mid
+the smaller retailers,
+
+548
+00:28:17,083 --> 00:28:19,500
+and it's crunch time.
+
+549
+00:28:19,500 --> 00:28:21,291
+This is my big time of the year.
+
+550
+00:28:21,291 --> 00:28:24,000
+I've frozen all of my systems
+because
+
+551
+00:28:24,000 --> 00:28:26,791
+I know that might cause a disruption.
+
+552
+00:28:27,833 --> 00:28:30,833
+Well, security can cause a disruption.
+
+553
+00:28:31,083 --> 00:28:33,500
+If our first two articles
+
+554
+00:28:33,500 --> 00:28:36,500
+and discussions weren't 
+illustrative enough,
+
+555
+00:28:36,708 --> 00:28:40,625
+see any previous Security 
+Intelligence podcast.
+
+556
+00:28:42,333 --> 00:28:44,750
+So we have to stop thinking that it's
+
+557
+00:28:44,750 --> 00:28:47,750
+availability or security.
+
+558
+00:28:47,958 --> 00:28:50,958
+That's a false comparison.
+
+559
+00:28:51,041 --> 00:28:53,583
+Security is availability.
+
+560
+00:28:53,583 --> 00:28:54,833
+It's a part of it. Right.
+
+561
+00:28:54,833 --> 00:28:56,125
+And then, you know,
+
+562
+00:28:56,125 --> 00:29:00,458
+we've already spent most of today's
+session on fundamentals.
+
+563
+00:29:00,500 --> 00:29:00,708
+Right.
+
+564
+00:29:00,708 --> 00:29:01,750
+So,
+
+565
+00:29:01,750 --> 00:29:04,750
+it's not just the CISO problem.
+
+566
+00:29:05,125 --> 00:29:07,333
+Some of these smaller groups
+won't even have a CISO.
+
+567
+00:29:07,333 --> 00:29:09,208
+They'll have someone
+who's like Sally in the corner.
+
+568
+00:29:09,208 --> 00:29:12,208
+She's our security person now.
+
+569
+00:29:12,291 --> 00:29:14,500
+Well, Sally's
+getting a seat at the big table then.
+
+570
+00:29:14,500 --> 00:29:14,875
+Right.
+
+571
+00:29:14,875 --> 00:29:18,625
+So I think it's a mindset shift
+and will be driven by
+
+572
+00:29:19,541 --> 00:29:24,375
+premium costs,
+if not adoption of insurance altogether.
+
+573
+00:29:24,416 --> 00:29:25,250
+Does this
+
+574
+00:29:27,125 --> 00:29:28,375
+AI, the AI
+
+575
+00:29:28,375 --> 00:29:33,666
+agent attacker revolution, does it change
+how insurance companies
+
+576
+00:29:33,666 --> 00:29:38,416
+are considering who or what to insure
+and for how much?
+
+577
+00:29:38,416 --> 00:29:40,916
+Or are there more
+
+578
+00:29:40,916 --> 00:29:43,708
+stringent requirements
+that companies have to go through in
+
+579
+00:29:43,708 --> 00:29:46,833
+order to benefit
+from that insurance plan?
+
+580
+00:29:46,875 --> 00:29:49,375
+I would think it would just cause them
+to tighten up,
+
+581
+00:29:49,375 --> 00:29:51,750
+in other words, like perform
+the due diligence,
+
+582
+00:29:51,750 --> 00:29:55,000
+make sure you've got the hygiene,
+make sure you've done all those things
+
+583
+00:29:55,000 --> 00:29:59,166
+that we might have just said.
+Yeah, we'll wink, wink, nod, nod.
+
+584
+00:29:59,208 --> 00:30:01,958
+Yeah, I'm sure you've done all this.
+You keep your systems patched. Right?
+
+585
+00:30:01,958 --> 00:30:02,333
+Okay.
+
+586
+00:30:02,333 --> 00:30:03,708
+We'll checklist that.
+
+587
+00:30:03,708 --> 00:30:06,541
+And now that's not an option.
+
+588
+00:30:06,541 --> 00:30:11,333
+You know, the idea that we talk
+about disruptions and that disruptions
+
+589
+00:30:11,333 --> 00:30:16,416
+can happen obviously from a bad software
+patch. So that's a disruption.
+
+590
+00:30:16,416 --> 00:30:19,500
+And a lot of times
+companies will say, we can't afford to
+
+591
+00:30:19,583 --> 00:30:22,583
+to patch systems right now
+because that could be disruptive.
+
+592
+00:30:22,625 --> 00:30:25,125
+Well, the reality is you can't afford not to
+
+593
+00:30:25,125 --> 00:30:28,083
+because the alternative
+is also disruptive.
+
+594
+00:30:28,083 --> 00:30:33,500
+So in general, I would say
+the calculus has changed on this,
+
+595
+00:30:33,708 --> 00:30:38,500
+where the likelihood that you got
+a patch that breaks
+
+596
+00:30:38,500 --> 00:30:41,666
+your system is lower than that
+
+597
+00:30:41,666 --> 00:30:44,666
+you didn't apply a patch
+and now you're vulnerable.
+
+598
+00:30:44,875 --> 00:30:46,083
+So, you know,
+
+599
+00:30:46,083 --> 00:30:49,541
+I mean, you're picking your poison, but
+it's a question of which is more likely.
+
+600
+00:30:49,541 --> 00:30:53,083
+And I think the more likely case is
+whether the vendor told you or not,
+
+601
+00:30:53,125 --> 00:30:54,958
+when they put out all these patches,
+
+602
+00:30:54,958 --> 00:30:57,125
+there was probably
+some security stuff in there.
+
+603
+00:30:57,125 --> 00:30:59,500
+They might not have advertised it,
+but it was in there.
+
+604
+00:30:59,500 --> 00:31:02,416
+And if you didn't apply it,
+you're vulnerable.
+
+605
+00:31:02,416 --> 00:31:07,958
+And so I think the window of time
+that we have between
+
+606
+00:31:08,250 --> 00:31:11,666
+when a patch becomes available
+and when we can afford
+
+607
+00:31:11,666 --> 00:31:14,958
+to apply it,
+that's essentially collapsed to zero.
+
+608
+00:31:15,166 --> 00:31:17,291
+So it's got to be done.
+
+609
+00:31:17,291 --> 00:31:20,291
+And by the way, that's one of 
+the things that ransomware
+
+610
+00:31:20,291 --> 00:31:23,291
+is very often exploiting,
+
+611
+00:31:23,416 --> 00:31:25,125
+it's a vulnerability.
+
+612
+00:31:25,125 --> 00:31:26,833
+And if you had your system patched,
+
+613
+00:31:26,833 --> 00:31:30,333
+you wouldn't have even 
+needed to rely on your backups.
+
+614
+00:31:30,375 --> 00:31:34,541
+So there's a lot of these fundamental
+things that we can be doing,
+
+615
+00:31:34,625 --> 00:31:37,625
+and we keep getting exposed and reminded
+
+616
+00:31:37,666 --> 00:31:41,625
+that not everybody's doing them and
+not everybody's doing them all that well.
+
+617
+00:31:41,833 --> 00:31:44,958
+And it's not for lack of trying, I think.
+
+618
+00:31:45,041 --> 00:31:48,750
+But maybe this is a role for agents
+to help us as well,
+
+619
+00:31:49,041 --> 00:31:53,125
+where they can go off
+and do a better job of
+
+620
+00:31:53,125 --> 00:31:56,708
+looking and seeing where are all the patches,
+and are all the systems patched,
+
+621
+00:31:56,791 --> 00:32:00,500
+and constantly be polling all of that,
+and let us know when,
+
+622
+00:32:00,750 --> 00:32:03,291
+oh, you miss this server
+over here in the corner.
+
+623
+00:32:03,291 --> 00:32:05,083
+And okay, now let's go
+
+624
+00:32:05,083 --> 00:32:06,208
+do something about that.
+
+625
+00:32:06,208 --> 00:32:09,125
+So that's another area where 
+we could use AI as a force
+
+626
+00:32:09,125 --> 00:32:12,541
+multiplier for the good guys.
+
+627
+00:32:12,583 --> 00:32:15,083
+Just to bring the the insurance
+angle back in,
+
+628
+00:32:15,083 --> 00:32:16,208
+right,
+
+629
+00:32:16,208 --> 00:32:18,625
+they're allowed to use AI as well.
+
+630
+00:32:18,625 --> 00:32:23,875
+So self-evaluation or cursory audits
+and those sorts of things,
+
+631
+00:32:23,916 --> 00:32:25,333
+I think they're
+going to get much, much more
+
+632
+00:32:26,791 --> 00:32:28,916
+automated and in depth.
+
+633
+00:32:28,916 --> 00:32:29,208
+Right.
+
+634
+00:32:29,208 --> 00:32:32,833
+So we're discussing like,
+oh, we're good there or wink wink.
+
+635
+00:32:32,958 --> 00:32:34,833
+You know,
+
+636
+00:32:34,833 --> 00:32:36,583
+this is about risk, right?
+
+637
+00:32:36,583 --> 00:32:39,916
+So first you're trying to buy 
+insurance to mitigate your risk.
+
+638
+00:32:39,916 --> 00:32:43,708
+But that insurance underwriter,
+they understand
+
+639
+00:32:43,708 --> 00:32:44,958
+the risks of their own business.
+
+640
+00:32:44,958 --> 00:32:47,125
+So they're going to continue
+to ratchet up
+
+641
+00:32:47,125 --> 00:32:50,125
+what does it take to
+to hit these premiums,
+
+642
+00:32:50,375 --> 00:32:52,791
+the high end, the low end of it.
+
+643
+00:32:52,791 --> 00:32:55,625
+Pizza, running, whatever it takes.
+
+644
+00:32:55,625 --> 00:32:58,000
+Well pizza running,
+that's what I want to do.
+
+645
+00:32:58,000 --> 00:32:59,916
+It's like the beer run, but with pizza.
+
+646
+00:32:59,916 --> 00:33:02,000
+Sounds good to me. I don't know what
+you guys are talking about.
+
+647
+00:33:02,000 --> 00:33:05,750
+I want to say thank you very much
+to our panelists, Dave and Jeff.
+
+648
+00:33:05,750 --> 00:33:09,375
+Now we're going to talk about quantum
+cryptography with J.R. Rao.
+
+649
+00:33:13,666 --> 00:33:14,333
+Today we've
+
+650
+00:33:14,333 --> 00:33:18,083
+got J.R., IBM Fellow
+and CTO of Security Research
+
+651
+00:33:18,083 --> 00:33:21,083
+joining us today to talk quantum
+cryptography.
+
+652
+00:33:21,083 --> 00:33:22,708
+Thank you very much for joining me, sir.
+
+653
+00:33:22,708 --> 00:33:28,625
+I think before we get in, I'd love to
+sort of level set and give a sort of
+
+654
+00:33:28,666 --> 00:33:32,333
+general overview of the topic of quantum
+cryptography,
+
+655
+00:33:32,333 --> 00:33:35,333
+especially in 2026.
+
+656
+00:33:35,500 --> 00:33:39,000
+What should the listener know
+about the field right now?
+
+657
+00:33:39,000 --> 00:33:42,291
+What is the most pressing issue
+of the moment to you?
+
+658
+00:33:42,458 --> 00:33:43,208
+You know, we've known
+
+659
+00:33:43,208 --> 00:33:46,291
+for quite some time
+that quantum computing poses
+
+660
+00:33:46,291 --> 00:33:49,875
+a fundamental threat to the cryptography
+that protects the internet.
+
+661
+00:33:50,208 --> 00:33:55,125
+That's why IBM and the industry
+have been working together
+
+662
+00:33:55,125 --> 00:33:58,125
+with the government
+on post-quantum cryptography for years.
+
+663
+00:33:58,666 --> 00:34:01,666
+What has changed now is that AI,
+
+664
+00:34:01,875 --> 00:34:05,708
+or AI, is now demonstrating an ability
+to discover
+
+665
+00:34:05,708 --> 00:34:09,916
+cryptographic weaknesses at a pace
+and scale that we haven't seen before.
+
+666
+00:34:11,166 --> 00:34:12,583
+The recent announcements that
+
+667
+00:34:12,583 --> 00:34:17,291
+we've seen over the last ten days
+or so from OpenAI, Anthropic
+
+668
+00:34:17,291 --> 00:34:21,333
+and also the National Security Agency
+should serve as a wake up call.
+
+669
+00:34:21,750 --> 00:34:26,750
+We do need to accelerate crypto
+modernization, aspire for what we call
+
+670
+00:34:26,750 --> 00:34:31,750
+crypto resiliency, and we need to do it
+now, not when quantum computers arrive.
+
+671
+00:34:31,791 --> 00:34:34,791
+And I would love to maybe get a
+
+672
+00:34:34,791 --> 00:34:38,041
+definition of post-quantum cryptography
+
+673
+00:34:38,041 --> 00:34:42,791
+and what it means for a business to be
+quantum-safe.
+
+674
+00:34:42,916 --> 00:34:45,583
+Cryptography is fundamental
+to almost everything
+
+675
+00:34:45,583 --> 00:34:47,291
+that we are doing on the internet, right?
+
+676
+00:34:47,291 --> 00:34:49,125
+It protects our communications.
+
+677
+00:34:49,125 --> 00:34:52,125
+It protects our financial transactions,
+our identities,
+
+678
+00:34:52,333 --> 00:34:55,458
+software updates, and
+sensitive transactions.
+
+679
+00:34:55,916 --> 00:35:01,083
+But much of today's cryptography
+relies on an area called public-key
+
+680
+00:35:01,083 --> 00:35:05,333
+cryptography, which relies on 
+mathematical problems
+
+681
+00:35:05,333 --> 00:35:08,333
+that are extremely difficult
+to solve using
+
+682
+00:35:08,333 --> 00:35:12,416
+what we call conventional
+or classical computers.
+
+683
+00:35:12,666 --> 00:35:15,666
+So there's a scheme, for example, called
+RSA that relies
+
+684
+00:35:15,666 --> 00:35:19,208
+on the hardness of the problem 
+of integer factorization.
+
+685
+00:35:19,500 --> 00:35:22,500
+While there is another field called
+elliptic curve cryptography
+
+686
+00:35:22,625 --> 00:35:27,250
+that relies on the hardness of a problem
+called discrete log.
+
+687
+00:35:27,833 --> 00:35:31,458
+So now the problem
+is that a sufficiently powerful
+
+688
+00:35:31,458 --> 00:35:35,416
+fault-tolerant computer running
+a special algorithm called Shor's
+
+689
+00:35:35,416 --> 00:35:39,166
+algorithm can solve
+both these problems efficiently
+
+690
+00:35:39,291 --> 00:35:43,000
+and do something
+that classical computers could not.
+
+691
+00:35:43,250 --> 00:35:46,166
+Now, that could undermine
+the security assumptions underlying
+
+692
+00:35:46,166 --> 00:35:49,166
+much of today's public-key infrastructure.
+
+693
+00:35:49,500 --> 00:35:53,166
+So post-quantum cryptography is sort
+of this new generation of crypto
+
+694
+00:35:53,166 --> 00:35:56,375
+algorithms that are designed to withstand attacks
+
+695
+00:35:56,708 --> 00:36:01,333
+from not just classical computers,
+but quantum computers as well.
+
+696
+00:36:01,750 --> 00:36:05,166
+But more importantly,
+these algorithms, the post-quantum
+
+697
+00:36:05,166 --> 00:36:08,666
+crypto algorithms, 
+run on conventional computers.
+
+698
+00:36:08,666 --> 00:36:10,583
+We don't need quantum computers
+
+699
+00:36:10,583 --> 00:36:14,208
+to deploy what we call quantum
+resistant cryptography.
+
+700
+00:36:14,708 --> 00:36:18,625
+Now, the National Institute of Standards
+has been running a project
+
+701
+00:36:18,625 --> 00:36:22,250
+called the Post-Quantum Crypto Project
+for over a decade now,
+
+702
+00:36:22,541 --> 00:36:25,083
+and they've been leading
+a standardization effort.
+
+703
+00:36:25,083 --> 00:36:26,750
+And they finalized standards.
+
+704
+00:36:26,750 --> 00:36:28,416
+And there are three of them.
+
+705
+00:36:28,416 --> 00:36:30,708
+The first called ML-KEM for key,
+
+706
+00:36:31,750 --> 00:36:34,750
+the second
+called ML-DSA for digital signatures,
+
+707
+00:36:34,833 --> 00:36:40,041
+and the third called SL-DSA, which is a
+hash-based digital signature scheme.
+
+708
+00:36:40,750 --> 00:36:45,000
+So when we say
+an organization is quantum-safe,
+
+709
+00:36:45,416 --> 00:36:49,166
+we mean that its cryptographic
+infrastructure has been migrated
+
+710
+00:36:49,333 --> 00:36:54,166
+to algorithms and protocols
+that we believe can withstand attacks
+
+711
+00:36:54,416 --> 00:36:57,666
+from both classical and quantum computers.
+
+712
+00:36:58,166 --> 00:37:00,750
+And so the important point here
+
+713
+00:37:00,750 --> 00:37:04,958
+is that quantum safety is 
+an enterprise transformation.
+
+714
+00:37:05,208 --> 00:37:07,666
+It's not simply a cryptographic patch.
+
+715
+00:37:07,666 --> 00:37:12,333
+When it comes to the NSA's call
+for post-quantum cryptography migration,
+
+716
+00:37:12,333 --> 00:37:15,333
+was there anything that stood out to you
+
+717
+00:37:16,041 --> 00:37:17,875
+in terms of
+
+718
+00:37:17,875 --> 00:37:21,416
+urgency, in terms of timeline?
+
+719
+00:37:21,500 --> 00:37:26,250
+Are we meeting that same sort of 2030
+timeline when it comes
+
+720
+00:37:26,250 --> 00:37:30,208
+to preparing ourselves and making our
+businesses quantum-safe?
+
+721
+00:37:30,250 --> 00:37:32,750
+Let me kind of break this down
+into two parts.
+
+722
+00:37:32,750 --> 00:37:35,500
+So what stood out to me about the news
+
+723
+00:37:35,500 --> 00:37:39,625
+was the changing relationship
+between AI and cryptanalysis.
+
+724
+00:37:40,333 --> 00:37:43,750
+So for many decades now,
+when we talk about
+
+725
+00:37:44,375 --> 00:37:48,500
+security of cryptographic schemes,
+and they relied on the assumption
+
+726
+00:37:48,500 --> 00:37:52,208
+of certain hard problems,
+as I just mentioned,
+
+727
+00:37:52,750 --> 00:37:56,125
+and we in parallel developed
+
+728
+00:37:56,125 --> 00:38:00,333
+many sophisticated techniques
+to analyze these algorithms.
+
+729
+00:38:00,500 --> 00:38:04,083
+And the process actually required deep
+mathematical expertise
+
+730
+00:38:04,250 --> 00:38:07,250
+and significant human effort.
+
+731
+00:38:07,666 --> 00:38:11,416
+Now AI is beginning
+to change that equation.
+
+732
+00:38:11,666 --> 00:38:16,916
+So AI can help researchers explore
+some of these mathematical structures,
+
+733
+00:38:17,250 --> 00:38:20,750
+identify some weaknesses,
+and even automate some parts
+
+734
+00:38:20,750 --> 00:38:25,166
+of the cryptanalysis and help reason
+about complex implementations.
+
+735
+00:38:25,875 --> 00:38:29,708
+So what this means
+
+736
+00:38:29,708 --> 00:38:33,375
+is not that the foundations of the internet
+have collapsed. Far from that.
+
+737
+00:38:33,375 --> 00:38:36,333
+So we really need to be sort of precise
+about that.
+
+738
+00:38:36,333 --> 00:38:41,041
+So what has been reported
+is that AI
+
+739
+00:38:41,458 --> 00:38:44,041
+has found or discovered
+
+740
+00:38:44,041 --> 00:38:47,041
+weaknesses in some algorithms,
+
+741
+00:38:47,041 --> 00:38:50,833
+and that has two implications for us
+as we go forward.
+
+742
+00:38:51,000 --> 00:38:56,208
+First, we need to be able to strengthen
+our existing crypto infrastructure
+
+743
+00:38:56,500 --> 00:38:59,916
+against classical attacks
+independent of quantum.
+
+744
+00:39:00,208 --> 00:39:04,958
+So this is, you know, the time
+at which quantum arrives.
+
+745
+00:39:05,791 --> 00:39:08,791
+In addition to that,
+we need to worry about
+
+746
+00:39:09,083 --> 00:39:12,083
+AI discovering these weaknesses.
+
+747
+00:39:12,083 --> 00:39:15,291
+The second part is that there
+is this urgency
+
+748
+00:39:15,291 --> 00:39:18,833
+that we've been talking about to migrate
+to post-quantum cryptography.
+
+749
+00:39:19,250 --> 00:39:22,333
+Now, we cannot assume that the timeline
+
+750
+00:39:22,333 --> 00:39:25,666
+for discovering new attacks
+will remain what it was historically.
+
+751
+00:39:26,333 --> 00:39:31,666
+So this is a reason to accelerate
+what we call crypto modernization
+
+752
+00:39:32,125 --> 00:39:36,458
+and move to it very quickly.
+
+753
+00:39:37,666 --> 00:39:41,500
+The second part of your answer
+asked about,
+
+754
+00:39:41,875 --> 00:39:44,583
+you know, what is the timeline,
+has the timeline moved?
+
+755
+00:39:44,583 --> 00:39:45,541
+Right.
+
+756
+00:39:45,541 --> 00:39:49,500
+So where I would point you to
+is a couple of different things.
+
+757
+00:39:50,500 --> 00:39:53,666
+First, I think the 
+National Security Agency had
+
+758
+00:39:54,666 --> 00:39:57,708
+a cybersecurity advisory
+that they put out on December 2nd,
+
+759
+00:39:57,958 --> 00:40:02,500
+and they actually used 
+the headline itself.
+
+760
+00:40:02,750 --> 00:40:05,750
+They say,
+
+761
+00:40:07,500 --> 00:40:08,791
+NSA advises
+
+762
+00:40:08,791 --> 00:40:12,791
+immediate (underscore
+the word immediate) transition
+
+763
+00:40:12,916 --> 00:40:17,583
+to post-quantum cryptography
+to protect national security systems.
+
+764
+00:40:17,625 --> 00:40:20,750
+So there are two parts to this.
+There's an immediate transition
+
+765
+00:40:20,750 --> 00:40:23,416
+and there's a national security systems
+transition.
+
+766
+00:40:23,416 --> 00:40:26,750
+And they have some very good guidance
+that they have provided there.
+
+767
+00:40:27,583 --> 00:40:30,583
+Along with this, there is
+
+768
+00:40:31,000 --> 00:40:36,041
+the advice that both the 
+frontier model companies,
+
+769
+00:40:36,041 --> 00:40:41,291
+OpenAI and Anthropic, put out saying that
+they would be migrating their systems
+
+770
+00:40:41,500 --> 00:40:44,333
+to post-quantum cryptography
+
+771
+00:40:44,333 --> 00:40:47,208
+in the first half of 2027.
+
+772
+00:40:47,208 --> 00:40:50,000
+So this is what has been
+
+773
+00:40:51,458 --> 00:40:53,208
+communicated publicly
+
+774
+00:40:53,208 --> 00:40:56,458
+both by the frontier model companies
+as well as NSA.
+
+775
+00:40:56,708 --> 00:40:59,708
+And I think the NSA is also
+
+776
+00:41:00,708 --> 00:41:02,416
+reiterating that
+
+777
+00:41:02,416 --> 00:41:05,416
+it's CNSA 2.0 policies,
+
+778
+00:41:06,000 --> 00:41:09,250
+which they had put out earlier,
+much earlier, actually,
+
+779
+00:41:09,250 --> 00:41:13,208
+and that were also underscored
+by the presidential executive order
+
+780
+00:41:13,375 --> 00:41:16,500
+that we need to transition to post-quantum
+cryptography.
+
+781
+00:41:16,833 --> 00:41:19,833
+So, I think
+
+782
+00:41:19,875 --> 00:41:23,125
+the urgency is about trying
+
+783
+00:41:23,166 --> 00:41:28,458
+to get crypto modernization underway
+and completed as soon as possible.
+
+784
+00:41:28,541 --> 00:41:34,375
+It seems like that is not an easy task
+for any enterprise to sort of undertake,
+
+785
+00:41:34,708 --> 00:41:37,708
+especially with the NSA
+calling for an accelerated timeline.
+
+786
+00:41:38,708 --> 00:41:41,708
+How does an organization go about
+
+787
+00:41:42,250 --> 00:41:44,791
+migrating to this
+
+788
+00:41:44,791 --> 00:41:47,791
+post-quantum crypto
+sort of standard?
+
+789
+00:41:47,875 --> 00:41:50,416
+Look, I would start
+with a very simple principle.
+
+790
+00:41:50,416 --> 00:41:53,416
+You really cannot protect
+what you cannot see.
+
+791
+00:41:53,416 --> 00:41:58,541
+And most large enterprises
+have thousands of applications and systems
+
+792
+00:41:58,541 --> 00:42:03,125
+and devices and services
+and even third-party dependencies,
+
+793
+00:42:03,500 --> 00:42:06,833
+and cryptography is embedded
+throughout this infrastructure.
+
+794
+00:42:07,041 --> 00:42:12,333
+And in many cases, organizations
+don't know where or how it is being used.
+
+795
+00:42:12,541 --> 00:42:15,041
+And that is not unique
+to any organization.
+
+796
+00:42:15,041 --> 00:42:17,833
+I think that's endemic to our industry.
+
+797
+00:42:17,833 --> 00:42:20,500
+So I would really recommend, you know,
+
+798
+00:42:22,416 --> 00:42:24,208
+five concrete steps.
+
+799
+00:42:24,208 --> 00:42:27,375
+So the first is, and the industry
+
+800
+00:42:27,416 --> 00:42:31,000
+has been on this path
+to establish cryptographic visibility.
+
+801
+00:42:31,333 --> 00:42:36,208
+So build a comprehensive inventory
+of not just where your crypto assets are,
+
+802
+00:42:36,458 --> 00:42:38,833
+but what are the dependencies, right?
+
+803
+00:42:38,833 --> 00:42:42,125
+Where classical cryptography
+
+804
+00:42:42,125 --> 00:42:43,333
+is being used.
+
+805
+00:42:43,333 --> 00:42:47,541
+And for dependency, IBM
+has actually proposed a new specification
+
+806
+00:42:47,791 --> 00:42:50,875
+called CBOMs
+or cryptographic bill of materials.
+
+807
+00:42:51,208 --> 00:42:55,166
+And that's part of some of the standards.
+
+808
+00:42:55,875 --> 00:42:57,833
+And so,
+
+809
+00:42:57,833 --> 00:43:01,291
+try to build that visibility. 
+And second,
+
+810
+00:43:01,666 --> 00:43:05,500
+try to prioritize
+based on business and security risk,
+
+811
+00:43:05,708 --> 00:43:09,500
+because not every crypto dependency
+has the same urgency.
+
+812
+00:43:09,875 --> 00:43:10,416
+Right.
+
+813
+00:43:10,416 --> 00:43:15,958
+So you can, and here
+I think even the NSA has some guidance
+
+814
+00:43:16,208 --> 00:43:21,750
+as to focus on areas
+where you have high-value assets
+
+815
+00:43:21,791 --> 00:43:25,708
+and high-value intellectual property,
+maybe financial information
+
+816
+00:43:25,708 --> 00:43:28,791
+or even national security information.
+
+817
+00:43:29,000 --> 00:43:34,125
+Second, look at areas which are exposed,
+let's say, to internet traffic.
+
+818
+00:43:34,166 --> 00:43:35,500
+Right.
+
+819
+00:43:35,500 --> 00:43:39,583
+And so try to prioritize
+based on business and security risk.
+
+820
+00:43:39,791 --> 00:43:42,750
+And then the third step is to develop
+
+821
+00:43:42,750 --> 00:43:46,083
+a migration roadmap
+and start execution on that.
+
+822
+00:43:46,125 --> 00:43:46,458
+Right.
+
+823
+00:43:46,458 --> 00:43:48,250
+You cannot wait for perfection
+
+824
+00:43:48,250 --> 00:43:52,333
+in the first two steps to start
+the third step.
+
+825
+00:43:52,500 --> 00:43:55,333
+And here, again,
+
+826
+00:43:55,333 --> 00:44:00,041
+the National Institute of Standards
+has finalized the first generation of
+
+827
+00:44:00,083 --> 00:44:01,250
+PQC standards.
+
+828
+00:44:02,250 --> 00:44:02,666
+Again,
+
+829
+00:44:02,666 --> 00:44:05,666
+ML-KEM to provide quantum-resistant key,
+
+830
+00:44:05,791 --> 00:44:10,125
+ML-DSA and SL-DSA
+provide digital signature mechanisms.
+
+831
+00:44:10,458 --> 00:44:13,958
+And then fourth and most importantly,
+
+832
+00:44:14,125 --> 00:44:18,208
+I think one of the learnings is
+that we need to build crypto resilience.
+
+833
+00:44:19,000 --> 00:44:22,083
+And crypto agility is a term
+you might have heard of.
+
+834
+00:44:22,125 --> 00:44:25,125
+This is part of crypto resilience.
+
+835
+00:44:25,208 --> 00:44:29,958
+Because we shouldn't repeat the mistake
+of building an infrastructure
+
+836
+00:44:30,125 --> 00:44:34,250
+that is very tightly coupled to just one
+cryptographic algorithm.
+
+837
+00:44:34,750 --> 00:44:39,375
+Organizations, in going forward,
+may need to change algorithms or keys
+
+838
+00:44:39,375 --> 00:44:42,375
+or protocols
+or cryptographic implementations,
+
+839
+00:44:42,500 --> 00:44:45,750
+and this might require
+architectural changes.
+
+840
+00:44:45,916 --> 00:44:50,208
+So we need to bake in what we call
+crypto resilience
+
+841
+00:44:50,750 --> 00:44:53,750
+or crypto governance
+into our infrastructure.
+
+842
+00:44:53,750 --> 00:44:56,750
+And then finally, don't
+forget about your supply chain.
+
+843
+00:44:56,916 --> 00:45:00,208
+Because supply chain
+and procurement are very critical.
+
+844
+00:45:00,500 --> 00:45:03,291
+The quantum readiness of any enterprise
+
+845
+00:45:03,291 --> 00:45:06,541
+can only be as strong as the products,
+
+846
+00:45:06,541 --> 00:45:09,916
+the services, the hardware
+and the vendors that you depend upon.
+
+847
+00:45:09,958 --> 00:45:14,291
+You may choose to execute on this
+by appointing an accountable executive.
+
+848
+00:45:14,833 --> 00:45:18,250
+Establish
+some kind of an inventory, do a risk
+
+849
+00:45:18,250 --> 00:45:21,708
+based approach,
+quantify your exposure, and start migrating.
+
+850
+00:45:22,500 --> 00:45:25,500
+And that's the need 
+and urgency of the moment.
+
+851
+00:45:25,541 --> 00:45:29,000
+Is there any other thing that you think
+that the listeners should know
+
+852
+00:45:29,000 --> 00:45:32,750
+about the quantum cryptography field, J.R.?
+
+853
+00:45:32,916 --> 00:45:35,833
+If I had to leave our listeners
+
+854
+00:45:35,833 --> 00:45:40,166
+and our organizations with one message,
+it is:
+
+855
+00:45:40,291 --> 00:45:43,375
+Don't wait for a quantum computer
+and don't
+
+856
+00:45:43,375 --> 00:45:46,375
+wait for another cryptographic
+breakthrough.
+
+857
+00:45:46,541 --> 00:45:49,875
+Start with an understanding
+of where you're using cryptography.
+
+858
+00:45:50,458 --> 00:45:53,500
+Identify what matters most 
+and begin migrating.
+
+859
+00:45:54,166 --> 00:45:57,083
+Quantum readiness is no longer a research
+
+860
+00:45:57,083 --> 00:46:00,083
+exercise or a future compliance milestone.
+
+861
+00:46:00,083 --> 00:46:03,875
+It is an essential part
+of securing our digital infrastructure.
+
+862
+00:46:04,833 --> 00:46:06,666
+That is the message I would like to give.
+
+863
+00:46:06,666 --> 00:46:08,458
+Great message to leave them with.
+
+864
+00:46:08,458 --> 00:46:10,000
+Thank you so much for your time J.R.
+
+865
+00:46:10,000 --> 00:46:10,500
+Okay,
+
+866
+00:46:10,500 --> 00:46:13,500
+that does it for this episode
+of Security Intelligence.
+
+867
+00:46:13,833 --> 00:46:18,166
+Thank you to our panelists Dave,
+Jeff and J.R., as well as our producers.
+
+868
+00:46:18,375 --> 00:46:20,041
+Thank you for watching and listening.
+
+869
+00:46:20,041 --> 00:46:22,166
+Please subscribe to Security Intelligence
+
+870
+00:46:22,166 --> 00:46:25,166
+wherever podcasts are found
+so that you never miss an episode.
+
+871
+00:46:25,250 --> 00:46:26,416
+And stay safe out there.
