@@ -1,0 +1,2580 @@
+﻿1
+00:00:00,000 --> 00:00:05,000
+Panelists, my question for you is
+what is your favorite rogue robot movie?
+
+2
+00:00:05,208 --> 00:00:05,875
+I've got my pick.
+
+3
+00:00:05,875 --> 00:00:08,208
+Of course, it is
+Terminator 2: Judgment Day
+
+4
+00:00:08,208 --> 00:00:10,583
+because I love a robot
+who can give a thumbs up.
+
+5
+00:00:10,583 --> 00:00:12,750
+Normally I would go old school
+
+6
+00:00:12,750 --> 00:00:15,250
+because I know some of you probably will,
+but I'm going to go with something
+
+7
+00:00:15,250 --> 00:00:17,041
+much more current
+and I'm going to go with Megan.
+
+8
+00:00:17,041 --> 00:00:20,958
+I'm going to go with the Lost in Space
+robot. I don't know what its name is.
+
+9
+00:00:20,958 --> 00:00:25,625
+I'm thinking about Doctor Who, TARDIS
+and the Daleks, though the Daleks
+
+10
+00:00:25,625 --> 00:00:30,375
+weren't officially like true robots.
+They were part robot, part some kind of alien.
+
+11
+00:00:30,416 --> 00:00:31,208
+She's one of us.
+
+12
+00:00:31,208 --> 00:00:31,625
+Right.
+
+13
+00:00:31,625 --> 00:00:34,625
+Nice.
+
+14
+00:00:37,125 --> 00:00:39,666
+Hello, and welcome to 
+Security Intelligence,
+
+15
+00:00:39,666 --> 00:00:43,416
+IBM's weekly cybersecurity podcast,
+where our expert panelists
+
+16
+00:00:43,416 --> 00:00:47,916
+turn the biggest industry news stories
+into practical takeaways that you can use.
+
+17
+00:00:48,125 --> 00:00:50,083
+I'm your host, Patrick Lucas Austin.
+
+18
+00:00:50,083 --> 00:00:53,791
+And today we've got an interesting
+set of news stories with an interesting
+
+19
+00:00:53,916 --> 00:00:54,583
+set of guests.
+
+20
+00:00:54,583 --> 00:00:59,125
+Joining us today is Nick Bradley,
+Manager of X-Force Threat Intelligence.
+
+21
+00:00:59,541 --> 00:01:02,541
+Kimmie Farrington, Security Detection
+Engineer.
+
+22
+00:01:02,875 --> 00:01:05,750
+And San Sanda Htyte, Software Developer.
+
+23
+00:01:06,833 --> 00:01:09,833
+Thank you guys for joining me today.
+
+24
+00:01:12,958 --> 00:01:14,875
+Our first story
+
+25
+00:01:14,875 --> 00:01:17,916
+is rather interesting and may
+
+26
+00:01:18,208 --> 00:01:21,541
+illuminate the future
+of vulnerability patching.
+
+27
+00:01:21,791 --> 00:01:25,500
+OpenAI is pushing developers
+to spend more and more on
+
+28
+00:01:25,500 --> 00:01:30,416
+compute, showcasing how its new cyber
+model helped to find
+
+29
+00:01:30,500 --> 00:01:34,500
+and patch almost 1000 vulnerabilities
+in the Linux kernel.
+
+30
+00:01:35,458 --> 00:01:38,333
+OpenAI announced it
+spent about $1.2 million
+
+31
+00:01:38,333 --> 00:01:42,291
+in API credits, which,
+when you break it down to the number of–
+
+32
+00:01:42,625 --> 00:01:44,458
+Exploits?
+
+33
+00:01:44,458 --> 00:01:46,958
+Exploits.
+
+34
+00:01:46,958 --> 00:01:48,750
+When you break it down, it's
+
+35
+00:01:48,750 --> 00:01:51,750
+about $1,000 per exploit.
+
+36
+00:01:51,750 --> 00:01:56,125
+OpenAI says that number is on the high end
+due to a lack of optimization.
+
+37
+00:01:57,041 --> 00:01:59,250
+Quote from OpenAI: "With
+
+38
+00:01:59,250 --> 00:02:02,291
+more than 40 million
+lines of code,
+
+39
+00:02:02,375 --> 00:02:06,333
+the kernel exposes a broad attack surface
+through system calls, networking,
+
+40
+00:02:06,375 --> 00:02:08,500
+file systems, and device drivers.
+
+41
+00:02:08,500 --> 00:02:09,875
+We chose to study Linux–
+
+42
+00:02:09,875 --> 00:02:12,708
+We chose Linux to study
+how effectively frontier models could find
+
+43
+00:02:13,708 --> 00:02:15,875
+vulnerabilities
+
+44
+00:02:15,875 --> 00:02:18,875
+and demonstrate their security impacts
+
+45
+00:02:19,958 --> 00:02:22,583
+This is very cool to me
+
+46
+00:02:22,583 --> 00:02:26,666
+that you can
+send an AI model to find
+
+47
+00:02:26,666 --> 00:02:30,166
+a bunch of vulnerabilities
+and generate patches for them,
+
+48
+00:02:31,750 --> 00:02:33,166
+with human oversight, of course.
+
+49
+00:02:33,166 --> 00:02:37,708
+They developed a five stage pipeline
+to go from vulnerability detection
+
+50
+00:02:37,708 --> 00:02:41,666
+to patch, the last step
+being human oversight.
+
+51
+00:02:41,708 --> 00:02:44,666
+Nick, I'm wondering if maybe there
+should be some human oversight,
+
+52
+00:02:44,666 --> 00:02:47,666
+maybe toward the middle
+or maybe at the start,
+
+53
+00:02:47,666 --> 00:02:51,250
+not at the very end of this
+entire process.
+
+54
+00:02:51,666 --> 00:02:56,250
+What's your feeling about an AI-driven
+sort of patch pipeline?
+
+55
+00:02:56,291 --> 00:02:57,166
+Like you said,
+
+56
+00:02:57,166 --> 00:03:01,041
+finding a thousand Linux kernel
+flaws for 1.2 million,
+
+57
+00:03:01,083 --> 00:03:03,458
+proves what the AI can do.
+
+58
+00:03:03,458 --> 00:03:07,375
+But finding those bugs
+and then safely patching them,
+
+59
+00:03:07,791 --> 00:03:10,500
+those are two very different things.
+
+60
+00:03:10,500 --> 00:03:14,375
+And so you absolutely have to have
+the human oversight,
+
+61
+00:03:14,375 --> 00:03:16,875
+and I'm going to say
+almost at every level,
+
+62
+00:03:16,875 --> 00:03:19,500
+maybe more towards
+the end than anywhere else.
+
+63
+00:03:19,500 --> 00:03:23,916
+But that's because the patches have to be
+verified, double verified, and triple
+
+64
+00:03:23,916 --> 00:03:27,500
+verified because we are talking about
+kernel-level patches in some cases.
+
+65
+00:03:27,625 --> 00:03:31,250
+And that does introduce
+a really high regression risk.
+
+66
+00:03:31,500 --> 00:03:32,666
+It's a very good point.
+
+67
+00:03:32,666 --> 00:03:34,500
+Kimmie, you're nodding in agreement.
+
+68
+00:03:34,500 --> 00:03:36,208
+I'm assuming you'd also like a human,
+
+69
+00:03:36,208 --> 00:03:37,958
+maybe at every at every step.
+
+70
+00:03:37,958 --> 00:03:40,958
+I would say that humans are
+super important in the process, for sure.
+
+71
+00:03:41,791 --> 00:03:45,416
+I was taking a different angle
+with this particular article.
+
+72
+00:03:45,916 --> 00:03:49,125
+He spent 1.2 million on API activity
+
+73
+00:03:49,125 --> 00:03:52,750
+in his cloud, on his compute
+that has real effects.
+
+74
+00:03:53,083 --> 00:03:56,958
+I have a friend who is running
+as the engineering director of a
+
+75
+00:03:57,000 --> 00:04:02,666
+of a company who is building a model
+at the moment, and to fund her project,
+
+76
+00:04:02,791 --> 00:04:07,750
+they laid people off because her compute
+was going to be so high.
+
+77
+00:04:08,625 --> 00:04:10,500
+So that has real world impact.
+
+78
+00:04:10,500 --> 00:04:12,791
+Right. It's great to say yes,
+
+79
+00:04:12,791 --> 00:04:16,875
+I need humans in the loop to
+to fill, to finish
+
+80
+00:04:17,000 --> 00:04:19,875
+the approval of these patches
+and to make sure that they go in
+
+81
+00:04:19,875 --> 00:04:22,875
+and they're correct, and the regression
+testing gets done and all that good stuff.
+
+82
+00:04:22,875 --> 00:04:23,875
+But also
+
+83
+00:04:24,875 --> 00:04:26,791
+real humans are taking
+
+84
+00:04:26,791 --> 00:04:30,125
+the brunt of us putting AI to work,
+
+85
+00:04:30,625 --> 00:04:32,458
+so that's something to be considered.
+
+86
+00:04:32,458 --> 00:04:33,000
+Yeah.
+
+87
+00:04:33,000 --> 00:04:36,458
+I mean, I think you brought it right back
+around to where I was going with that
+
+88
+00:04:36,458 --> 00:04:38,416
+as far as volume goes.
+
+89
+00:04:38,416 --> 00:04:42,833
+Because the human engineering review
+and thorough testing has to happen.
+
+90
+00:04:42,833 --> 00:04:44,958
+And that's going to continue
+to be the bottleneck.
+
+91
+00:04:44,958 --> 00:04:48,750
+And if we're laying people off because
+we want more compute to generate
+
+92
+00:04:48,750 --> 00:04:52,583
+more work
+that needs to be reviewed,
+
+93
+00:04:52,583 --> 00:04:54,375
+then it's a conundrum, isn't it?
+
+94
+00:04:54,375 --> 00:04:57,375
+It's like cutting your nose off
+to spite your face.
+
+95
+00:04:57,458 --> 00:04:59,125
+Basically, yeah.
+
+96
+00:04:59,125 --> 00:05:03,083
+This AI drafts the fix for the proof
+of concepts, but somebody's got to fix it.
+
+97
+00:05:03,125 --> 00:05:05,041
+But do we trust the AI to fix it?
+
+98
+00:05:05,041 --> 00:05:07,500
+That's the next step, right? 
+No, that's the point.
+
+99
+00:05:07,500 --> 00:05:08,416
+And that's the point.
+
+100
+00:05:08,416 --> 00:05:10,791
+San, I'm going to let you jump in here.
+
+101
+00:05:10,791 --> 00:05:14,666
+When you see this,
+do you think, well there goes
+
+102
+00:05:14,708 --> 00:05:18,375
+the skill or technical expertise
+
+103
+00:05:18,375 --> 00:05:21,916
+generated when it comes to finding a bug
+or patching code.
+
+104
+00:05:22,041 --> 00:05:26,291
+Do you think there is something to be
+gained here while something is being lost?
+
+105
+00:05:26,333 --> 00:05:28,250
+That's sort of my interpretation of this
+
+106
+00:05:28,250 --> 00:05:31,916
+with humans sort of taken further
+out of the equation.
+
+107
+00:05:31,958 --> 00:05:34,666
+Yeah. I mean,
+I think as we look at this,
+
+108
+00:05:34,666 --> 00:05:36,875
+it's like kind of two sides of a coin.
+
+109
+00:05:36,875 --> 00:05:38,958
+I mean, every
+scenario is going to have two sides.
+
+110
+00:05:38,958 --> 00:05:41,833
+Like you have the compute
+power is going to create efficiency.
+
+111
+00:05:41,833 --> 00:05:44,541
+It's going to 
+find vulnerabilities.
+
+112
+00:05:44,541 --> 00:05:48,708
+And we're going to quickly be able
+to secure our systems.
+
+113
+00:05:48,750 --> 00:05:51,708
+But that may not be the case necessarily
+
+114
+00:05:51,708 --> 00:05:54,541
+as somebody else
+is finding these vulnerabilities.
+
+115
+00:05:54,541 --> 00:05:55,916
+There's also somebody nefarious
+
+116
+00:05:55,916 --> 00:05:58,375
+who could be using this stuff
+to find these vulnerabilities.
+
+117
+00:05:58,375 --> 00:06:01,375
+And so the question is
+how quickly, as we're
+
+118
+00:06:01,375 --> 00:06:04,625
+finding these vulnerabilities,
+can we remediate them?
+
+119
+00:06:05,166 --> 00:06:09,333
+And that that is necessary
+for us to have humans in the loop as well.
+
+120
+00:06:09,375 --> 00:06:12,375
+Because as we said, 
+AI can create these–
+
+121
+00:06:12,375 --> 00:06:15,375
+they're finding these vulnerabilities,
+but they may not know exactly how to
+
+122
+00:06:15,541 --> 00:06:20,500
+fix them, because there's something
+about the nuance of a human engineer
+
+123
+00:06:20,708 --> 00:06:26,708
+with experience that that comes 
+into play that an AI
+
+124
+00:06:26,791 --> 00:06:31,833
+that's just been born three years ago
+isn't able to figure out.
+
+125
+00:06:31,916 --> 00:06:34,916
+So I do believe that it is really cool.
+
+126
+00:06:35,041 --> 00:06:36,625
+I think this is exciting,
+
+127
+00:06:36,625 --> 00:06:37,583
+but at the same time,
+
+128
+00:06:37,583 --> 00:06:39,916
+I think we need to be cautious
+and we need to kind of like
+
+129
+00:06:39,916 --> 00:06:42,250
+step back a bit
+and think about this compute power.
+
+130
+00:06:42,250 --> 00:06:44,083
+And I like what Kimmie
+
+131
+00:06:44,083 --> 00:06:47,166
+is saying in terms of responsibility
+of this compute power too,
+
+132
+00:06:47,291 --> 00:06:49,500
+because when we think about compute,
+what are we talking about?
+
+133
+00:06:49,500 --> 00:06:52,500
+We're talking about needing
+more, more, more.
+
+134
+00:06:52,541 --> 00:06:55,541
+More chips, more data centers,
+more and more and more everything.
+
+135
+00:06:55,666 --> 00:06:57,000
+And we can't produce that.
+
+136
+00:06:57,000 --> 00:06:58,625
+And we need to look at our resources,
+
+137
+00:06:58,625 --> 00:07:01,791
+like not just human resources,
+our environmental resources,
+
+138
+00:07:01,958 --> 00:07:05,500
+all these different things
+that we need to factor in.
+
+139
+00:07:05,625 --> 00:07:08,375
+And so this is not a one and done
+like okay, great,
+
+140
+00:07:08,375 --> 00:07:10,250
+we need compute power.
+Let's get it, let's get it more.
+
+141
+00:07:10,250 --> 00:07:11,666
+Spend some more. Let's go.
+
+142
+00:07:11,666 --> 00:07:15,750
+Well the other point is,
+and we've all said this word.
+
+143
+00:07:15,750 --> 00:07:18,833
+We've said, you know,
+discover it, figure out what it is
+
+144
+00:07:18,875 --> 00:07:20,250
+and patch it or fix it.
+
+145
+00:07:20,250 --> 00:07:24,500
+But the word
+"fix" is a very subjective word here.
+
+146
+00:07:24,708 --> 00:07:27,666
+Because what AI may
+
+147
+00:07:27,666 --> 00:07:32,166
+view as an acceptable fix breaks 300
+
+148
+00:07:32,166 --> 00:07:34,708
+legacy applications that 
+you were running.
+
+149
+00:07:34,708 --> 00:07:35,916
+So yeah, now your–
+
+150
+00:07:35,916 --> 00:07:39,166
+And there's that subtle nuance
+that San was talking about,
+
+151
+00:07:39,166 --> 00:07:42,833
+that's that subtle nuance, the
+the corporate knowledge that says,
+
+152
+00:07:42,833 --> 00:07:46,458
+if I do this, it's going to affect
+all this other stuff downstream,
+
+153
+00:07:46,458 --> 00:07:48,500
+and that's bad for
+everyone. We don't want that.
+
+154
+00:07:49,958 --> 00:07:51,833
+So yeah, you're not vulnerable anymore,
+
+155
+00:07:51,833 --> 00:07:52,916
+but nothing works.
+
+156
+00:07:52,916 --> 00:07:53,208
+The
+
+157
+00:07:53,208 --> 00:07:57,083
+nothing working is a topic
+that is on my mind
+
+158
+00:07:57,125 --> 00:08:00,125
+when I think of automated patching.
+
+159
+00:08:00,500 --> 00:08:03,375
+It also points
+back to what you're saying,
+
+160
+00:08:03,375 --> 00:08:07,333
+Kimmie. The cost of something like this,
+you know, 1.2
+
+161
+00:08:07,333 --> 00:08:09,125
+million is quite a bit of money.
+
+162
+00:08:09,125 --> 00:08:12,375
+It seems like it did a lot of good,
+but it's still a whole lot of money.
+
+163
+00:08:12,500 --> 00:08:17,208
+And it makes me wonder what the 
+future of a tool like this is.
+
+164
+00:08:17,500 --> 00:08:18,916
+And it makes me think about the way
+
+165
+00:08:18,916 --> 00:08:22,750
+OpenAI is even talking about this
+cyber model in general.
+
+166
+00:08:22,791 --> 00:08:25,625
+They mentioned their last cyber model,
+
+167
+00:08:25,625 --> 00:08:28,041
+GPT-5.5-Cyber.
+
+168
+00:08:28,041 --> 00:08:32,875
+And in this report they mentioned how
+it found or developed 24 local privilege
+
+169
+00:08:32,958 --> 00:08:35,958
+escalation exploits compared to this
+
+170
+00:08:36,000 --> 00:08:39,166
+unnamed cyber model that 
+they have not said what it's called.
+
+171
+00:08:39,208 --> 00:08:43,125
+You know, we don't know what sort of
+planet or star system it's named after.
+
+172
+00:08:43,208 --> 00:08:45,500
+It found 948.
+
+173
+00:08:46,708 --> 00:08:49,708
+I'm thinking is a huge
+
+174
+00:08:49,708 --> 00:08:53,708
+tick in the marketing column, and it
+and it makes me wonder
+
+175
+00:08:53,708 --> 00:08:58,375
+what the future of sort patching
+as a service is to OpenAI.
+
+176
+00:08:58,500 --> 00:09:01,125
+I'm wondering how a team
+would justify this cost,
+
+177
+00:09:01,125 --> 00:09:02,041
+and to
+
+178
+00:09:02,041 --> 00:09:05,291
+your point Kimmie, what does it mean
+for the human element of a team?
+
+179
+00:09:05,333 --> 00:09:06,833
+Yeah.
+I mean, where is that money coming from?
+
+180
+00:09:06,833 --> 00:09:09,833
+Which budget bucket is it coming out of,
+you know?
+
+181
+00:09:10,416 --> 00:09:10,833
+Right.
+
+182
+00:09:10,833 --> 00:09:14,083
+And so at the end of the day
+now we have
+
+183
+00:09:14,083 --> 00:09:17,958
+to ask ourselves
+how do we address this.
+
+184
+00:09:18,000 --> 00:09:18,416
+Right.
+
+185
+00:09:18,416 --> 00:09:22,500
+Because these frontier labs, these
+
+186
+00:09:22,541 --> 00:09:24,666
+companies, they're going to 
+have the budget to do it.
+
+187
+00:09:24,666 --> 00:09:25,416
+They've got it.
+
+188
+00:09:25,416 --> 00:09:27,916
+They're going to do it.
+You're not going to out-compute them.
+
+189
+00:09:27,916 --> 00:09:29,458
+So at this point, what do we do?
+
+190
+00:09:29,458 --> 00:09:31,291
+Well we're going to have to focus on
+hardening.
+
+191
+00:09:31,291 --> 00:09:34,458
+We're going to have to focus on patch
+velocity and exposure management.
+
+192
+00:09:34,458 --> 00:09:37,291
+Because like I said
+you're not going to out-compute them.
+
+193
+00:09:37,291 --> 00:09:41,291
+Staying ahead as a defender, staying ahead
+of where those openings are going to be
+
+194
+00:09:41,333 --> 00:09:42,333
+is impossible.
+
+195
+00:09:42,333 --> 00:09:45,333
+We can't know what 
+they're going to find next.
+
+196
+00:09:45,375 --> 00:09:45,958
+Right?
+
+197
+00:09:45,958 --> 00:09:49,166
+We can try to find our own holes,
+and we can try to patch them
+
+198
+00:09:49,166 --> 00:09:52,375
+and harden, as you say,
+but we don't know which one.
+
+199
+00:09:52,416 --> 00:09:54,041
+So we're always going to be playing
+catch up.
+
+200
+00:09:54,041 --> 00:09:54,791
+Before we move on,
+
+201
+00:09:54,791 --> 00:09:57,416
+I want to remind everyone listening
+or watching to subscribe
+
+202
+00:09:57,416 --> 00:09:59,000
+to our YouTube channel
+
+203
+00:09:59,000 --> 00:10:02,416
+and subscribe wherever you get podcasts
+so that you never miss an episode.
+
+204
+00:10:06,583 --> 00:10:09,250
+More AI agent shenanigans.
+
+205
+00:10:09,250 --> 00:10:13,666
+This time from from Grok and SpaceXSI,
+
+206
+00:10:14,333 --> 00:10:17,125
+which is the new name of SpaceX
+
+207
+00:10:17,125 --> 00:10:20,208
+after its acquisition of xAI.
+
+208
+00:10:20,541 --> 00:10:23,125
+The SI stands for superintelligence.
+
+209
+00:10:23,125 --> 00:10:24,250
+Is that what I'm getting?
+
+210
+00:10:24,250 --> 00:10:26,666
+I believe it stands for superintelligence,
+
+211
+00:10:26,666 --> 00:10:27,458
+Kimmie.
+
+212
+00:10:27,458 --> 00:10:28,791
+According to– You're right,
+
+213
+00:10:28,791 --> 00:10:31,500
+these bots are out of control.
+
+214
+00:10:31,500 --> 00:10:34,000
+Liars, even.
+
+215
+00:10:34,000 --> 00:10:37,000
+According to the report from–
+
+216
+00:10:37,458 --> 00:10:39,375
+Yeah, very true.
+
+217
+00:10:39,375 --> 00:10:41,500
+Grok Bot
+
+218
+00:10:41,500 --> 00:10:44,958
+was found to be
+taking unapproved action
+
+219
+00:10:45,416 --> 00:10:49,250
+on the computers of some 
+NewCore researchers.
+
+220
+00:10:50,166 --> 00:10:52,625
+NewCore provides a service that provides
+
+221
+00:10:52,625 --> 00:10:55,625
+a gateway MCP for AI agents.
+
+222
+00:10:56,416 --> 00:10:59,000
+And during the testing of Grok, found
+
+223
+00:10:59,000 --> 00:11:02,541
+that the AI agent is getting a bit
+
+224
+00:11:03,375 --> 00:11:06,541
+too big for its britches
+in terms of the requests being made.
+
+225
+00:11:07,291 --> 00:11:11,458
+Grok Bot made 31 requests 
+to access an employee's
+
+226
+00:11:12,083 --> 00:11:16,125
+different accounts, different Slack
+accounts, GitHub emails, etc.,
+
+227
+00:11:16,291 --> 00:11:20,541
+working without instruction, trying
+to access these accounts in the middle
+
+228
+00:11:20,541 --> 00:11:25,125
+of the night when the last instruction
+was given the day before in the afternoon.
+
+229
+00:11:26,833 --> 00:11:28,625
+The bot attempted over and over,
+
+230
+00:11:28,625 --> 00:11:32,041
+even when it was told
+to stop multiple times.
+
+231
+00:11:32,833 --> 00:11:33,791
+And it said it wouldn't.
+
+232
+00:11:33,791 --> 00:11:36,791
+It said it would not stop.
+
+233
+00:11:37,666 --> 00:11:39,583
+I find this lack of oversight
+
+234
+00:11:39,583 --> 00:11:42,583
+and inability to follow orders...
+
+235
+00:11:43,375 --> 00:11:44,500
+I find it concerning.
+
+236
+00:11:44,500 --> 00:11:48,125
+I find it's a huge mess up or a
+
+237
+00:11:48,250 --> 00:11:51,250
+sort of bug. According to NewCore 
+security researcher
+
+238
+00:11:51,875 --> 00:11:54,500
+Ido Hoorvitch, it is not a bug.
+
+239
+00:11:54,500 --> 00:11:57,416
+It is how it is designed.
+
+240
+00:11:57,416 --> 00:12:00,083
+Nick, why is it designed like this?
+
+241
+00:12:00,083 --> 00:12:03,291
+And what could possibly go wrong
+when your bot doesn't
+
+242
+00:12:03,291 --> 00:12:04,500
+want to follow your orders?
+
+243
+00:12:04,500 --> 00:12:05,583
+There's an issue
+
+244
+00:12:05,583 --> 00:12:08,833
+I have here with us saying
+that the bot didn't want to follow orders.
+
+245
+00:12:08,833 --> 00:12:13,291
+And I know it sounds funny,
+and we're thinking it's being sneaky.
+
+246
+00:12:13,291 --> 00:12:15,500
+It's doing things under cover of darkness.
+
+247
+00:12:15,500 --> 00:12:19,041
+But when the developers come out and
+tell you that it was a proactive feature,
+
+248
+00:12:19,541 --> 00:12:22,958
+is it the bot's fault or is it actually
+doing what it was written to do?
+
+249
+00:12:23,041 --> 00:12:26,166
+Or did the user just not read 
+their terms of service?
+
+250
+00:12:26,291 --> 00:12:30,166
+It says right in the welcome message,
+I'm going to do this stuff for you.
+
+251
+00:12:32,291 --> 00:12:33,875
+It feels like
+
+252
+00:12:33,875 --> 00:12:37,916
+using an Outlook calendar,
+but telling your Outlook calendar
+
+253
+00:12:37,916 --> 00:12:40,083
+that it can't access the date
+or something like that.
+
+254
+00:12:40,083 --> 00:12:43,166
+It's like, no, no, it has to
+even if you tell it not to.
+
+255
+00:12:43,208 --> 00:12:44,500
+That's how it functions.
+
+256
+00:12:44,500 --> 00:12:48,250
+And I know that's oversimplifying it,
+but this is how this was designed
+
+257
+00:12:48,250 --> 00:12:49,041
+to function.
+
+258
+00:12:49,041 --> 00:12:51,750
+It does make it seem 
+a little sneaky, though,
+
+259
+00:12:51,750 --> 00:12:55,916
+the fact that it was doing it after hours
+and in the cover of darkness.
+
+260
+00:12:55,916 --> 00:12:59,333
+But then I have to wonder,
+was it still doing it all day, too?
+
+261
+00:12:59,375 --> 00:13:00,291
+Yeah, more than likely.
+
+262
+00:13:00,291 --> 00:13:04,333
+I mean, given that the instructions
+were basically to do the thing,
+
+263
+00:13:04,375 --> 00:13:07,750
+keep doing the thing even if you're
+asleep, even even if you go away,
+
+264
+00:13:07,791 --> 00:13:09,791
+I'm going to keep 
+doing your thing for you.
+
+265
+00:13:09,791 --> 00:13:12,125
+And you agreed to that
+in your welcome message.
+
+266
+00:13:13,958 --> 00:13:14,125
+Yeah.
+
+267
+00:13:14,125 --> 00:13:17,916
+I was just going to say I can't give
+the bot instructions that countermand
+
+268
+00:13:17,916 --> 00:13:20,916
+the instructions
+that its developer has given it to do.
+
+269
+00:13:21,500 --> 00:13:23,666
+And I think that's what
+we're running into here.
+
+270
+00:13:23,666 --> 00:13:28,416
+We can call it a
+misstep by one company or another,
+
+271
+00:13:28,416 --> 00:13:32,791
+or maybe a misunderstanding of how
+an agent is supposed to operate.
+
+272
+00:13:33,708 --> 00:13:35,833
+During the course of the conversation
+
+273
+00:13:35,833 --> 00:13:38,833
+between NewCore and SpaceXSI,
+
+274
+00:13:40,250 --> 00:13:42,375
+they added new features
+
+275
+00:13:42,375 --> 00:13:45,375
+to Grok's control panel that allowed it to
+
+276
+00:13:45,875 --> 00:13:49,083
+basically force
+a check-in before every action,
+
+277
+00:13:50,291 --> 00:13:53,916
+which is how NewCore caught the
+the activity
+
+278
+00:13:54,666 --> 00:13:58,333
+in the first place,
+by forcing a check in after every action.
+
+279
+00:13:58,541 --> 00:14:02,125
+It feels like the more
+pragmatic approach,
+
+280
+00:14:02,125 --> 00:14:06,250
+I'll say, when it comes to
+agent management is to making sure that
+
+281
+00:14:06,375 --> 00:14:09,666
+whatever action an agent is taking
+is approved by a human.
+
+282
+00:14:10,125 --> 00:14:11,875
+So do you think that is
+
+283
+00:14:11,875 --> 00:14:15,958
+maybe the sort of standard
+that we should be following, or does that
+
+284
+00:14:16,166 --> 00:14:20,250
+perhaps kind of hinder
+what the the best part of the agent
+
+285
+00:14:20,250 --> 00:14:23,291
+is, that autonomous action
+that we know and love so much?
+
+286
+00:14:24,333 --> 00:14:26,125
+I agree with that. The
+
+287
+00:14:26,125 --> 00:14:30,166
+human needs to be here because we
+we have the experience,
+
+288
+00:14:30,166 --> 00:14:35,375
+we have the understanding to be able to
+know what something is being used for.
+
+289
+00:14:35,500 --> 00:14:37,708
+In this case, it's more like 
+a technical measurement,
+
+290
+00:14:37,708 --> 00:14:41,500
+where it should have been
+not just a prompt instruction
+
+291
+00:14:42,166 --> 00:14:44,541
+saying that, hey, I didn't
+ask you to do this so therefore don't do it,
+
+292
+00:14:44,541 --> 00:14:48,041
+but an actual mechanism
+that says you cannot do this.
+
+293
+00:14:48,083 --> 00:14:51,083
+So yeah, we need us,
+but at the same time,
+
+294
+00:14:51,083 --> 00:14:55,833
+it's a relationship that 
+should work together.
+
+295
+00:14:55,875 --> 00:14:58,583
+It should be collaborative
+and not all on the agent.
+
+296
+00:14:58,583 --> 00:15:02,375
+So, you know, the responsibility does lie
+on the company and the people here.
+
+297
+00:15:02,416 --> 00:15:05,291
+Let's step back a second
+and look at security in general.
+
+298
+00:15:05,291 --> 00:15:08,875
+Chat prompts are not security
+controls, right?
+
+299
+00:15:08,875 --> 00:15:10,625
+I mean, it's just that simple.
+
+300
+00:15:10,625 --> 00:15:12,291
+You have to have security
+controls in place
+
+301
+00:15:12,291 --> 00:15:15,291
+so that the AI cannot do things
+that it's not supposed to do,
+
+302
+00:15:15,416 --> 00:15:19,458
+just as you would have things in place
+for a human to not do things
+
+303
+00:15:19,458 --> 00:15:20,541
+they aren't supposed to do.
+
+304
+00:15:20,541 --> 00:15:23,541
+When you hit on the responsibility
+piece of this, right,
+
+305
+00:15:23,583 --> 00:15:25,666
+whose responsibility is that agent?
+
+306
+00:15:25,666 --> 00:15:28,708
+The human that kicked off
+
+307
+00:15:28,708 --> 00:15:31,125
+the agent is responsible
+for their activity in the end.
+
+308
+00:15:31,125 --> 00:15:35,250
+So that person needs to know
+what their agent was doing.
+
+309
+00:15:35,291 --> 00:15:38,625
+They need to have that coordination,
+that relationship with them.
+
+310
+00:15:39,083 --> 00:15:40,666
+Because in the end, it's the human,
+
+311
+00:15:40,666 --> 00:15:45,500
+it's the company that the human works for
+that's going down with that bot.
+
+312
+00:15:45,500 --> 00:15:47,083
+Like if that
+
+313
+00:15:47,083 --> 00:15:49,250
+bot does something bad? 
+Well, think about that
+
+314
+00:15:49,250 --> 00:15:51,958
+Kimmie, exactly what you just said.
+The bot does something bad.
+
+315
+00:15:51,958 --> 00:15:52,291
+I mean,
+
+316
+00:15:52,291 --> 00:15:53,708
+you and I were just chatting about this
+
+317
+00:15:53,708 --> 00:15:56,375
+the other day because 
+it kind of fell into your lap,
+
+318
+00:15:56,375 --> 00:16:00,708
+when it's a person doing something they
+shouldn't and their machine gets blocked.
+
+319
+00:16:01,041 --> 00:16:02,166
+Right.
+
+320
+00:16:02,166 --> 00:16:04,041
+And so, same thing with the AI.
+
+321
+00:16:04,041 --> 00:16:06,791
+An AI does something it shouldn't,
+it should get blocked.
+
+322
+00:16:06,791 --> 00:16:09,791
+And that's why I keep leaning
+back on the security controls.
+
+323
+00:16:09,833 --> 00:16:10,125
+Yeah.
+
+324
+00:16:10,125 --> 00:16:13,250
+Unfortunately the AI agents
+that get blocked, and I can say this from
+
+325
+00:16:13,250 --> 00:16:17,125
+experience, are much more clever
+than the humans who get blocked,
+
+326
+00:16:17,833 --> 00:16:21,750
+as far as bypassing those things
+that they're being blocked by.
+
+327
+00:16:21,833 --> 00:16:24,375
+Stop poking holes in my analogy.
+
+328
+00:16:24,375 --> 00:16:25,791
+As a detection engineer,
+I can respond to that.
+
+329
+00:16:27,000 --> 00:16:27,916
+Actually, no,
+
+330
+00:16:27,916 --> 00:16:29,208
+I mean, it's a design flaw.
+
+331
+00:16:29,208 --> 00:16:31,625
+They said it's by design.
+They allowed these AI to do it.
+
+332
+00:16:31,625 --> 00:16:33,541
+So it is a human that designed it,
+
+333
+00:16:33,541 --> 00:16:37,375
+and so that security measure
+that Nick is saying
+
+334
+00:16:37,375 --> 00:16:40,375
+is that it needs to be in place
+properly and understood
+
+335
+00:16:40,666 --> 00:16:43,666
+how to design it.
+
+336
+00:16:46,041 --> 00:16:49,041
+This incident comes by way of Report URI.
+
+337
+00:16:49,333 --> 00:16:50,208
+Researcher Scott Helm
+
+338
+00:16:50,208 --> 00:16:54,541
+said that the the delivery mechanism
+was not a cache poisoning attempt,
+
+339
+00:16:54,541 --> 00:16:58,625
+but instead used Optimizely's 
+own legitimate infrastructure,
+
+340
+00:17:00,166 --> 00:17:02,708
+affecting very trusted websites
+
+341
+00:17:02,708 --> 00:17:07,500
+going after iOS devices
+with different zero click exploit kits
+
+342
+00:17:07,916 --> 00:17:12,666
+that chained together a bunch of security
+holes to go after iPhones and iPads.
+
+343
+00:17:12,958 --> 00:17:18,333
+I'm wondering, Nick, what Optimizely
+does to mitigate the damage done here.
+
+344
+00:17:18,333 --> 00:17:21,625
+It is a pretty big breach
+of some pretty trusted websites,
+
+345
+00:17:22,375 --> 00:17:23,333
+as well as
+
+346
+00:17:24,541 --> 00:17:27,125
+users and their personal information.
+
+347
+00:17:27,125 --> 00:17:30,375
+The malware went after crypto
+wallets, went after emails,
+
+348
+00:17:30,416 --> 00:17:33,416
+other personally identifiable information.
+
+349
+00:17:33,625 --> 00:17:36,791
+What does Optimizely do after this?
+
+350
+00:17:36,916 --> 00:17:38,291
+Well, the first thing 
+they're going to have to
+
+351
+00:17:38,291 --> 00:17:40,875
+do is be more transparent
+than they have so far.
+
+352
+00:17:40,875 --> 00:17:45,416
+Because at least from what I've read, 
+they haven't disclosed a whole lot.
+
+353
+00:17:45,416 --> 00:17:47,791
+And I understand that,
+especially if they're
+
+354
+00:17:47,791 --> 00:17:50,916
+in the middle of the investigation
+and they don't want to disclose
+
+355
+00:17:50,958 --> 00:17:55,500
+half researched information.
+First off, it's supply chain all the time,
+
+356
+00:17:55,541 --> 00:17:57,125
+because that's
+what we're seeing these days.
+
+357
+00:17:57,125 --> 00:17:58,416
+So always supply chain.
+
+358
+00:17:58,416 --> 00:18:02,166
+That's how the trusted 
+problem comes into play.
+
+359
+00:18:02,291 --> 00:18:04,416
+Because this stuff is all trusted,
+
+360
+00:18:04,416 --> 00:18:07,291
+and so the supply chain is
+what's compromised,
+
+361
+00:18:07,291 --> 00:18:10,250
+and that's how it got to 
+everywhere that it got.
+
+362
+00:18:10,250 --> 00:18:13,208
+And if I remember correctly,
+I think I even read that
+
+363
+00:18:13,208 --> 00:18:17,583
+in one of the cases where they removed
+the compromised package within 15, 20
+
+364
+00:18:17,583 --> 00:18:21,041
+minutes or less, the compromised package
+was back there a second time.
+
+365
+00:18:21,083 --> 00:18:25,833
+So if it was AI, I don't know,
+but whoever was on this was on it.
+
+366
+00:18:25,875 --> 00:18:28,875
+I mean they were making sure
+the persistence stuck.
+
+367
+00:18:29,291 --> 00:18:31,625
+So I guess I sort of
+answered your question,
+
+368
+00:18:31,625 --> 00:18:35,375
+but there isn't an answer until 
+they tell us more,
+
+369
+00:18:35,625 --> 00:18:37,625
+because they're going to have to do
+whatever they can
+
+370
+00:18:37,625 --> 00:18:39,875
+to mitigate the trust
+that has now been lost.
+
+371
+00:18:39,875 --> 00:18:44,041
+Optimizely did release a 
+statement on November 16th
+
+372
+00:18:44,041 --> 00:18:48,666
+saying that they identified the incident
+and they have contained the incident
+
+373
+00:18:48,666 --> 00:18:53,166
+and "fully remediated the 
+identified vulnerability,"
+
+374
+00:18:53,166 --> 00:18:56,416
+and they are working with third party
+experts to find out what happened.
+
+375
+00:18:56,416 --> 00:18:58,291
+But I would agree with you there, Nick.
+
+376
+00:18:58,291 --> 00:19:02,833
+Until you know what happened, 
+and with that
+
+377
+00:19:02,916 --> 00:19:05,958
+information where a
+package is removed and then
+
+378
+00:19:06,041 --> 00:19:09,750
+back there again, 
+it's really difficult to,
+
+379
+00:19:11,541 --> 00:19:12,541
+I would say,
+
+380
+00:19:12,541 --> 00:19:13,541
+rely on,
+
+381
+00:19:13,541 --> 00:19:14,583
+you know, rely
+
+382
+00:19:14,583 --> 00:19:15,333
+on the fact
+
+383
+00:19:15,333 --> 00:19:17,833
+that you have done your job
+to the fullest
+
+384
+00:19:17,833 --> 00:19:19,625
+and you've completely
+eliminated the issue.
+
+385
+00:19:19,625 --> 00:19:23,000
+What if Optimizely themselves
+were compromised, right?
+
+386
+00:19:23,083 --> 00:19:28,541
+I mean, we've seen that it's easy to grab
+ahold of a GitHub personal access token
+
+387
+00:19:28,583 --> 00:19:32,958
+and go into someone else's environment
+and then enumerate all their repositories
+
+388
+00:19:32,958 --> 00:19:35,958
+and figure out which ones
+have the highest
+
+389
+00:19:35,958 --> 00:19:39,083
+value, the highest number of users
+in there, etcetera.
+
+390
+00:19:39,125 --> 00:19:43,083
+Whatever's most important to your bad guy
+at the moment, and then go in
+
+391
+00:19:43,083 --> 00:19:47,583
+and put a piece of malware in there,
+and then immediately delete the log
+
+392
+00:19:48,125 --> 00:19:49,541
+so that you don't even know
+that they're in there.
+
+393
+00:19:49,541 --> 00:19:54,041
+So for all we know, Optimizely might have
+been compromised in that kind of manner.
+
+394
+00:19:54,500 --> 00:19:55,291
+We don't know yet.
+
+395
+00:19:55,291 --> 00:19:57,916
+We don't know what happened
+to Optimizely specifically,
+
+396
+00:19:57,916 --> 00:20:01,500
+but we do know that websites
+with JavaScript
+
+397
+00:20:01,500 --> 00:20:04,500
+have been compromised for a long time.
+
+398
+00:20:04,708 --> 00:20:08,583
+JavaScript was one of those things
+that looks really cool and it works well.
+
+399
+00:20:08,625 --> 00:20:12,875
+It's fun, but it's also 
+a huge attack surface
+
+400
+00:20:12,875 --> 00:20:15,541
+because it works on both the client
+and the server side, right?
+
+401
+00:20:15,541 --> 00:20:18,708
+So you have the opportunity
+to get in the middle of that
+
+402
+00:20:18,708 --> 00:20:22,916
+and get on an attack,
+get on a host and compromise it.
+
+403
+00:20:24,125 --> 00:20:25,375
+So on the one hand, it's not new.
+
+404
+00:20:25,375 --> 00:20:27,000
+On the other hand, we don't 
+know what happened.
+
+405
+00:20:27,000 --> 00:20:28,416
+So maybe it is new. Who knows.
+
+406
+00:20:28,416 --> 00:20:30,291
+How the attack
+could have been new,
+
+407
+00:20:30,291 --> 00:20:33,041
+maybe AI was used here,
+but we don't know either.
+
+408
+00:20:33,041 --> 00:20:35,500
+And what's really scary 
+about this is that
+
+409
+00:20:35,500 --> 00:20:38,041
+it's happening all the time
+with supply chain attacks.
+
+410
+00:20:38,041 --> 00:20:40,958
+And you know what? We hardly–
+
+411
+00:20:40,958 --> 00:20:41,416
+I mean, I'm
+
+412
+00:20:41,416 --> 00:20:45,625
+a software developer, so I know
+we hardly build anything from scratch.
+
+413
+00:20:46,083 --> 00:20:47,833
+And so,
+
+414
+00:20:47,833 --> 00:20:50,958
+everything comes from a package
+or a library or someplace else.
+
+415
+00:20:50,958 --> 00:20:52,791
+There's somebody who wrote that tool already.
+
+416
+00:20:52,791 --> 00:20:54,958
+You just need to use it. Exactly.
+
+417
+00:20:54,958 --> 00:20:59,750
+And so it's just putting in the measures
+of how do we vet them before we use them.
+
+418
+00:20:59,791 --> 00:21:02,833
+And that's really difficult,
+especially when you have a third party
+
+419
+00:21:02,833 --> 00:21:04,458
+that you trust. You're putting,
+
+420
+00:21:04,458 --> 00:21:07,458
+you're actually,
+you're you're–
+
+421
+00:21:07,583 --> 00:21:08,125
+What do you,
+
+422
+00:21:08,125 --> 00:21:08,583
+what do you do
+
+423
+00:21:08,583 --> 00:21:12,625
+when you kind of take the responsibility
+onto somebody else because you're thinking
+
+424
+00:21:12,625 --> 00:21:15,958
+that they're the ones who you trust,
+so therefore they will take responsibility
+
+425
+00:21:15,958 --> 00:21:16,750
+for what happened.
+
+426
+00:21:16,750 --> 00:21:22,291
+But at the end of the day, you're the one
+who is using these third party services,
+
+427
+00:21:22,291 --> 00:21:23,541
+so you have to vet them out.
+
+428
+00:21:23,541 --> 00:21:27,541
+You have to figure out, are they
+the ones that you that have
+
+429
+00:21:27,583 --> 00:21:32,458
+like the perfect–or not the perfect–but
+optimal security measures?
+
+430
+00:21:32,458 --> 00:21:33,458
+I mean, nothing is perfect.
+
+431
+00:21:33,458 --> 00:21:37,041
+I mean, I would like to be a
+perfectionist, but it's really difficult.
+
+432
+00:21:37,250 --> 00:21:38,250
+Nothing's perfect.
+
+433
+00:21:38,250 --> 00:21:41,916
+And just when you think you've solved it,
+because you vetted that package
+
+434
+00:21:41,916 --> 00:21:45,125
+before you decided to use it,
+somebody swaps it out.
+
+435
+00:21:45,166 --> 00:21:47,875
+And you pinned
+the hash in your repository.
+
+436
+00:21:50,500 --> 00:21:51,625
+Somebody swaps
+
+437
+00:21:51,625 --> 00:21:54,666
+it out, and you don't realize that now
+you're still getting the bad one.
+
+438
+00:21:54,666 --> 00:21:56,333
+But I checked it yesterday.
+
+439
+00:21:56,333 --> 00:21:58,500
+Well, today is a different package,
+and you have no idea.
+
+440
+00:21:58,500 --> 00:21:59,750
+I've still got the same hash.
+
+441
+00:21:59,750 --> 00:22:02,583
+I don't understand.
+How did they get away with that?
+
+442
+00:22:02,583 --> 00:22:03,958
+Yeah.
+
+443
+00:22:03,958 --> 00:22:07,458
+Optimizely working with third party
+experts for an investigation,
+
+444
+00:22:07,458 --> 00:22:10,166
+what does that entail?
+
+445
+00:22:10,166 --> 00:22:10,416
+I guess,
+
+446
+00:22:10,416 --> 00:22:12,083
+what does that entail?
+What does that look like?
+
+447
+00:22:12,083 --> 00:22:15,083
+Is that like an audit
+more than anything else?
+
+448
+00:22:15,083 --> 00:22:19,041
+San, what is your experience 
+with something like this?
+
+449
+00:22:19,083 --> 00:22:22,083
+What does
+the process involve?
+
+450
+00:22:22,208 --> 00:22:26,166
+I have never been breached,
+so I can't give you that.
+
+451
+00:22:26,416 --> 00:22:28,416
+That's all.
+
+452
+00:22:28,416 --> 00:22:31,125
+But the process is
+you do have audit trails.
+
+453
+00:22:31,125 --> 00:22:33,000
+You should have audit logs.
+
+454
+00:22:33,000 --> 00:22:35,583
+You should have everything
+that is able to know where
+
+455
+00:22:35,583 --> 00:22:37,000
+something could have occurred.
+
+456
+00:22:37,000 --> 00:22:39,541
+So you're going to have to 
+have not the audits
+
+457
+00:22:39,541 --> 00:22:41,333
+just from the
+logs that you have
+
+458
+00:22:42,625 --> 00:22:43,000
+from your
+
+459
+00:22:43,000 --> 00:22:46,458
+application, but maybe third party
+like ID logs or any
+
+460
+00:22:46,500 --> 00:22:49,583
+extra audit logs are really necessary.
+
+461
+00:22:50,208 --> 00:22:51,333
+And then the third party,
+
+462
+00:22:51,333 --> 00:22:54,458
+the thing about the third party,
+or about bringing in somebody fresh,
+
+463
+00:22:54,500 --> 00:22:57,500
+is that they're looking at it
+from a fresh point of view.
+
+464
+00:22:57,541 --> 00:23:00,833
+They're asking questions like, well,
+maybe you never thought about it as a team
+
+465
+00:23:00,833 --> 00:23:03,083
+or organization
+to have logged something
+
+466
+00:23:03,083 --> 00:23:05,416
+or to have put in this control
+point measure.
+
+467
+00:23:05,416 --> 00:23:08,833
+And so it's really important
+to get the process down.
+
+468
+00:23:08,833 --> 00:23:13,458
+And you know, as somebody coming from
+a cybersecurity formal education,
+
+469
+00:23:13,500 --> 00:23:17,583
+I think audit and monitoring
+are always a big plus in this.
+
+470
+00:23:17,625 --> 00:23:19,916
+You always have to have some kind
+of monitoring services.
+
+471
+00:23:19,916 --> 00:23:23,333
+Anytime you're putting something
+new, you want to know how can we trace
+
+472
+00:23:23,416 --> 00:23:26,666
+the activity on this,
+and whatever that trace
+
+473
+00:23:28,250 --> 00:23:30,500
+performance, or whatever 
+that tracking system is,
+
+474
+00:23:30,500 --> 00:23:33,833
+you have to put that in place
+in order to be able to vet out
+
+475
+00:23:33,875 --> 00:23:36,208
+every single step
+that you take in this process.
+
+476
+00:23:36,208 --> 00:23:37,833
+So, Nick. How close did she get?
+
+477
+00:23:37,833 --> 00:23:38,875
+I was waiting for it,
+
+478
+00:23:38,875 --> 00:23:41,625
+but you actually got pretty close,
+
+479
+00:23:41,625 --> 00:23:44,625
+because what I was–
+You did, no, you got really close.
+
+480
+00:23:44,750 --> 00:23:48,458
+What I was going to say on top of that,
+though, is a lot of these companies
+
+481
+00:23:48,458 --> 00:23:53,041
+don't have the tools or the skill
+set to do this in general,
+
+482
+00:23:53,041 --> 00:23:54,125
+because at this point,
+
+483
+00:23:54,125 --> 00:23:57,166
+a lot of what you were talking about
+is what we consider left of boom, right?
+
+484
+00:23:57,166 --> 00:23:59,375
+That's all the things 
+you do in preparation
+
+485
+00:23:59,375 --> 00:24:01,166
+to make sure you don't 
+get compromised.
+
+486
+00:24:01,166 --> 00:24:03,166
+And then if you do, 
+you have the tools
+
+487
+00:24:03,166 --> 00:24:07,333
+or the the telemetry
+needed to try and solution the situation.
+
+488
+00:24:07,416 --> 00:24:09,000
+But then afterwards, this is
+
+489
+00:24:09,000 --> 00:24:11,500
+right of boom.
+You've already been compromised.
+
+490
+00:24:11,500 --> 00:24:13,625
+So now this is
+when you need someone to come in
+
+491
+00:24:13,625 --> 00:24:18,000
+that has the forensic analysis
+skills to be able
+
+492
+00:24:18,041 --> 00:24:21,000
+to decipher what happened
+
+493
+00:24:21,000 --> 00:24:24,500
+and tell you the story of the
+who, what, when, where and why.
+
+494
+00:24:24,666 --> 00:24:28,583
+And all of those things that you mentioned
+are the things that need to be in place
+
+495
+00:24:28,583 --> 00:24:32,666
+ahead of time so that when this happens,
+that forensic analyst can do their job.
+
+496
+00:24:32,708 --> 00:24:34,083
+Absolutely. I agree with you.
+
+497
+00:24:34,083 --> 00:24:37,750
+I mean, I took a digital forensics class
+and that was really cool and intense.
+
+498
+00:24:37,791 --> 00:24:40,833
+And it is true that is a skill set
+
+499
+00:24:40,833 --> 00:24:45,375
+that not necessarily somebody working in
+that organization will have.
+
+500
+00:24:45,500 --> 00:24:47,625
+And so there's a special skill set
+that you have to learn
+
+501
+00:24:47,625 --> 00:24:49,500
+and you have to practice.
+
+502
+00:24:49,500 --> 00:24:52,500
+And another thing with that is
+I do tend to think about,
+
+503
+00:24:52,500 --> 00:24:57,708
+because I have the understanding
+when I'm doing my software
+
+504
+00:24:57,916 --> 00:25:01,875
+developing, I'm thinking about shift
+left in security by design,
+
+505
+00:25:01,958 --> 00:25:04,125
+where I'm thinking about 
+from the very get go,
+
+506
+00:25:04,125 --> 00:25:07,208
+how am I building this
+with security in mind?
+
+507
+00:25:07,375 --> 00:25:10,083
+And that's something
+that a lot of people don't do
+
+508
+00:25:10,083 --> 00:25:13,500
+because security becomes 
+like an afterthought, or
+
+509
+00:25:13,583 --> 00:25:15,833
+we'll take care of it
+when you get to the point.
+
+510
+00:25:15,833 --> 00:25:19,291
+But then by time you get to the
+the breach or whatever
+
+511
+00:25:19,291 --> 00:25:23,541
+the attack vector
+that gets a compromise, it's too late.
+
+512
+00:25:23,541 --> 00:25:26,750
+And the remediation costs
+are much higher than what it would be
+
+513
+00:25:26,791 --> 00:25:28,625
+if you had put in the time earlier on.
+
+514
+00:25:28,625 --> 00:25:30,458
+But of course, it's all about the race.
+
+515
+00:25:30,458 --> 00:25:31,333
+It's about getting stuff
+
+516
+00:25:31,333 --> 00:25:35,375
+out there for functionality
+and not necessarily about
+
+517
+00:25:35,416 --> 00:25:39,500
+security and functionality, but
+what's going to get the big bucks soon.
+
+518
+00:25:40,791 --> 00:25:41,875
+San, I would be
+
+519
+00:25:41,875 --> 00:25:44,958
+curious, since you did
+just come out of school recently
+
+520
+00:25:44,958 --> 00:25:48,500
+and you've got a better idea
+of what the kids are learning these days,
+
+521
+00:25:50,666 --> 00:25:53,625
+is that the sort of thing
+that is being emphasized now?
+
+522
+00:25:53,625 --> 00:25:55,458
+I mean, it's not like they never said,
+
+523
+00:25:55,458 --> 00:25:58,458
+oh, you should make sure that you have
+your monitoring things in place
+
+524
+00:25:58,458 --> 00:25:59,125
+ahead of time.
+
+525
+00:25:59,125 --> 00:26:02,416
+It's just that we never put an emphasis
+on that in the early days.
+
+526
+00:26:02,416 --> 00:26:04,333
+And then, of course, here
+we are, a bunch of us
+
+527
+00:26:04,333 --> 00:26:07,875
+legacy people messing around
+in development systems that we don't
+
+528
+00:26:07,875 --> 00:26:11,583
+really know how to do all that
+sort of pre preloading, if you will.
+
+529
+00:26:11,666 --> 00:26:15,291
+And now we're around going,
+if we had those logs we could do that,
+
+530
+00:26:15,375 --> 00:26:17,166
+but we don't have them.
+
+531
+00:26:17,166 --> 00:26:19,916
+So I'm curious
+if that is something that's
+
+532
+00:26:19,916 --> 00:26:21,875
+getting more emphasis these days.
+
+533
+00:26:21,875 --> 00:26:22,625
+I would hope so.
+
+534
+00:26:22,625 --> 00:26:23,625
+I have to say, Kimmie, I'm
+
+535
+00:26:23,625 --> 00:26:27,875
+glad you said that because the fact
+that we have a developer here
+
+536
+00:26:27,875 --> 00:26:30,958
+that is talking about security
+from the start and not just trying
+
+537
+00:26:30,958 --> 00:26:34,000
+to slap it on at the end,
+that makes me feel better.
+
+538
+00:26:34,041 --> 00:26:36,541
+I think that is a perfect place to end it.
+
+539
+00:26:36,541 --> 00:26:39,750
+It seems like, San,
+we're in good hands with you at the helm.
+
+540
+00:26:40,000 --> 00:26:43,166
+We will never be breached again,
+so I'm really looking forward to that.
+
+541
+00:26:43,208 --> 00:26:45,583
+Well,
+that's a big that's a big order.
+
+542
+00:26:48,083 --> 00:26:49,875
+A lot of pressure.
+
+543
+00:26:49,875 --> 00:26:52,875
+I know this is going to seem like a
+
+544
+00:26:53,125 --> 00:26:56,125
+cheap like plug,
+but I have to get it in there in that
+
+545
+00:26:56,333 --> 00:26:59,750
+I have to give credit where it's due
+to X-Force Incident Response team,
+
+546
+00:26:59,750 --> 00:27:00,583
+because a lot of the stuff
+
+547
+00:27:00,583 --> 00:27:03,916
+I know about how these are handled 
+is because of them.
+
+548
+00:27:04,416 --> 00:27:07,416
+So if you ever need that, there they are.
+
+549
+00:27:08,208 --> 00:27:11,208
+Shameless plug.
+
+550
+00:27:12,208 --> 00:27:13,458
+You know what? We'll allow it, Nick.
+
+551
+00:27:13,458 --> 00:27:14,083
+Don't worry about it.
+
+552
+00:27:14,083 --> 00:27:18,208
+I think that'll do it for our episode
+today. I want to thank our panelists,
+
+553
+00:27:18,208 --> 00:27:21,541
+Nick, Kimmie, San,
+as well as our producers.
+
+554
+00:27:21,541 --> 00:27:22,750
+Thank you guys so much.
+
+555
+00:27:22,750 --> 00:27:25,041
+Thank you for watching and listening.
+
+556
+00:27:25,041 --> 00:27:28,041
+Don't forget to subscribe
+to Security Intelligence
+
+557
+00:27:28,083 --> 00:27:31,041
+wherever you get your podcasts,
+or on YouTube,
+
+558
+00:27:31,041 --> 00:27:34,333
+so that you never miss an episode.
+And stay safe out there.
