@@ -1,0 +1,319 @@
+﻿1
+00:00:00,520 --> 00:00:04,842
+AI agents work autonomously, and they do so using loops.
+
+2
+00:00:04,842 --> 00:00:14,200
+But the level of autonomy and the form of the loop, well they can differ. So let's take a look at four types of agentic
+
+3
+00:00:14,200 --> 00:00:16,797
+loop and why you might opt for each one.
+
+4
+00:00:16,797 --> 00:00:21,654
+So at a high level, all agentic loops, they share the same basic patterns.
+
+5
+00:00:21,654 --> 00:00:30,491
+So we have an agent and the agent takes in a goal. That is the goal it's going to meet. Then, it performs
+
+6
+00:00:30,525 --> 00:00:37,299
+an action to help it achieve that goal.
+
+7
+00:00:37,299 --> 00:00:44,164
+It might be something like editing a file, or maybe running a command.
+
+8
+00:00:44,164 --> 00:00:57,358
+But next stage in the loop is really that it observes what comes back from the action, so what happened?
+
+9
+00:00:57,379 --> 00:00:58,347
+Maybe like reading some of the output.
+
+10
+00:00:58,347 --> 00:01:04,358
+And then, the next stage in the loop is that it adjusts based upon what it has observed,
+
+11
+00:01:06,253 --> 00:01:10,923
+and it kind of goes round and round again until the job is done.
+
+12
+00:01:10,957 --> 00:01:20,912
+So two things about that. Who sets the goal? And who decides when the loop's done?
+
+13
+00:01:20,912 --> 00:01:22,730
+When the goal is achieved?
+
+14
+00:01:22,730 --> 00:01:30,239
+Well, it's often a human, a human in the loop, so to speak. Not always, but often.
+
+15
+00:01:30,272 --> 00:01:36,277
+So let me introduce the first of the agentic loops I want to cover,
+
+16
+00:01:36,277 --> 00:01:41,468
+the interactive loop. So, the interactive loop is this loop
+
+17
+00:01:41,470 --> 00:01:48,486
+cycle, where human involvement is going to be added in, in two places.
+
+18
+00:01:48,520 --> 00:01:58,061
+So first of all, we have a human here at the start, and the human's job at the start is to set the goal.
+
+19
+00:01:58,094 --> 00:02:03,198
+What do we want the loop to achieve?
+
+20
+00:02:03,198 --> 00:02:06,265
+So the human sets the goal.
+
+21
+00:02:06,265 --> 00:02:18,427
+Now, in practice, what this means is the human types in a prompt specifying what they want, and the human judges at the end as well.
+
+22
+00:02:18,427 --> 00:02:25,466
+So we've got another human step here, where the human judges what has been produced.
+
+23
+00:02:25,466 --> 00:02:34,570
+And they look at this to see. Is the job done? What came back? Is the goal achieved?
+
+24
+00:02:34,570 --> 00:02:42,829
+So if the goal was to upgrade library X, then if the upgrade happened then, well,
+
+25
+00:02:42,863 --> 00:02:46,799
+the human would judge the loop as being done.
+
+26
+00:02:46,833 --> 00:02:56,550
+If it wasn't, or if there's more to do, the human is going type the next prompt and round we go again.
+
+27
+00:02:56,550 --> 00:03:04,283
+So the agent runs inside of the loop, and a person controls when the loop starts, and when the loop ends.
+
+28
+00:03:04,283 --> 00:03:15,280
+So if the task is a bit fuzzy, or there's not really a measurable finish line, an interactive loop with a person controlling start and stop conditions is probably a good idea.
+
+29
+00:03:15,280 --> 00:03:26,297
+but, the interactive loop is hard to scale when the job is basically doing the same thing over and over again.
+
+30
+00:03:26,330 --> 00:03:30,834
+Well, these poor humans will have a lot of judgments to make.
+
+31
+00:03:30,834 --> 00:03:34,678
+So what if we handed that judging job off to the AI?
+
+32
+00:03:35,000 --> 00:03:39,060
+Well, that's the second type of loop, the delegated loop.
+
+33
+00:03:39,060 --> 00:03:41,600
+The human still sets the goal,
+
+34
+00:03:41,680 --> 00:03:45,581
+but the goal comes with a little extra here.
+
+35
+00:03:45,581 --> 00:03:50,934
+The goal comes with a stopping condition.
+
+36
+00:03:50,934 --> 00:03:56,816
+Simply when should the loop actually be done.
+
+37
+00:03:56,816 --> 00:04:03,193
+So, a goal isn't going be upgrade library X, it's going to be something a bit more specific,
+
+38
+00:04:03,226 --> 00:04:09,965
+like upgrade the out of date libraries and stop when the build turns green.
+
+39
+00:04:09,965 --> 00:04:15,219
+Now, at the end of the loop, we now have a check
+
+40
+00:04:15,939 --> 00:04:22,619
+that we go to after adjust and the check is going to judge this
+
+41
+00:04:22,620 --> 00:04:25,119
+stopping condition. And it's an AI check.
+
+42
+00:04:25,119 --> 00:04:32,119
+So every time the agent thinks it's finished after this adjust stage, the check is run. And if it fails,
+
+43
+00:04:32,119 --> 00:04:38,178
+then the agent will go round the loop again.
+
+44
+00:04:38,178 --> 00:04:45,178
+And if it passes, the loop now exits comes out of the check because we think the goal has been completed,
+
+45
+00:04:45,178 --> 00:04:49,076
+and now it goes to another stage.
+
+46
+00:04:49,076 --> 00:04:56,076
+Basically, the result comes back and it's provided for a human to review the result of that job.
+
+47
+00:04:56,076 --> 00:05:08,935
+So the delegated loop here delegates the judging away from a human until it's time to review the finished work.
+
+48
+00:05:08,935 --> 00:05:13,059
+So like go off and do that task I sent you Mr. Agent, and, uh,
+
+49
+00:05:13,059 --> 00:05:17,685
+let me know when you're done, then I'll see how well you did.
+
+50
+00:05:17,719 --> 00:05:23,723
+But a delegated loop still has a human setting the goal and starting the loop.
+
+51
+00:05:23,723 --> 00:05:28,557
+So what if we handed that off as well? Well, that's the third loop. The scheduled loop.
+
+52
+00:05:28,557 --> 00:05:35,486
+Most everything from the delegated loop stays the same in the, there's a check that's going to judge the stopping condition.
+
+53
+00:05:35,486 --> 00:05:41,773
+And the result comes back to a human to review. But what does change here, is how this loop gets started.
+
+54
+00:05:41,773 --> 00:05:46,490
+Because the thing that starts it now is not a person, it's a clock, basically.
+
+55
+00:05:46,490 --> 00:06:01,453
+It's a human writing a goal once, something like find any out-of-date libraries and upgrade them, and then a schedule is going to run it, say, every night.
+
+56
+00:06:01,487 --> 00:06:04,843
+So a scheduled loop suits work that goes stale over time, like libraries going out of date.
+
+57
+00:06:04,843 --> 00:06:12,022
+But it's also really good for work that needs doing recurrently.
+
+58
+00:06:12,022 --> 00:06:19,668
+The human's job is to read what comes back, and when this loop stops being useful to then,
+
+59
+00:06:19,701 --> 00:06:24,205
+we'll cancel the loop when we don't need to keep scheduling it anymore,
+
+60
+00:06:24,205 --> 00:06:33,112
+or to adjust the schedule as needed. So now the clock starts in place of a person having to kick the loop off,
+
+61
+00:06:33,145 --> 00:06:37,749
+but there's still a human reviewing every result.
+
+62
+00:06:37,749 --> 00:06:48,390
+Yeah, what if we handed that one off as well? Well then we have the fourth type of loop, the event-driven loop. And a couple of things change here.
+
+63
+00:06:48,424 --> 00:06:57,547
+So first, the clock is replaced with something else, it's replaced with an event. So the loop only runs when something happens.
+
+64
+00:06:57,549 --> 00:07:09,440
+An event, like a pull request has been opened. And each event is going to kick off its own run of the loop with the goal tailored to whatever the event was about.
+
+65
+00:07:09,474 --> 00:07:18,147
+Now there's still an AI-powered check to decide when that run is done, but now the
+
+66
+00:07:18,181 --> 00:07:23,285
+human review at the end has gone away, and it's replaced with an AI option.
+
+67
+00:07:23,285 --> 00:07:29,089
+Basically another agent, a reviewer agent that now does the checking.
+
+68
+00:07:29,123 --> 00:07:39,563
+Now this is a second agent with its own fresh context, maybe powered by a different AI model, and it looks over the finished work before it moves on.
+
+69
+00:07:39,563 --> 00:07:48,333
+Now, if it approves, the work is done, so we can say the loop is complete, and if there's still more to do,
+
+70
+00:07:48,333 --> 00:07:56,081
+we're in the not done stage and we would go back around the loop again. The loop gets restarted.
+
+71
+00:07:56,081 --> 00:07:58,658
+And if the reviewer
+
+72
+00:07:58,700 --> 00:08:05,579
+agent isn't sure what to do, if it doesn't know if it's done or not done, well, then that's when
+
+73
+00:08:05,579 --> 00:08:12,319
+we go to a human review stage. So at this point, the human will only
+
+74
+00:08:12,359 --> 00:08:18,759
+see certain cases to review. They will effectively only see exceptions at this
+
+75
+00:08:18,759 --> 00:08:25,234
+point. So this is the most autonomous of the four. It's still got a review step,
+
+76
+00:08:25,267 --> 00:08:31,372
+but it's usually an agent doing most of the reviews that are not the exception cases.
+
+77
+00:08:31,405 --> 00:08:38,334
+So that's for agentic loops, an interactive loop, a human starts the loop and judges every turn.
+
+78
+00:08:38,334 --> 00:08:43,097
+A delegated loop keeps the human at the start, but a check does the judging.
+
+79
+00:08:43,097 --> 00:08:52,655
+A scheduled loop has a clock to start it, and an event-driven loop is started by whatever just happened with an agent reviewing the result.
+
+80
+00:08:52,655 --> 00:08:56,315
+Which agentic loops you running today? Let me know in the comments!
