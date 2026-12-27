@@ -1,0 +1,232 @@
+1
+00:00:00,200 --> 00:00:03,973
+Agentic operating systems like OpenClaw and Hermes are super cool
+
+2
+00:00:03,973 --> 00:00:14,146
+because they let you orchestrate teams of agents that actually have access to a lot of the things going on on your computer.
+
+3
+00:00:14,147 --> 00:00:19,265
+So they can touch your email, they can touch your JIRA, they can open the internet,
+
+4
+00:00:19,265 --> 00:00:26,302
+they can see your file systems and their ability to reach for those things is what makes them really powerful and fun to build with,
+
+5
+00:00:26,302 --> 00:00:30,019
+but it also makes them really capable of real harm.
+
+6
+00:00:30,019 --> 00:00:34,935
+And these agents are non-deterministic and they read everything you give them.
+
+7
+00:00:34,935 --> 00:00:46,766
+So if you have a PDF that comes their way, that has some sort of line in it that's hidden in white text, that has malicious instructions to the agent,
+
+8
+00:00:46,766 --> 00:00:48,615
+it might act on that.
+
+9
+00:00:48,615 --> 00:00:56,484
+And in a production environment that puts the data that you're responsible for and the promises that you've made to your customers at risk.
+
+10
+00:00:56,484 --> 00:01:07,666
+Okay. Open-Shell is an open-source project from Nvidia for this problem that actually sandboxes your agentic system
+
+11
+00:01:07,666 --> 00:01:11,808
+and has three components of this technology that we're going to go over today.
+
+12
+00:01:11,808 --> 00:01:20,714
+So the first one is this policy-governed sandbox, and then a supervisor that runs inside of it and then a gateway. 
+
+13
+00:01:20,714 --> 00:01:25,177
+And together that lets you say two things.
+
+14
+00:01:25,177 --> 00:01:32,249
+One, my agent is never going to get my secrets, and two, I am controlling where my agent can go.
+
+15
+00:01:32,529 --> 00:01:37,811
+Open-Shell runs your agent inside a sandbox governed by policy that you write. 
+
+16
+00:01:37,845 --> 00:01:45,985
+That policy covers network egress, file system access and process privileges.
+
+17
+00:01:45,985 --> 00:01:53,549
+Anything that your policy doesn't explicitly allow is denied. So it is default:
+
+18
+00:01:53,549 --> 00:01:55,721
+DENY.
+
+19
+00:01:56,726 --> 00:02:04,315
+So when that prompt injection occurs and your agent dutifully tries to curl your credentials to an attacker-controlled site,
+
+20
+00:02:04,315 --> 00:02:10,508
+the request stops right there because the destination is not in policy.
+
+21
+00:02:10,508 --> 00:02:14,707
+Therefore, your agent can only go to the places that you okay.
+
+22
+00:02:14,707 --> 00:02:23,131
+Now, even if we were working with a destination that was in policy, our secrets and our credentials never actually enter our sandbox.
+
+23
+00:02:23,131 --> 00:02:35,547
+So Open-Shell handles secrets through an abstraction called providers. So you can give your JIRA token to Open-Shell without your agent ever actually seeing it.
+
+24
+00:02:35,547 --> 00:02:39,077
+It's only going to see a placeholder.
+
+25
+00:02:39,866 --> 00:02:47,280
+And at request time, the real key is going to get swapped in, and only for the endpoints that the credential is bound to.
+
+26
+00:02:47,280 --> 00:02:49,735
+In this case that's our JIRA instance.
+
+27
+00:02:49,735 --> 00:02:54,843
+So now if we suppose that somebody tricks our agent into sending the JIRA token somewhere that it's allowed to go,
+
+28
+00:02:54,843 --> 00:03:03,328
+like a GitHub repo where it post issues, there's no real key for our agent to leak because the agent never had it.
+
+29
+00:03:03,649 --> 00:03:10,596
+Open-Shell goes another step further, and when it sees a known placeholder headed to an endpoint it isn't bound to,
+
+30
+00:03:10,596 --> 00:03:14,153
+it rejects the request with a 403 and logs the mismatch.
+
+31
+00:03:14,153 --> 00:03:19,635
+So who and what is exactly doing the blocking and the swapping here?
+
+32
+00:03:19,635 --> 00:03:25,005
+So every sandbox contains a supervisor.
+
+33
+00:03:25,005 --> 00:03:33,990
+Now this is the enforcer. It starts before your agent and pulls its policy and credentials from the gateway,
+
+34
+00:03:33,990 --> 00:03:38,478
+then launches the agent as a restricted child process
+
+35
+00:03:38,478 --> 00:03:46,173
+so that all of the agent's outbound traffic going to go through the supervisor's policy proxy.
+
+36
+00:03:46,173 --> 00:03:54,331
+From the agent side, it's going to look like the network connection is normal and every request gets checked against your policy first.
+
+37
+00:03:54,903 --> 00:03:59,797
+So rules can name the program making connection along with the destination.
+
+38
+00:03:59,797 --> 00:04:09,379
+If you want a GitHub CLI to reach a GitHub API while blocking bear curl or a Python script that could be malicious, you can write exactly that.
+
+39
+00:04:10,321 --> 00:04:16,287
+Now the supervisor gets its instructions from the gateway. Open-Shell's control plane.
+
+40
+00:04:16,287 --> 00:04:22,956
+The gateway provision sandboxes, tracks their state and delivers policy and credentials to each supervisor.
+
+41
+00:04:22,956 --> 00:04:29,984
+Now the gateway decides what the policy is and the supervisor is deciding where it's getting applied.
+
+42
+00:04:29,984 --> 00:04:35,488
+And deploying Open-Shell mostly means configuring the gateway.
+
+43
+00:04:35,488 --> 00:04:41,478
+Now the gateway creates sandboxes through pluggable compute drivers,
+
+44
+00:04:41,478 --> 00:04:48,076
+and the same workflow can spin up a Docker container on your Mac or a pod on OpenShift.
+
+45
+00:04:48,076 --> 00:04:54,556
+Now, today, this project supports Docker, Podman, Kubernetes and MicroVM backed runtimes.
+
+46
+00:04:54,556 --> 00:05:00,436
+The supervisor keeps a live connection back to the gateway and pushes its logs there.
+
+47
+00:05:00,436 --> 00:05:07,449
+From the Open-Shell CLI on your laptop, you can connect to the gateway and from there you can see what the sandbox is actually doing
+
+48
+00:05:07,449 --> 00:05:12,037
+and where the agent is trying to go and update its policy live.
+
+49
+00:05:12,037 --> 00:05:16,835
+So maybe if your agent tries to go to a website you didn't explicitly allow, but don't think it's a bad idea, 
+
+50
+00:05:16,835 --> 00:05:20,221
+you can do that without restarting the sandbox.
+
+51
+00:05:20,221 --> 00:05:25,653
+But file systems and process restrictions are locked in when the sandbox starts,
+
+52
+00:05:25,653 --> 00:05:29,688
+which means changing those requires restarting the sandbox.
+
+53
+00:05:29,688 --> 00:05:36,472
+So make sure you give your sandbox a persistent place to store state.
+
+54
+00:05:36,472 --> 00:05:44,020
+And that's the whole picture. Hermes, OpenClaw or whatever agent you're running now, keeping every tool it had,
+
+55
+00:05:44,020 --> 00:05:48,606
+but with a boundary drawn around it so your agent only reaches what you allow.
+
+56
+00:05:48,606 --> 00:05:55,008
+Never hold your real secrets, and it can be watched and adjusted from outside the sandbox.
+
+57
+00:05:55,008 --> 00:06:02,008
+To try it the Open-Shell quickstart gets a local gateway running with Docker, and on OpenShift the install path is currently marked experimental.
+
+58
+00:06:02,008 --> 00:06:07,387
+Hope you find this project useful. Happy sandboxing!
+
