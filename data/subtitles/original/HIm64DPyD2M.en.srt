@@ -1,0 +1,7733 @@
+﻿1
+00:00:00,000 --> 00:00:01,964
+[SQUEAKING]
+
+2
+00:00:01,964 --> 00:00:03,916
+[RUSTLING]
+
+3
+00:00:03,916 --> 00:00:05,868
+[CLICKING]
+
+4
+00:00:17,120 --> 00:00:18,720
+JOACHIM NEU: Nice
+to meet you all.
+
+5
+00:00:18,720 --> 00:00:22,200
+My name is Joachim, and I'll
+be giving this guest lecture
+
+6
+00:00:22,200 --> 00:00:24,640
+on Consensus 101.
+
+7
+00:00:24,640 --> 00:00:30,880
+And as [? Neha ?] said, this can
+get quite into the weeds today.
+
+8
+00:00:30,880 --> 00:00:34,520
+It's a fairly technical
+topic, so don't
+
+9
+00:00:34,520 --> 00:00:36,480
+hesitate to ask questions.
+
+10
+00:00:36,480 --> 00:00:41,040
+We have a bunch of material, but
+we can flexibly go to the topics
+
+11
+00:00:41,040 --> 00:00:43,400
+that you're more
+interested in and make sure
+
+12
+00:00:43,400 --> 00:00:46,920
+that you're getting the most out
+of it in terms of understanding
+
+13
+00:00:46,920 --> 00:00:50,540
+what happens at the base layer
+of these blockchain protocols,
+
+14
+00:00:50,540 --> 00:00:51,400
+OK.
+
+15
+00:00:51,400 --> 00:00:55,160
+Before we get started, I have to
+give you important disclaimers
+
+16
+00:00:55,160 --> 00:00:57,680
+because I work for
+a VC, none of this
+
+17
+00:00:57,680 --> 00:01:02,000
+is business, investment, tax,
+legal, or any other advice.
+
+18
+00:01:02,000 --> 00:01:06,369
+I'm here purely for
+entertainment purposes.
+
+19
+00:01:06,369 --> 00:01:07,740
+With that, let's get started.
+
+20
+00:01:07,740 --> 00:01:11,520
+So this is a slide of
+recap that you guys
+
+21
+00:01:11,520 --> 00:01:16,200
+have seen, I believe, maybe
+last week or the week before,
+
+22
+00:01:16,200 --> 00:01:17,620
+where you talked about eCash.
+
+23
+00:01:17,620 --> 00:01:21,680
+And the question was, can
+we somehow build a system
+
+24
+00:01:21,680 --> 00:01:26,480
+where users get coins
+or tokens that they
+
+25
+00:01:26,480 --> 00:01:28,620
+can transfer to other users?
+
+26
+00:01:28,620 --> 00:01:31,840
+And the system that
+you guys have seen,
+
+27
+00:01:31,840 --> 00:01:35,860
+is a system in which Alice
+wants to obtain a coin.
+
+28
+00:01:35,860 --> 00:01:39,220
+And the way she does it is she
+comes up with a serial number,
+
+29
+00:01:39,220 --> 00:01:40,520
+sends it to the bank.
+
+30
+00:01:40,520 --> 00:01:46,920
+The bank deducts balance
+from Alice's balance
+
+31
+00:01:46,920 --> 00:01:48,140
+and gives back a coin.
+
+32
+00:01:48,140 --> 00:01:51,640
+And then Alice can spend that
+coin by giving it to Bob.
+
+33
+00:01:51,640 --> 00:01:54,840
+And Bob would then redeem
+the coin at the bank
+
+34
+00:01:54,840 --> 00:01:57,880
+to increase his balance by one.
+
+35
+00:01:57,880 --> 00:02:01,300
+That's the system
+you've seen a while ago.
+
+36
+00:02:01,300 --> 00:02:03,120
+And the question
+that came up here
+
+37
+00:02:03,120 --> 00:02:07,120
+is, what happens if
+Alice double spends?
+
+38
+00:02:07,120 --> 00:02:09,840
+So in particular, what
+if Alice uses the coin
+
+39
+00:02:09,840 --> 00:02:12,840
+that she got from the bank
+and gives it to both Bob
+
+40
+00:02:12,840 --> 00:02:13,960
+and to Carol?
+
+41
+00:02:13,960 --> 00:02:17,360
+And the idea was, well,
+once Bob and Carol come back
+
+42
+00:02:17,360 --> 00:02:18,840
+with that coin to
+the bank and try
+
+43
+00:02:18,840 --> 00:02:22,860
+to redeem it to
+increase their balance,
+
+44
+00:02:22,860 --> 00:02:25,880
+the bank will basically only
+allow the first redemption
+
+45
+00:02:25,880 --> 00:02:27,000
+of that coin.
+
+46
+00:02:27,000 --> 00:02:29,540
+The second redemption
+will not work.
+
+47
+00:02:29,540 --> 00:02:35,720
+And then the question is, well,
+where do we get the bank from?
+
+48
+00:02:35,720 --> 00:02:38,900
+In a decentralized system, who
+should be running the bank?
+
+49
+00:02:38,900 --> 00:02:41,240
+Who can we trust
+to run the bank?
+
+50
+00:02:41,240 --> 00:02:42,960
+And the key
+observation you guys,
+
+51
+00:02:42,960 --> 00:02:45,020
+I think, already
+made at the time,
+
+52
+00:02:45,020 --> 00:02:49,680
+is the bank really follows a
+deterministic algorithm here.
+
+53
+00:02:49,680 --> 00:02:52,160
+So the bank is just
+looking for the coins
+
+54
+00:02:52,160 --> 00:02:54,840
+that come in for redemption.
+
+55
+00:02:54,840 --> 00:02:57,740
+And the bank keeps a list of
+the coins that are outstanding,
+
+56
+00:02:57,740 --> 00:03:00,880
+and the bank cancels
+out the coins
+
+57
+00:03:00,880 --> 00:03:04,720
+once they're being
+redeemed and then adjust
+
+58
+00:03:04,720 --> 00:03:06,260
+the balances accordingly.
+
+59
+00:03:06,260 --> 00:03:10,120
+So ideally, there would
+not be any discretion
+
+60
+00:03:10,120 --> 00:03:11,340
+on the side of the bank.
+
+61
+00:03:14,515 --> 00:03:17,300
+But who can we trust
+to run the bank?
+
+62
+00:03:17,300 --> 00:03:20,360
+If only we had some
+sort of magic computer
+
+63
+00:03:20,360 --> 00:03:24,220
+that is fault tolerant and that
+we can use to run the bank.
+
+64
+00:03:24,220 --> 00:03:27,100
+And that's what basically
+this lecture is about.
+
+65
+00:03:27,100 --> 00:03:29,640
+How do we build this
+magic computer, which
+
+66
+00:03:29,640 --> 00:03:34,000
+is a magic computer, obviously,
+this computer is very magic,
+
+67
+00:03:34,000 --> 00:03:38,280
+that has a couple of
+properties, namely, everybody
+
+68
+00:03:38,280 --> 00:03:40,360
+can read the state
+from this computer,
+
+69
+00:03:40,360 --> 00:03:43,200
+and everybody can provide
+input to this computer using
+
+70
+00:03:43,200 --> 00:03:45,560
+some egalitarian interface.
+
+71
+00:03:45,560 --> 00:03:48,200
+So everybody is on a level
+playing field with respect
+
+72
+00:03:48,200 --> 00:03:50,040
+to interacting
+with that computer.
+
+73
+00:03:50,040 --> 00:03:51,600
+And then also
+importantly, nobody
+
+74
+00:03:51,600 --> 00:03:54,240
+can stop the execution
+of that computer,
+
+75
+00:03:54,240 --> 00:03:58,300
+and nobody can corrupt the
+execution of that computer, OK.
+
+76
+00:03:58,300 --> 00:04:01,120
+The programs on that
+computer, they always run,
+
+77
+00:04:01,120 --> 00:04:04,160
+and they always run correctly.
+
+78
+00:04:04,160 --> 00:04:07,560
+And everybody can interface
+with that computer using
+
+79
+00:04:07,560 --> 00:04:10,120
+the same rules for everybody.
+
+80
+00:04:10,120 --> 00:04:14,180
+If we had such a
+magic computer, well,
+
+81
+00:04:14,180 --> 00:04:17,279
+then building this payment
+system would be easy.
+
+82
+00:04:17,279 --> 00:04:20,320
+We would just put
+the bank's algorithm
+
+83
+00:04:20,320 --> 00:04:22,380
+basically into the computer.
+
+84
+00:04:22,380 --> 00:04:25,480
+The computer would take
+on all these transactions
+
+85
+00:04:25,480 --> 00:04:29,080
+and would then run the algorithm
+and issue decisions as to
+
+86
+00:04:29,080 --> 00:04:32,720
+whether or not a certain
+redemption of a coin is accepted
+
+87
+00:04:32,720 --> 00:04:34,040
+or not.
+
+88
+00:04:34,040 --> 00:04:36,620
+So this is recap.
+
+89
+00:04:36,620 --> 00:04:39,180
+Now the question is, where
+do we get that computer from?
+
+90
+00:04:39,180 --> 00:04:43,180
+We don't have these
+magic computers.
+
+91
+00:04:43,180 --> 00:04:45,560
+All we have are
+physical computers
+
+92
+00:04:45,560 --> 00:04:50,480
+in the real world under the
+control of human parties.
+
+93
+00:04:50,480 --> 00:04:53,540
+And as soon as there is a
+human next to the computer,
+
+94
+00:04:53,540 --> 00:04:55,680
+that human can turn
+off that computer,
+
+95
+00:04:55,680 --> 00:04:58,827
+and there goes your--
+stop the execution.
+
+96
+00:04:58,827 --> 00:05:00,660
+Nobody should be able
+to stop the execution.
+
+97
+00:05:00,660 --> 00:05:05,000
+Well, this person can stop the
+execution of that computer.
+
+98
+00:05:05,000 --> 00:05:07,840
+Maybe the person can tamper
+with the physical hardware
+
+99
+00:05:07,840 --> 00:05:10,960
+of that computer and thereby,
+also, mess and corrupt
+
+100
+00:05:10,960 --> 00:05:12,940
+the execution of that computer.
+
+101
+00:05:12,940 --> 00:05:16,840
+So we have a bunch
+of computers, though.
+
+102
+00:05:16,840 --> 00:05:19,760
+And what they can do is they
+can send each other messages
+
+103
+00:05:19,760 --> 00:05:21,520
+in a network.
+
+104
+00:05:21,520 --> 00:05:23,760
+And the idea of getting
+to a magic computer
+
+105
+00:05:23,760 --> 00:05:27,720
+now is, can we come up with
+a protocol with which we
+
+106
+00:05:27,720 --> 00:05:30,560
+can basically-- we can't
+have that magic computer
+
+107
+00:05:30,560 --> 00:05:31,700
+as a physical computer.
+
+108
+00:05:31,700 --> 00:05:33,460
+Can we emulate that computer?
+
+109
+00:05:33,460 --> 00:05:36,260
+Can we virtualize that computer?
+
+110
+00:05:36,260 --> 00:05:37,740
+Can we simulate that computer?
+
+111
+00:05:37,740 --> 00:05:40,240
+Can we have a
+protocol from which
+
+112
+00:05:40,240 --> 00:05:42,100
+there emerges such
+a magic computer,
+
+113
+00:05:42,100 --> 00:05:44,440
+but the computer
+isn't physically,
+
+114
+00:05:44,440 --> 00:05:48,640
+in any one particular computer,
+rather, it's in the sky?
+
+115
+00:05:48,640 --> 00:05:51,160
+So that's that picture of
+building a magic computer
+
+116
+00:05:51,160 --> 00:05:51,780
+in the sky.
+
+117
+00:05:51,780 --> 00:05:54,040
+And how would that
+actually work, or how
+
+118
+00:05:54,040 --> 00:05:57,200
+would we go about this,
+the general layout
+
+119
+00:05:57,200 --> 00:06:01,620
+of designing such a system
+in the bank setting here?
+
+120
+00:06:01,620 --> 00:06:04,800
+The key problem we
+need to solve, I argue,
+
+121
+00:06:04,800 --> 00:06:08,480
+is that of ordering
+the transactions that
+
+122
+00:06:08,480 --> 00:06:10,700
+should go into that computer.
+
+123
+00:06:10,700 --> 00:06:14,820
+If we have a deterministic
+algorithm like the bank,
+
+124
+00:06:14,820 --> 00:06:18,240
+if only our computers could
+all agree in which order
+
+125
+00:06:18,240 --> 00:06:22,640
+we're going to process
+these incoming transactions,
+
+126
+00:06:22,640 --> 00:06:26,660
+then we would all be running
+a replica of the algorithm,
+
+127
+00:06:26,660 --> 00:06:29,880
+and we would all reach
+the same decisions.
+
+128
+00:06:29,880 --> 00:06:32,920
+So this setting is called
+state-machine replication
+
+129
+00:06:32,920 --> 00:06:35,040
+because that's
+exactly what we do.
+
+130
+00:06:35,040 --> 00:06:38,080
+We try to come up
+with a protocol
+
+131
+00:06:38,080 --> 00:06:42,140
+where we run a protocol among
+all the real-world parties from,
+
+132
+00:06:42,140 --> 00:06:47,080
+which allows them to each have
+a copy of a particular state
+
+133
+00:06:47,080 --> 00:06:50,400
+machine, which is our
+application logic.
+
+134
+00:06:50,400 --> 00:06:54,240
+And note this, we're going
+through this exercise
+
+135
+00:06:54,240 --> 00:06:59,560
+with the bank, but this works
+for any deterministic algorithm.
+
+136
+00:06:59,560 --> 00:07:03,020
+So maybe you want to use
+this in a voting system,
+
+137
+00:07:03,020 --> 00:07:05,440
+or more abstractly,
+maybe you want
+
+138
+00:07:05,440 --> 00:07:08,040
+to use this to
+replicate the database.
+
+139
+00:07:08,040 --> 00:07:10,840
+Whatever deterministic
+application state machine
+
+140
+00:07:10,840 --> 00:07:12,080
+you have there.
+
+141
+00:07:12,080 --> 00:07:14,040
+So the key component,
+and that's what
+
+142
+00:07:14,040 --> 00:07:17,960
+we'll be studying for
+the rest of this lecture,
+
+143
+00:07:17,960 --> 00:07:21,260
+is building these
+ordering protocols.
+
+144
+00:07:21,260 --> 00:07:23,760
+We call them State-Machine
+Replication consensus protocols
+
+145
+00:07:23,760 --> 00:07:26,520
+or SMR consensus protocols.
+
+146
+00:07:26,520 --> 00:07:29,252
+Are there any questions?
+
+147
+00:07:29,252 --> 00:07:33,560
+AUDIENCE: Can we get to say
+something about terminations,
+
+148
+00:07:33,560 --> 00:07:36,280
+whether a thing
+terminates or not?
+
+149
+00:07:36,280 --> 00:07:38,440
+JOACHIM NEU: Very
+good, so the question
+
+150
+00:07:38,440 --> 00:07:41,040
+is, do we have to say
+something about termination?
+
+151
+00:07:41,040 --> 00:07:46,360
+So we will see a property that
+goes into that direction in one
+
+152
+00:07:46,360 --> 00:07:47,560
+moment.
+
+153
+00:07:47,560 --> 00:07:52,720
+Just think about the fact that
+this process, this protocol,
+
+154
+00:07:52,720 --> 00:07:54,480
+is long running.
+
+155
+00:07:54,480 --> 00:07:57,220
+So it just keeps going.
+
+156
+00:07:57,220 --> 00:07:59,680
+It never really terminates.
+
+157
+00:07:59,680 --> 00:08:03,200
+But I think what
+you're pointing to is
+
+158
+00:08:03,200 --> 00:08:05,440
+we want it to take decisions.
+
+159
+00:08:05,440 --> 00:08:08,020
+So when there's a
+transaction coming in,
+
+160
+00:08:08,020 --> 00:08:11,340
+it should eventually decide
+where that transaction goes.
+
+161
+00:08:11,340 --> 00:08:14,040
+And that's exactly
+where we're going now.
+
+162
+00:08:14,040 --> 00:08:19,100
+So we want to zoom into
+this box some more,
+
+163
+00:08:19,100 --> 00:08:24,220
+and look at the interface that
+we're trying to implement.
+
+164
+00:08:24,220 --> 00:08:25,700
+What is this box?
+
+165
+00:08:25,700 --> 00:08:27,340
+What is this abstraction?
+
+166
+00:08:27,340 --> 00:08:31,160
+What I draw here as
+a box, what interface
+
+167
+00:08:31,160 --> 00:08:33,480
+does that protocol have?
+
+168
+00:08:33,480 --> 00:08:37,167
+So what's the state-machine
+replication problem
+
+169
+00:08:37,167 --> 00:08:39,000
+that we're trying to
+solve that we're trying
+
+170
+00:08:39,000 --> 00:08:40,840
+to design a protocol for?
+
+171
+00:08:40,840 --> 00:08:45,600
+So we have a bunch of nodes,
+and there's input transactions
+
+172
+00:08:45,600 --> 00:08:47,160
+that come to these nodes.
+
+173
+00:08:47,160 --> 00:08:50,640
+And necessarily, if
+the input transactions
+
+174
+00:08:50,640 --> 00:08:53,200
+arrived at all the
+nodes in the same order,
+
+175
+00:08:53,200 --> 00:08:56,600
+and if we could guarantee that,
+then the problem would be easy.
+
+176
+00:08:56,600 --> 00:08:59,800
+If we always knew that
+there's three transactions.
+
+177
+00:08:59,800 --> 00:09:01,560
+We have five nodes.
+
+178
+00:09:01,560 --> 00:09:05,068
+All of the nodes see blue first
+and then green and then orange,
+
+179
+00:09:05,068 --> 00:09:06,360
+then the problem would be easy.
+
+180
+00:09:06,360 --> 00:09:09,560
+We just say, oh, I take the
+input ordering, I output it,
+
+181
+00:09:09,560 --> 00:09:11,100
+and then I have ordered them.
+
+182
+00:09:11,100 --> 00:09:13,700
+And everybody agrees,
+perfectly fine.
+
+183
+00:09:13,700 --> 00:09:17,040
+So part of the problem is
+the fact that these input
+
+184
+00:09:17,040 --> 00:09:20,560
+transactions, they arrive
+in no particular order
+
+185
+00:09:20,560 --> 00:09:22,360
+among these nodes.
+
+186
+00:09:22,360 --> 00:09:25,920
+And then the nodes can
+send each other messages.
+
+187
+00:09:25,920 --> 00:09:27,140
+They run some protocol.
+
+188
+00:09:27,140 --> 00:09:30,020
+There is an algorithm
+that each node runs.
+
+189
+00:09:30,020 --> 00:09:32,920
+And the algorithm says something
+like take input transactions,
+
+190
+00:09:32,920 --> 00:09:34,980
+put them in a
+block, for example,
+
+191
+00:09:34,980 --> 00:09:37,520
+send the block to other
+people, receive all the blocks
+
+192
+00:09:37,520 --> 00:09:38,900
+that other people
+are sending me,
+
+193
+00:09:38,900 --> 00:09:41,280
+put them in a certain
+data structure.
+
+194
+00:09:41,280 --> 00:09:42,220
+And then what?
+
+195
+00:09:42,220 --> 00:09:46,040
+And then at some point, we
+need to declare output logs.
+
+196
+00:09:46,040 --> 00:09:49,280
+The whole goal here is
+take input transactions
+
+197
+00:09:49,280 --> 00:09:51,920
+and agree on an output log.
+
+198
+00:09:51,920 --> 00:09:55,920
+So at every point
+in time, every node
+
+199
+00:09:55,920 --> 00:10:00,600
+has some of an ordering
+of input transactions.
+
+200
+00:10:00,600 --> 00:10:01,100
+Yes.
+
+201
+00:10:01,100 --> 00:10:02,767
+PROFESSOR: I do want
+to say, why can't I
+
+202
+00:10:02,767 --> 00:10:04,780
+just order the transactions
+by their timestamp?
+
+203
+00:10:04,780 --> 00:10:06,560
+JOACHIM NEU: Oh,
+very good, yes, what
+
+204
+00:10:06,560 --> 00:10:10,240
+would happen if the
+transactions have a timestamp,
+
+205
+00:10:10,240 --> 00:10:15,520
+and they can just declare
+what time they come from?
+
+206
+00:10:15,520 --> 00:10:17,440
+What would go wrong?
+
+207
+00:10:17,440 --> 00:10:23,300
+If this was the bank, how
+would you rob the bank?
+
+208
+00:10:23,300 --> 00:10:26,220
+AUDIENCE: If they had exactly
+the same timestamp, how
+
+209
+00:10:26,220 --> 00:10:26,720
+would they--
+
+210
+00:10:26,720 --> 00:10:30,800
+JOACHIM NEU: For example, what
+happens if two transactions
+
+211
+00:10:30,800 --> 00:10:33,320
+have the same timestamp?
+
+212
+00:10:33,320 --> 00:10:35,640
+What happens if I
+have a transaction,
+
+213
+00:10:35,640 --> 00:10:37,520
+and then I send it
+with one timestamp
+
+214
+00:10:37,520 --> 00:10:41,510
+to you and with a slightly
+different timestamp to Neha?
+
+215
+00:10:41,510 --> 00:10:45,190
+So because the transactions
+come from Alice,
+
+216
+00:10:45,190 --> 00:10:46,610
+Alice is trying to double spend.
+
+217
+00:10:46,610 --> 00:10:49,530
+So Alice is a malicious
+participant of the system,
+
+218
+00:10:49,530 --> 00:10:52,410
+so we can't trust
+the transactions.
+
+219
+00:10:54,990 --> 00:10:57,950
+OK, so this is the interface.
+
+220
+00:10:57,950 --> 00:11:01,730
+If you think of this as
+a system diagram as a box
+
+221
+00:11:01,730 --> 00:11:03,790
+and you're wondering
+about what's
+
+222
+00:11:03,790 --> 00:11:05,810
+the surface of that box
+that we're designing?
+
+223
+00:11:05,810 --> 00:11:07,373
+There's input transactions.
+
+224
+00:11:07,373 --> 00:11:08,790
+Then there's some
+stuff that we're
+
+225
+00:11:08,790 --> 00:11:11,670
+running among a bunch of
+nodes, and then every node
+
+226
+00:11:11,670 --> 00:11:15,150
+declares an output log
+at every point in time.
+
+227
+00:11:15,150 --> 00:11:19,190
+And now what do we want in
+order for such a protocol
+
+228
+00:11:19,190 --> 00:11:23,270
+to actually meaningfully
+implement ordering?
+
+229
+00:11:23,270 --> 00:11:28,750
+What properties do
+we want of these logs
+
+230
+00:11:28,750 --> 00:11:32,070
+to claim that we have
+solved the problem?
+
+231
+00:11:32,070 --> 00:11:36,130
+OK, what are the
+requirements that we want?
+
+232
+00:11:36,130 --> 00:11:39,830
+Does that make sense?
+
+233
+00:11:39,830 --> 00:11:44,190
+What do we want from
+this box, any proposals?
+
+234
+00:11:44,190 --> 00:11:46,990
+So if for example, this
+box does the following,
+
+235
+00:11:46,990 --> 00:11:49,310
+you just take input
+transaction, then
+
+236
+00:11:49,310 --> 00:11:52,910
+everybody locally picks
+a random transaction
+
+237
+00:11:52,910 --> 00:11:56,910
+and outputs it into the output,
+that would not be good, right?
+
+238
+00:11:56,910 --> 00:11:58,310
+Why would that not be good?
+
+239
+00:12:00,910 --> 00:12:03,967
+PROFESSOR: Might be confused
+about who's paying whom, right?
+
+240
+00:12:03,967 --> 00:12:05,550
+JOACHIM NEU: Right,
+so for example, we
+
+241
+00:12:05,550 --> 00:12:08,870
+would be taking different
+transactions as our first output
+
+242
+00:12:08,870 --> 00:12:10,710
+transaction.
+
+243
+00:12:10,710 --> 00:12:14,030
+So in order to
+solve this problem,
+
+244
+00:12:14,030 --> 00:12:15,870
+the first requirement
+we have is what
+
+245
+00:12:15,870 --> 00:12:18,430
+we call safety, which
+is that the output logs
+
+246
+00:12:18,430 --> 00:12:23,390
+should be consistent across
+nodes and across time.
+
+247
+00:12:23,390 --> 00:12:26,870
+So you see here, for
+example, this log that
+
+248
+00:12:26,870 --> 00:12:30,910
+node q output at outputs at
+time t, is shorter than the log
+
+249
+00:12:30,910 --> 00:12:32,610
+that node r outputs at time t.
+
+250
+00:12:32,610 --> 00:12:33,610
+Is that a problem?
+
+251
+00:12:40,670 --> 00:12:42,770
+Who's happy with that?
+
+252
+00:12:42,770 --> 00:12:44,090
+Who is not happy with that?
+
+253
+00:12:47,358 --> 00:12:48,650
+PROFESSOR: Who's happy with it?
+
+254
+00:12:48,650 --> 00:12:51,383
+Who thinks it's fine?
+
+255
+00:12:51,383 --> 00:12:52,550
+You have to raise your hand.
+
+256
+00:12:52,550 --> 00:12:55,810
+JOACHIM NEU: [LAUGHS]
+You're happy with it?
+
+257
+00:12:55,810 --> 00:12:59,632
+AUDIENCE: I think it's
+a solvable problem.
+
+258
+00:12:59,632 --> 00:13:01,090
+JOACHIM NEU: You
+want to elaborate?
+
+259
+00:13:01,090 --> 00:13:02,465
+AUDIENCE: Oh, what
+I would say is
+
+260
+00:13:02,465 --> 00:13:08,670
+the log long q is a prefix
+of the other two blocks.
+
+261
+00:13:08,670 --> 00:13:10,050
+JOACHIM NEU: Exactly.
+
+262
+00:13:10,050 --> 00:13:11,530
+AUDIENCE: So it's
+not inconsistent.
+
+263
+00:13:11,530 --> 00:13:14,110
+JOACHIM NEU: Exactly, so
+you're pointing out this still,
+
+264
+00:13:14,110 --> 00:13:15,485
+[? sad, ?] even
+though they don't
+
+265
+00:13:15,485 --> 00:13:18,970
+have identical output
+log just yet, so far,
+
+266
+00:13:18,970 --> 00:13:20,390
+nothing has gone wrong.
+
+267
+00:13:20,390 --> 00:13:22,250
+Because everything's
+still consistent.
+
+268
+00:13:22,250 --> 00:13:24,270
+They agree that
+the first position
+
+269
+00:13:24,270 --> 00:13:25,730
+should be the blue transaction.
+
+270
+00:13:25,730 --> 00:13:28,010
+The second position should
+be the green transaction.
+
+271
+00:13:28,010 --> 00:13:30,790
+The third position,
+this node r thinks
+
+272
+00:13:30,790 --> 00:13:32,350
+should be the
+orange transaction.
+
+273
+00:13:32,350 --> 00:13:34,770
+Node q doesn't know yet.
+
+274
+00:13:34,770 --> 00:13:38,470
+But it also doesn't say
+anything conflicting with that.
+
+275
+00:13:38,470 --> 00:13:41,290
+So this, so far, is still OK.
+
+276
+00:13:41,290 --> 00:13:43,370
+This is satisfy safety.
+
+277
+00:13:43,370 --> 00:13:44,910
+Is safety enough?
+
+278
+00:13:44,910 --> 00:13:47,350
+Now I'm looking
+for the condition
+
+279
+00:13:47,350 --> 00:13:50,193
+that you were asking
+about earlier.
+
+280
+00:13:50,193 --> 00:13:51,110
+AUDIENCE: Termination.
+
+281
+00:13:51,110 --> 00:13:52,360
+JOACHIM NEU: Termination, yes.
+
+282
+00:13:55,448 --> 00:13:57,990
+AUDIENCE: Oh, you don't know
+whether that one will eventually
+
+283
+00:13:57,990 --> 00:13:58,930
+get to the other.
+
+284
+00:13:58,930 --> 00:14:03,910
+JOACHIM NEU: Excellent, yes, so
+we need something more than just
+
+285
+00:14:03,910 --> 00:14:05,170
+a safety property.
+
+286
+00:14:05,170 --> 00:14:06,850
+We can say it even more extreme.
+
+287
+00:14:06,850 --> 00:14:10,150
+Can somebody come up with
+a protocol that has safety,
+
+288
+00:14:10,150 --> 00:14:11,610
+just it's always safe?
+
+289
+00:14:20,210 --> 00:14:20,710
+Yes.
+
+290
+00:14:20,710 --> 00:14:22,543
+AUDIENCE: Just never
+accept any transaction.
+
+291
+00:14:22,543 --> 00:14:26,550
+JOACHIM NEU: Perfect, right, so
+if our protocol was just always
+
+292
+00:14:26,550 --> 00:14:30,830
+output empty log, that
+would be perfectly safe.
+
+293
+00:14:30,830 --> 00:14:34,230
+We never disagree on
+anything because we never
+
+294
+00:14:34,230 --> 00:14:35,870
+decide anything.
+
+295
+00:14:35,870 --> 00:14:38,350
+So safety by itself
+is not enough.
+
+296
+00:14:38,350 --> 00:14:42,050
+We need this termination-ish
+property, OK.
+
+297
+00:14:42,050 --> 00:14:44,910
+So safety is bad
+things don't happen.
+
+298
+00:14:44,910 --> 00:14:49,050
+But what you're pointing out
+is, if no good things happen,
+
+299
+00:14:49,050 --> 00:14:51,250
+that by itself is
+not good enough.
+
+300
+00:14:51,250 --> 00:14:57,590
+So the other side of this
+coin is the liveness property,
+
+301
+00:14:57,590 --> 00:15:01,550
+which is that whenever there is
+an input transaction, that input
+
+302
+00:15:01,550 --> 00:15:04,750
+transaction should make
+it to honest nodes,
+
+303
+00:15:04,750 --> 00:15:08,390
+to the nodes' output
+logs eventually.
+
+304
+00:15:08,390 --> 00:15:11,030
+The protocol should
+eventually take a decision
+
+305
+00:15:11,030 --> 00:15:14,390
+on the transaction and assign
+it its place in the execution
+
+306
+00:15:14,390 --> 00:15:18,750
+order, OK.
+
+307
+00:15:18,750 --> 00:15:21,150
+So liveness is
+good things happen.
+
+308
+00:15:21,150 --> 00:15:22,970
+Safety is bad
+things don't happen.
+
+309
+00:15:22,970 --> 00:15:26,250
+If you have both of the things,
+then good things happen,
+
+310
+00:15:26,250 --> 00:15:32,510
+and bad things don't happen, and
+that's where you want to be, OK.
+
+311
+00:15:32,510 --> 00:15:36,990
+So we've already seen this point
+that one of these properties
+
+312
+00:15:36,990 --> 00:15:39,170
+is easy to achieve
+without the other.
+
+313
+00:15:39,170 --> 00:15:41,370
+Maybe we'll go through
+the other exercise.
+
+314
+00:15:41,370 --> 00:15:45,710
+What is a protocol that has
+only liveness but not safety?
+
+315
+00:15:45,710 --> 00:15:48,295
+Any proposals?
+
+316
+00:15:48,295 --> 00:15:49,670
+AUDIENCE: Just
+randomly pick one.
+
+317
+00:15:49,670 --> 00:15:51,470
+JOACHIM NEU: Yes, just
+pick any transaction
+
+318
+00:15:51,470 --> 00:15:52,810
+and declare it in the output.
+
+319
+00:15:52,810 --> 00:15:55,190
+Take whatever transactions
+you see, and just
+
+320
+00:15:55,190 --> 00:15:57,250
+put them into the output.
+
+321
+00:15:57,250 --> 00:16:00,550
+So if you design a protocol that
+only has liveness but doesn't
+
+322
+00:16:00,550 --> 00:16:02,950
+have safety, that's also easy.
+
+323
+00:16:02,950 --> 00:16:04,970
+Safety without
+liveness is also easy.
+
+324
+00:16:04,970 --> 00:16:08,830
+So it's really key you have
+both of these properties.
+
+325
+00:16:08,830 --> 00:16:10,270
+The problem becomes
+hard once you
+
+326
+00:16:10,270 --> 00:16:13,510
+want both of these properties.
+
+327
+00:16:13,510 --> 00:16:16,350
+The other thing we
+should point out here,
+
+328
+00:16:16,350 --> 00:16:20,210
+is there is no ground
+truth on the ordering,
+
+329
+00:16:20,210 --> 00:16:22,750
+It's not like we're
+trying to find out
+
+330
+00:16:22,750 --> 00:16:25,590
+what is the real order
+of these transactions.
+
+331
+00:16:25,590 --> 00:16:30,630
+There's no from the outside--
+
+332
+00:16:30,630 --> 00:16:33,150
+yeah, ground truth order
+that we're trying to find.
+
+333
+00:16:33,150 --> 00:16:39,270
+This problem is inherently up
+to the decision of the protocol.
+
+334
+00:16:39,270 --> 00:16:44,950
+Also note, ever since
+slide number two or three,
+
+335
+00:16:44,950 --> 00:16:47,410
+we haven't talked about
+our application much.
+
+336
+00:16:47,410 --> 00:16:50,910
+This is agnostic to
+what the transactions
+
+337
+00:16:50,910 --> 00:16:53,610
+actually mean, the semantics
+of the transactions.
+
+338
+00:16:53,610 --> 00:16:58,070
+It's purely an ordering
+problem that we're
+
+339
+00:16:58,070 --> 00:16:59,410
+running among these nodes.
+
+340
+00:16:59,410 --> 00:17:03,870
+And just as a historic remark,
+this is an old computer science
+
+341
+00:17:03,870 --> 00:17:06,630
+problem that has been
+studied since the 1980s.
+
+342
+00:17:06,630 --> 00:17:10,550
+Now you're like, what the hell
+have they been doing since
+
+343
+00:17:10,550 --> 00:17:11,450
+the 1980s?
+
+344
+00:17:11,450 --> 00:17:13,650
+Why is this so hard?
+
+345
+00:17:13,650 --> 00:17:14,930
+So why is the problem hard?
+
+346
+00:17:14,930 --> 00:17:17,630
+Because we're not
+just interested
+
+347
+00:17:17,630 --> 00:17:21,410
+in this benign setting where
+everything is nice and dandy,
+
+348
+00:17:21,410 --> 00:17:23,869
+but actually maybe
+some of these computers
+
+349
+00:17:23,869 --> 00:17:26,270
+aren't following the
+rules of the protocol.
+
+350
+00:17:26,270 --> 00:17:28,250
+They deviate from the protocol.
+
+351
+00:17:28,250 --> 00:17:30,330
+Also nodes send
+each other messages,
+
+352
+00:17:30,330 --> 00:17:33,510
+but these messages don't
+arrive instantly everywhere.
+
+353
+00:17:33,510 --> 00:17:36,310
+They undergo a certain delay.
+
+354
+00:17:36,310 --> 00:17:38,630
+Sometimes the delay
+may be really bad.
+
+355
+00:17:38,630 --> 00:17:41,050
+There could be what we
+call a network partition,
+
+356
+00:17:41,050 --> 00:17:43,630
+and there could be a time
+during which some of these nodes
+
+357
+00:17:43,630 --> 00:17:46,310
+can't talk to each other at all.
+
+358
+00:17:46,310 --> 00:17:50,510
+And so what's immediately
+clear, hopefully from this,
+
+359
+00:17:50,510 --> 00:17:54,550
+is we can't hope to satisfy
+these properties for all output
+
+360
+00:17:54,550 --> 00:17:56,950
+logs of all nodes,
+but we can only
+
+361
+00:17:56,950 --> 00:18:00,430
+hope to do it for the
+output logs of honest nodes.
+
+362
+00:18:00,430 --> 00:18:03,910
+So all of these statements are
+with respect to honest nodes.
+
+363
+00:18:03,910 --> 00:18:06,030
+Why can we not talk
+about adversary?
+
+364
+00:18:06,030 --> 00:18:08,110
+Adversary nodes,
+output logs, well, they
+
+365
+00:18:08,110 --> 00:18:11,910
+can just declare their output
+log to be whatever they want.
+
+366
+00:18:11,910 --> 00:18:13,850
+So this only holds
+for honest nodes.
+
+367
+00:18:13,850 --> 00:18:16,670
+And it's also clear
+that probably we
+
+368
+00:18:16,670 --> 00:18:19,210
+can't do that in the
+worst possible settings.
+
+369
+00:18:19,210 --> 00:18:23,670
+If the network is such that
+nobody can talk to anybody ever,
+
+370
+00:18:23,670 --> 00:18:29,630
+or if the setting is such that
+pretty much everybody is bad,
+
+371
+00:18:29,630 --> 00:18:32,310
+then probably it's going to
+be hard to solve this problem
+
+372
+00:18:32,310 --> 00:18:36,670
+and to come up with protocols
+that solve this problem.
+
+373
+00:18:36,670 --> 00:18:40,510
+So we'll solve this
+under certain conditions
+
+374
+00:18:40,510 --> 00:18:42,970
+on the adversary and
+on the network delay.
+
+375
+00:18:42,970 --> 00:18:45,710
+And we're going to
+see some examples
+
+376
+00:18:45,710 --> 00:18:47,870
+of what these
+conditions look like
+
+377
+00:18:47,870 --> 00:18:51,230
+and what these
+protocols look like.
+
+378
+00:18:51,230 --> 00:18:53,830
+Before we go there,
+I want to fill
+
+379
+00:18:53,830 --> 00:18:58,750
+in one kind of extra
+layer of detail, which
+
+380
+00:18:58,750 --> 00:19:02,770
+is I write everything
+here in English language,
+
+381
+00:19:02,770 --> 00:19:05,870
+but all of this has a very
+precise kind of meaning.
+
+382
+00:19:05,870 --> 00:19:09,310
+So this goes a little
+bit in the direction
+
+383
+00:19:09,310 --> 00:19:10,510
+of what you said earlier.
+
+384
+00:19:10,510 --> 00:19:12,470
+What does it mean
+to be inconsistent,
+
+385
+00:19:12,470 --> 00:19:15,510
+or what does it mean for
+output logs to be consistent?
+
+386
+00:19:15,510 --> 00:19:17,050
+It means exactly this.
+
+387
+00:19:17,050 --> 00:19:20,790
+You look at any two honest
+nodes p and p prime.
+
+388
+00:19:20,790 --> 00:19:24,770
+You look at any two
+times t and t prime.
+
+389
+00:19:24,770 --> 00:19:28,350
+And you want that the
+log output by p at time t
+
+390
+00:19:28,350 --> 00:19:32,690
+is a prefix of the log
+output by p prime at t prime,
+
+391
+00:19:32,690 --> 00:19:35,570
+or vice versa.
+
+392
+00:19:35,570 --> 00:19:39,270
+So that exactly is what
+we mean by consistent
+
+393
+00:19:39,270 --> 00:19:41,570
+across honest nodes and time.
+
+394
+00:19:41,570 --> 00:19:45,070
+You fix any two points
+in time, any two nodes.
+
+395
+00:19:45,070 --> 00:19:46,830
+You look at their output logs.
+
+396
+00:19:46,830 --> 00:19:50,150
+And you want that one of them
+is a prefix of the other.
+
+397
+00:19:50,150 --> 00:19:52,830
+That is what it means
+to be consistent.
+
+398
+00:19:52,830 --> 00:19:55,870
+That is what the
+safety property is.
+
+399
+00:19:55,870 --> 00:19:57,290
+And what's the
+liveness property?
+
+400
+00:19:57,290 --> 00:20:01,030
+The liveness property is
+for every input transaction,
+
+401
+00:20:01,030 --> 00:20:03,790
+we need to decide it,
+which means it needs
+
+402
+00:20:03,790 --> 00:20:06,110
+to make it to the output logs.
+
+403
+00:20:06,110 --> 00:20:07,750
+Which output logs?
+
+404
+00:20:07,750 --> 00:20:11,670
+Well, the output logs
+of all honest nodes
+
+405
+00:20:11,670 --> 00:20:14,630
+after some point in time.
+
+406
+00:20:14,630 --> 00:20:16,510
+So for every input
+transaction, there
+
+407
+00:20:16,510 --> 00:20:19,470
+is some point in
+time in the future,
+
+408
+00:20:19,470 --> 00:20:21,430
+such that for all
+the points in time
+
+409
+00:20:21,430 --> 00:20:24,930
+after that, in every
+honest output log,
+
+410
+00:20:24,930 --> 00:20:28,230
+the transaction is in there.
+
+411
+00:20:28,230 --> 00:20:31,630
+That's what the
+liveness property is.
+
+412
+00:20:31,630 --> 00:20:34,630
+And now you can
+imagine, depending
+
+413
+00:20:34,630 --> 00:20:36,830
+on what assumptions we make
+about the network, what
+
+414
+00:20:36,830 --> 00:20:44,510
+assumptions we make about the
+adversary, what constitutes
+
+415
+00:20:44,510 --> 00:20:46,730
+the set of nodes that
+we're considering,
+
+416
+00:20:46,730 --> 00:20:51,230
+we get different protocols
+that solve that problem.
+
+417
+00:20:51,230 --> 00:20:56,530
+So that's where a whole zoo of
+protocols basically opens up.
+
+418
+00:20:56,530 --> 00:20:58,270
+And we'll see some examples now.
+
+419
+00:20:58,270 --> 00:21:01,090
+So let's look into
+these three conditions.
+
+420
+00:21:01,090 --> 00:21:02,850
+What constitutes a set of nodes?
+
+421
+00:21:02,850 --> 00:21:04,990
+What are the network
+delay models?
+
+422
+00:21:04,990 --> 00:21:09,670
+And what are the behaviors
+of adversary nodes
+
+423
+00:21:09,670 --> 00:21:10,990
+that we're interested in?
+
+424
+00:21:10,990 --> 00:21:15,950
+So set of nodes, what is--
+
+425
+00:21:15,950 --> 00:21:17,330
+it's almost philosophical.
+
+426
+00:21:17,330 --> 00:21:19,830
+What is one node?
+
+427
+00:21:19,830 --> 00:21:24,430
+How do we stop an adversary from
+pretending, an adversary node
+
+428
+00:21:24,430 --> 00:21:28,050
+from pretending to have an
+inflated number of nodes?
+
+429
+00:21:28,050 --> 00:21:29,650
+I run my computer.
+
+430
+00:21:29,650 --> 00:21:31,010
+I'm an adversary.
+
+431
+00:21:31,010 --> 00:21:32,030
+I run my computer.
+
+432
+00:21:32,030 --> 00:21:35,450
+Instead of running the program
+you asked me to run only once,
+
+433
+00:21:35,450 --> 00:21:37,110
+I run it three times.
+
+434
+00:21:37,110 --> 00:21:40,310
+Does that mean I control three
+of the nodes in the system now?
+
+435
+00:21:40,310 --> 00:21:42,990
+Can you somehow stop
+me from doing that?
+
+436
+00:21:42,990 --> 00:21:46,510
+If I do something like this,
+we call that a Sybil attack.
+
+437
+00:21:46,510 --> 00:21:50,130
+It's I clone myself
+multiple times over.
+
+438
+00:21:50,130 --> 00:21:56,490
+And so we need a mechanism to
+do Sybil resistance so that
+
+439
+00:21:56,490 --> 00:21:59,710
+the adversary
+cannot clone itself.
+
+440
+00:21:59,710 --> 00:22:03,710
+Mostly as a historic remark,
+initially, much of this
+
+441
+00:22:03,710 --> 00:22:06,250
+was studied in a
+setting of what today,
+
+442
+00:22:06,250 --> 00:22:08,390
+maybe we call authenticated
+point-to-point channels
+
+443
+00:22:08,390 --> 00:22:09,970
+or the spoken model.
+
+444
+00:22:09,970 --> 00:22:13,110
+Where the idea is there
+is a set of n computers.
+
+445
+00:22:13,110 --> 00:22:14,850
+They are somehow wired up.
+
+446
+00:22:14,850 --> 00:22:17,790
+And every time they send
+each other a message,
+
+447
+00:22:17,790 --> 00:22:21,310
+the computers know where
+the message came from.
+
+448
+00:22:21,310 --> 00:22:24,570
+I just know maybe because
+of some physical constraint,
+
+449
+00:22:24,570 --> 00:22:27,730
+literally, the cable that
+the message came from.
+
+450
+00:22:27,730 --> 00:22:32,590
+Or maybe because of
+some authentication,
+
+451
+00:22:32,590 --> 00:22:35,030
+lightweight cryptography,
+I'm able to tell
+
+452
+00:22:35,030 --> 00:22:39,070
+where the message came from.
+
+453
+00:22:39,070 --> 00:22:42,910
+There are still recently,
+some applications
+
+454
+00:22:42,910 --> 00:22:47,230
+of these kind of protocols
+that are interesting.
+
+455
+00:22:47,230 --> 00:22:52,670
+But mostly, I think
+this is historic.
+
+456
+00:22:52,670 --> 00:22:54,490
+And then there is proof of work.
+
+457
+00:22:54,490 --> 00:22:57,510
+I think you guys have
+seen that a lot already.
+
+458
+00:22:57,510 --> 00:23:00,390
+Right here, the idea
+is one CPU, one vote.
+
+459
+00:23:00,390 --> 00:23:04,830
+We're going to have some of
+a computational puzzle, where
+
+460
+00:23:04,830 --> 00:23:06,990
+finding the solution
+is proportional
+
+461
+00:23:06,990 --> 00:23:09,470
+to the compute power.
+
+462
+00:23:09,470 --> 00:23:13,690
+And then the idea, if you think
+of the Sybil resistance case is,
+
+463
+00:23:13,690 --> 00:23:16,830
+well, the adversary has
+one unit of compute.
+
+464
+00:23:16,830 --> 00:23:19,990
+It can do a certain number
+of these compute operations
+
+465
+00:23:19,990 --> 00:23:21,310
+per time.
+
+466
+00:23:21,310 --> 00:23:24,310
+If the adversary splits
+itself into three,
+
+467
+00:23:24,310 --> 00:23:27,850
+then each of the nodes can
+only do a third of the compute.
+
+468
+00:23:27,850 --> 00:23:31,810
+So there's a conserved
+quantity on the compute power.
+
+469
+00:23:37,010 --> 00:23:42,810
+This is proof of
+work, and I think,
+
+470
+00:23:42,810 --> 00:23:46,870
+the first time that happened
+in consensus is with Bitcoin.
+
+471
+00:23:46,870 --> 00:23:50,070
+Then a setting that
+we'll be looking at a lot
+
+472
+00:23:50,070 --> 00:23:54,770
+is what I call here, for
+brevity, the permission setting,
+
+473
+00:23:54,770 --> 00:23:57,310
+which is about
+cryptographic identities
+
+474
+00:23:57,310 --> 00:23:59,910
+or also called public key
+infrastructure or the written
+
+475
+00:23:59,910 --> 00:24:00,450
+model.
+
+476
+00:24:00,450 --> 00:24:03,630
+The idea here is you have
+n nodes, and each of them
+
+477
+00:24:03,630 --> 00:24:08,430
+has a secret public-key
+pair for a signature scheme,
+
+478
+00:24:08,430 --> 00:24:11,650
+and they all know each
+other's public keys.
+
+479
+00:24:11,650 --> 00:24:14,990
+Everybody has a list of
+n public keys and says,
+
+480
+00:24:14,990 --> 00:24:18,750
+I'm only accept messages as
+a message coming from a node
+
+481
+00:24:18,750 --> 00:24:23,670
+if it has a signature from one
+of the parties in the list.
+
+482
+00:24:23,670 --> 00:24:27,830
+Importantly, permission
+consensus is not the same
+
+483
+00:24:27,830 --> 00:24:30,390
+as permission blockchains.
+
+484
+00:24:30,390 --> 00:24:33,590
+The cryptography
+helps us to decide
+
+485
+00:24:33,590 --> 00:24:35,750
+who are the nodes that are
+in the system at any one
+
+486
+00:24:35,750 --> 00:24:37,270
+point in time.
+
+487
+00:24:37,270 --> 00:24:41,150
+That doesn't mean that
+there is a third party
+
+488
+00:24:41,150 --> 00:24:44,710
+or a centralized party that has
+to sanction whenever somebody
+
+489
+00:24:44,710 --> 00:24:45,250
+enters.
+
+490
+00:24:45,250 --> 00:24:49,430
+Very important, we use
+permissioned protocols
+
+491
+00:24:49,430 --> 00:24:52,190
+as a building block to build
+proof-of-stake consensus
+
+492
+00:24:52,190 --> 00:24:53,470
+protocols.
+
+493
+00:24:53,470 --> 00:24:55,670
+The idea in proof of
+stake is, well, we
+
+494
+00:24:55,670 --> 00:24:58,550
+have some of a
+constrained resource
+
+495
+00:24:58,550 --> 00:25:01,190
+already on our chain,
+which are the coins
+
+496
+00:25:01,190 --> 00:25:03,310
+on the chain or the tokens.
+
+497
+00:25:03,310 --> 00:25:08,590
+Why don't we say, oh, every coin
+just gets a vote in the system?
+
+498
+00:25:08,590 --> 00:25:11,850
+And so the sequence of coins--
+the coins already have an owner,
+
+499
+00:25:11,850 --> 00:25:13,010
+so there you go.
+
+500
+00:25:13,010 --> 00:25:15,310
+We already have a
+list of public keys
+
+501
+00:25:15,310 --> 00:25:17,470
+that is maintained on our chain.
+
+502
+00:25:17,470 --> 00:25:19,710
+Why don't we also use
+that list in order
+
+503
+00:25:19,710 --> 00:25:22,330
+to run a permission protocol?
+
+504
+00:25:22,330 --> 00:25:24,710
+And then we can do this
+trick of, OK, we'll
+
+505
+00:25:24,710 --> 00:25:27,590
+take the current
+distribution of the coins.
+
+506
+00:25:27,590 --> 00:25:30,190
+We're going to find out
+all the public keys.
+
+507
+00:25:30,190 --> 00:25:33,070
+We're going to run a permission
+protocol with those public keys
+
+508
+00:25:33,070 --> 00:25:34,310
+as the nodes.
+
+509
+00:25:34,310 --> 00:25:37,770
+We're going to use that protocol
+to decide who pays whom,
+
+510
+00:25:37,770 --> 00:25:38,590
+how much.
+
+511
+00:25:38,590 --> 00:25:42,490
+Come up with a new list of
+who owns how many coins.
+
+512
+00:25:42,490 --> 00:25:46,410
+And then run a new instance
+of the permission protocol.
+
+513
+00:25:46,410 --> 00:25:49,030
+We'll see that construction
+at the very end
+
+514
+00:25:49,030 --> 00:25:53,030
+of the lecture of how you
+get a proof of stake system
+
+515
+00:25:53,030 --> 00:25:57,230
+from a permissioned protocol.
+
+516
+00:25:57,230 --> 00:26:01,050
+And then finally, in terms of
+conserved physical quantities,
+
+517
+00:26:01,050 --> 00:26:06,170
+there's a variety of
+mechanisms proof of space,
+
+518
+00:26:06,170 --> 00:26:08,770
+proof of useful work,
+proof of useful space,
+
+519
+00:26:08,770 --> 00:26:14,990
+proof of AI inference, proof
+of-- you bring your own.
+
+520
+00:26:14,990 --> 00:26:17,530
+So those are the sets of nodes.
+
+521
+00:26:17,530 --> 00:26:18,850
+Any questions on that?
+
+522
+00:26:22,470 --> 00:26:25,590
+So that's about
+the set of nodes.
+
+523
+00:26:25,590 --> 00:26:29,910
+Oh, nice, now the Wi-Fi
+playing tricks on us.
+
+524
+00:26:29,910 --> 00:26:32,470
+There we go.
+
+525
+00:26:32,470 --> 00:26:34,050
+So there were three points.
+
+526
+00:26:34,050 --> 00:26:35,450
+What is the set of nodes?
+
+527
+00:26:35,450 --> 00:26:37,610
+Then we have to talk
+about network models,
+
+528
+00:26:37,610 --> 00:26:41,110
+and then we have to talk
+about adversary models.
+
+529
+00:26:41,110 --> 00:26:43,350
+Set of nodes, I
+think we're done.
+
+530
+00:26:43,350 --> 00:26:45,030
+If you have questions, ask.
+
+531
+00:26:45,030 --> 00:26:47,150
+Otherwise, let's talk
+about network models.
+
+532
+00:26:47,150 --> 00:26:51,710
+What assumptions are we making
+on the timing of messages
+
+533
+00:26:51,710 --> 00:26:54,030
+that node sent to each other?
+
+534
+00:26:54,030 --> 00:26:58,110
+And the very standard
+model, there's
+
+535
+00:26:58,110 --> 00:27:01,470
+basically three standard models
+that I'm going to mention here.
+
+536
+00:27:01,470 --> 00:27:05,190
+One is what we call a
+synchronous network.
+
+537
+00:27:05,190 --> 00:27:07,190
+In synchronous
+networks, there exists
+
+538
+00:27:07,190 --> 00:27:11,910
+some delay bound, delta,
+and importantly, that bound
+
+539
+00:27:11,910 --> 00:27:14,510
+is known to the
+nodes in the system.
+
+540
+00:27:14,510 --> 00:27:16,550
+So every node, the
+protocol in particular
+
+541
+00:27:16,550 --> 00:27:20,830
+knows how long it can take
+for a message to arrive.
+
+542
+00:27:20,830 --> 00:27:22,790
+And then we have the
+following property
+
+543
+00:27:22,790 --> 00:27:25,070
+that whenever an honest
+node sends a message
+
+544
+00:27:25,070 --> 00:27:28,970
+to another honest node, then
+at most delta time later,
+
+545
+00:27:28,970 --> 00:27:32,110
+that message arrives.
+
+546
+00:27:32,110 --> 00:27:33,350
+Good?
+
+547
+00:27:33,350 --> 00:27:35,470
+You'll see in a moment,
+that this is basically
+
+548
+00:27:35,470 --> 00:27:38,390
+the assumption that underlies
+Nakamoto Consensus, which
+
+549
+00:27:38,390 --> 00:27:40,370
+is the protocol in Bitcoin.
+
+550
+00:27:44,190 --> 00:27:45,530
+Yeah, that's what it says here.
+
+551
+00:27:45,530 --> 00:27:48,950
+So example protocols for this
+are Bitcoin, Cardano's Ouroboros
+
+552
+00:27:48,950 --> 00:27:50,530
+but also parts of Ethereum.
+
+553
+00:27:50,530 --> 00:27:52,390
+We'll also see that later.
+
+554
+00:27:52,390 --> 00:27:55,490
+Another standard model is what
+is called asynchronous network.
+
+555
+00:27:55,490 --> 00:27:58,650
+That is the polar
+opposite of that,
+
+556
+00:27:58,650 --> 00:28:01,150
+which is that every message
+sent between honest nodes,
+
+557
+00:28:01,150 --> 00:28:02,670
+arrives eventually.
+
+558
+00:28:02,670 --> 00:28:04,770
+We don't know how
+long it may take.
+
+559
+00:28:04,770 --> 00:28:06,830
+All we know is if an
+honest node sends a message
+
+560
+00:28:06,830 --> 00:28:09,190
+to an honest node, and
+we wait long enough,
+
+561
+00:28:09,190 --> 00:28:10,990
+eventually it'll arrive.
+
+562
+00:28:10,990 --> 00:28:15,110
+The adversary can't just
+hold them back forever.
+
+563
+00:28:15,110 --> 00:28:16,890
+And then there is
+something in between,
+
+564
+00:28:16,890 --> 00:28:19,430
+which is called a partially
+synchronous network, which
+
+565
+00:28:19,430 --> 00:28:21,910
+is there exists a
+delay bound, delta,
+
+566
+00:28:21,910 --> 00:28:23,330
+like in the synchronous model.
+
+567
+00:28:23,330 --> 00:28:26,030
+This bound is
+known to the nodes.
+
+568
+00:28:26,030 --> 00:28:27,790
+But then also there
+is an adversary
+
+569
+00:28:27,790 --> 00:28:31,790
+chosen particular point in time
+called Global Stabilization
+
+570
+00:28:31,790 --> 00:28:33,310
+Time, GST.
+
+571
+00:28:33,310 --> 00:28:38,230
+And before GST, messages have
+basically arbitrary delay.
+
+572
+00:28:38,230 --> 00:28:42,450
+And after GST, they
+arrive within delta.
+
+573
+00:28:42,450 --> 00:28:44,670
+So this means if an honest
+node sends a message
+
+574
+00:28:44,670 --> 00:28:47,430
+to another honest
+node at time t,
+
+575
+00:28:47,430 --> 00:28:50,510
+the maximum time it can take
+for that message to arrive
+
+576
+00:28:50,510 --> 00:28:56,090
+is the maximum between GST and
+t and then plus delta, right?
+
+577
+00:28:56,090 --> 00:28:58,750
+The idea of this
+GST thing is, maybe
+
+578
+00:28:58,750 --> 00:29:00,410
+there's a network partition.
+
+579
+00:29:00,410 --> 00:29:04,230
+The idea is there could be a
+limited amount of time, well,
+
+580
+00:29:04,230 --> 00:29:06,270
+an adversary chosen time.
+
+581
+00:29:06,270 --> 00:29:08,070
+But eventually this
+time has to happen.
+
+582
+00:29:08,070 --> 00:29:12,330
+Before that time, network
+delay can be really bad.
+
+583
+00:29:12,330 --> 00:29:16,310
+But then after that message
+delay is well-behaved
+
+584
+00:29:16,310 --> 00:29:18,190
+and is below delta
+and the protocol
+
+585
+00:29:18,190 --> 00:29:21,565
+can hopefully make progress.
+
+586
+00:29:21,565 --> 00:29:22,690
+Those are the three models.
+
+587
+00:29:22,690 --> 00:29:25,070
+And again, which
+of these you find
+
+588
+00:29:25,070 --> 00:29:28,230
+plausible depends
+on your application,
+
+589
+00:29:28,230 --> 00:29:31,810
+depends on your risk appetite.
+
+590
+00:29:31,810 --> 00:29:36,630
+And most importantly, we want
+to understand which protocol
+
+591
+00:29:36,630 --> 00:29:38,910
+gives us, which security
+properties, under which
+
+592
+00:29:38,910 --> 00:29:41,130
+of these models.
+
+593
+00:29:41,130 --> 00:29:44,930
+If you have a protocol where
+in the security analysis,
+
+594
+00:29:44,930 --> 00:29:48,310
+you need to make use of
+a synchronous network,
+
+595
+00:29:48,310 --> 00:29:51,470
+and then you run it
+under a synchrony or even
+
+596
+00:29:51,470 --> 00:29:53,390
+under partial
+synchrony, maybe you
+
+597
+00:29:53,390 --> 00:29:55,870
+lose the security properties.
+
+598
+00:29:55,870 --> 00:29:57,110
+And then it depends.
+
+599
+00:29:57,110 --> 00:30:00,430
+Maybe for very
+large delta, you're
+
+600
+00:30:00,430 --> 00:30:04,250
+OK with asynchrony assumption,
+but maybe for very small delta,
+
+601
+00:30:04,250 --> 00:30:07,250
+you would be worried that could
+be violated every now and then,
+
+602
+00:30:07,250 --> 00:30:10,910
+and you would rather want
+to run a protocol like this.
+
+603
+00:30:10,910 --> 00:30:14,310
+So we'll see that, also.
+
+604
+00:30:14,310 --> 00:30:18,910
+Yeah, example protocols for
+partially synchronous networks
+
+605
+00:30:18,910 --> 00:30:22,130
+are PBFT, Simplex, Tendermint,
+HotStuff, and again,
+
+606
+00:30:22,130 --> 00:30:24,130
+parts of Ethereum, which
+is kind of interesting.
+
+607
+00:30:24,130 --> 00:30:27,190
+But we'll see in a moment
+how that all fits together.
+
+608
+00:30:27,190 --> 00:30:30,430
+I will say, in practice,
+asynchronous protocols, I think,
+
+609
+00:30:30,430 --> 00:30:32,630
+are not that widespread.
+
+610
+00:30:32,630 --> 00:30:36,550
+So mostly it's between
+the two in practice.
+
+611
+00:30:36,550 --> 00:30:38,590
+And then there's
+the third condition,
+
+612
+00:30:38,590 --> 00:30:41,270
+which is behaviors
+of adversarial nodes.
+
+613
+00:30:41,270 --> 00:30:44,990
+And this is the
+question of, these guys
+
+614
+00:30:44,990 --> 00:30:49,550
+that I drew as little devils in
+the diagram, what type of faults
+
+615
+00:30:49,550 --> 00:30:50,890
+can they actually exhibit?
+
+616
+00:30:50,890 --> 00:30:52,170
+What can they actually do?
+
+617
+00:30:52,170 --> 00:30:56,950
+How bad can their behavior be?
+
+618
+00:30:56,950 --> 00:30:59,130
+The simplest model is,
+well, they just crash.
+
+619
+00:30:59,130 --> 00:31:00,210
+They just disappear.
+
+620
+00:31:00,210 --> 00:31:02,780
+They stop running the
+protocol at a point in time
+
+621
+00:31:02,780 --> 00:31:05,420
+that the adversary chooses.
+
+622
+00:31:05,420 --> 00:31:08,980
+That is a pretty
+standard model used
+
+623
+00:31:08,980 --> 00:31:11,540
+in some parts of the literature,
+not so much in a blockchain
+
+624
+00:31:11,540 --> 00:31:13,480
+setting, because in
+a blockchain setting,
+
+625
+00:31:13,480 --> 00:31:15,260
+we're more worried
+about what is called
+
+626
+00:31:15,260 --> 00:31:19,220
+Byzantine or worst-case faults
+because these malicious little
+
+627
+00:31:19,220 --> 00:31:21,740
+devil computers, maybe
+they don't just shut off.
+
+628
+00:31:21,740 --> 00:31:26,200
+Maybe they run their own kind of
+fork of our blockchain protocol,
+
+629
+00:31:26,200 --> 00:31:28,780
+and then they send messages
+at the wrong point in time,
+
+630
+00:31:28,780 --> 00:31:32,300
+or with the wrong content,
+or they send two messages
+
+631
+00:31:32,300 --> 00:31:35,420
+that under an honest
+execution, no node
+
+632
+00:31:35,420 --> 00:31:36,920
+would have ever sent together.
+
+633
+00:31:36,920 --> 00:31:41,300
+So Byzantine faults
+are basically
+
+634
+00:31:41,300 --> 00:31:45,320
+adversarial nodes that follow
+an adversary chosen strategy.
+
+635
+00:31:45,320 --> 00:31:48,380
+However, mostly we assume that
+the adversary can still not
+
+636
+00:31:48,380 --> 00:31:50,180
+break cryptography.
+
+637
+00:31:50,180 --> 00:31:55,660
+The adversary cannot just create
+a signature for a public key
+
+638
+00:31:55,660 --> 00:31:58,660
+for which they don't
+have the private key.
+
+639
+00:31:58,660 --> 00:32:01,200
+But possibly, nodes
+could, for example,
+
+640
+00:32:01,200 --> 00:32:07,260
+coordinate across
+adversarial nodes.
+
+641
+00:32:07,260 --> 00:32:10,440
+So I would say, the model
+of choice for blockchains,
+
+642
+00:32:10,440 --> 00:32:13,180
+at least if we look at it from
+the perspective of distributed
+
+643
+00:32:13,180 --> 00:32:15,260
+computing and
+consensus, what's also
+
+644
+00:32:15,260 --> 00:32:20,100
+very important in the blockchain
+setting is rational behavior.
+
+645
+00:32:20,100 --> 00:32:22,080
+That's profit seeking basically.
+
+646
+00:32:22,080 --> 00:32:25,440
+All of this on the application
+layer, there's tokens here.
+
+647
+00:32:25,440 --> 00:32:26,320
+They have values.
+
+648
+00:32:26,320 --> 00:32:28,720
+There's rewards, block rewards.
+
+649
+00:32:28,720 --> 00:32:31,580
+And I may want to deviate
+from the honest strategy
+
+650
+00:32:31,580 --> 00:32:33,940
+of the protocol, from
+the honest protocol,
+
+651
+00:32:33,940 --> 00:32:38,500
+in order to maximize my
+rewards, for example.
+
+652
+00:32:38,500 --> 00:32:40,240
+That is very important
+in blockchain,
+
+653
+00:32:40,240 --> 00:32:44,608
+but integrating that with
+the distributed computing
+
+654
+00:32:44,608 --> 00:32:46,900
+side, the incentive side with
+the distributed computing
+
+655
+00:32:46,900 --> 00:32:51,700
+side, that is a can of worms
+that is still very much ongoing.
+
+656
+00:32:51,700 --> 00:32:54,060
+So in the rest of
+the lecture, we're
+
+657
+00:32:54,060 --> 00:32:58,260
+not going to talk
+about that very much.
+
+658
+00:32:58,260 --> 00:33:00,100
+OK, questions?
+
+659
+00:33:00,100 --> 00:33:03,120
+AUDIENCE: Is profit seeking the
+same as crash in worst case?
+
+660
+00:33:03,120 --> 00:33:05,740
+Can we assume that all the
+devils will always want money
+
+661
+00:33:05,740 --> 00:33:08,085
+or have some motive like that?
+
+662
+00:33:08,085 --> 00:33:09,960
+JOACHIM NEU: Can you
+say the beginning again?
+
+663
+00:33:09,960 --> 00:33:11,922
+Is profit seeking
+the same as crashes?
+
+664
+00:33:11,922 --> 00:33:13,880
+AUDIENCE: Yeah, it's the
+same as the first two.
+
+665
+00:33:13,880 --> 00:33:17,260
+Did we assume that
+that's the reason they're
+
+666
+00:33:17,260 --> 00:33:18,940
+trying to take down a network?
+
+667
+00:33:18,940 --> 00:33:23,300
+JOACHIM NEU: Good, no,
+so, there is always
+
+668
+00:33:23,300 --> 00:33:26,780
+this debate and this fight
+sometimes a little bit.
+
+669
+00:33:26,780 --> 00:33:29,980
+Should we pay more attention
+to the profit-seeking side
+
+670
+00:33:29,980 --> 00:33:33,000
+of things or more attention to
+the worst case side of things?
+
+671
+00:33:33,000 --> 00:33:36,020
+So for example, a
+worst-case adversary
+
+672
+00:33:36,020 --> 00:33:39,560
+would go against your protocol
+and try to break your protocol,
+
+673
+00:33:39,560 --> 00:33:43,180
+even if that means they
+get lower fees, lower
+
+674
+00:33:43,180 --> 00:33:44,480
+rewards for themselves.
+
+675
+00:33:44,480 --> 00:33:47,020
+And now you say, well, why
+would anybody ever do that?
+
+676
+00:33:47,020 --> 00:33:50,360
+And that's probably
+true on a microscale,
+
+677
+00:33:50,360 --> 00:33:51,980
+but maybe it's not
+true if you think
+
+678
+00:33:51,980 --> 00:33:54,880
+of nation-state
+adversaries, for example.
+
+679
+00:33:54,880 --> 00:33:57,060
+So the way I like
+to think of it is,
+
+680
+00:33:57,060 --> 00:33:59,220
+we need both of these things.
+
+681
+00:33:59,220 --> 00:34:02,700
+In the kind of steady
+state, regular, everything's
+
+682
+00:34:02,700 --> 00:34:06,140
+in the wild, everybody
+is mostly nice,
+
+683
+00:34:06,140 --> 00:34:11,060
+and people locally maybe tweak
+their protocol a little bit
+
+684
+00:34:11,060 --> 00:34:12,480
+to maximize their payouts.
+
+685
+00:34:12,480 --> 00:34:16,540
+Then we're mostly probably
+concerned of rational behavior.
+
+686
+00:34:16,540 --> 00:34:19,179
+But then, also,
+maybe we want to have
+
+687
+00:34:19,179 --> 00:34:21,100
+a system where even
+if somebody goes
+
+688
+00:34:21,100 --> 00:34:24,980
+against their own
+interests, is willing to go
+
+689
+00:34:24,980 --> 00:34:27,940
+against their own
+economic interests
+
+690
+00:34:27,940 --> 00:34:31,219
+and attack the protocol and
+possibly pay in order to attack
+
+691
+00:34:31,219 --> 00:34:34,540
+the protocol, we would still, I
+think, want the protocol to have
+
+692
+00:34:34,540 --> 00:34:35,920
+some security properties.
+
+693
+00:34:35,920 --> 00:34:38,920
+And then that would be on
+the Byzantine side of things.
+
+694
+00:34:43,420 --> 00:34:45,760
+Very good, more questions?
+
+695
+00:34:49,460 --> 00:34:50,100
+Yes.
+
+696
+00:34:50,100 --> 00:34:52,420
+AUDIENCE: I have a general
+question about the Sybil
+
+697
+00:34:52,420 --> 00:34:55,420
+resistance part
+that you introduced
+
+698
+00:34:55,420 --> 00:34:58,858
+that slide saying, say I
+have one computer, it's me,
+
+699
+00:34:58,858 --> 00:35:00,400
+and then I pretend
+to be three of me.
+
+700
+00:35:00,400 --> 00:35:01,620
+JOACHIM NEU: Yeah.
+
+701
+00:35:01,620 --> 00:35:03,360
+AUDIENCE: But in
+the case of, say,
+
+702
+00:35:03,360 --> 00:35:06,520
+proof of work, if I have three
+computers worth of money,
+
+703
+00:35:06,520 --> 00:35:09,460
+I could buy three computers,
+then there's three of me.
+
+704
+00:35:09,460 --> 00:35:11,980
+Is that a problem?
+
+705
+00:35:11,980 --> 00:35:15,460
+JOACHIM NEU: Good, so
+if you buy three times
+
+706
+00:35:15,460 --> 00:35:19,260
+the same hashing
+hardware, then, that's
+
+707
+00:35:19,260 --> 00:35:21,500
+not a problem because
+you are investing
+
+708
+00:35:21,500 --> 00:35:22,920
+three times the resources.
+
+709
+00:35:22,920 --> 00:35:26,420
+And our constraint
+is to say something
+
+710
+00:35:26,420 --> 00:35:30,500
+like OK, we assume that the
+majority of the resources spent
+
+711
+00:35:30,500 --> 00:35:33,300
+are in the hands of nodes
+that follow the protocol.
+
+712
+00:35:33,300 --> 00:35:36,160
+If you're an adversary, and
+you're spending more resources,
+
+713
+00:35:36,160 --> 00:35:41,020
+then that's within the scope.
+
+714
+00:35:41,020 --> 00:35:43,800
+What we're concerned about is,
+if you only spend the resource
+
+715
+00:35:43,800 --> 00:35:47,700
+once, but then somehow you
+can act in the protocol
+
+716
+00:35:47,700 --> 00:35:52,660
+as if you spent the resource
+three times, that would be bad.
+
+717
+00:35:52,660 --> 00:35:54,680
+So for a hash
+power, for example,
+
+718
+00:35:54,680 --> 00:35:57,220
+that's not the case because
+you buy one of these-- what are
+
+719
+00:35:57,220 --> 00:35:57,720
+they called?
+
+720
+00:35:57,720 --> 00:35:59,700
+Ant miners or something.
+
+721
+00:35:59,700 --> 00:36:02,520
+Then even if you run the
+software three times,
+
+722
+00:36:02,520 --> 00:36:05,940
+each of your miners
+will only be able to use
+
+723
+00:36:05,940 --> 00:36:07,120
+a third of that miner.
+
+724
+00:36:07,120 --> 00:36:10,700
+So the conserved quantity
+is the hash power.
+
+725
+00:36:10,700 --> 00:36:13,820
+Similarly, in a coin,
+if you have one coin,
+
+726
+00:36:13,820 --> 00:36:15,125
+you get to vote once.
+
+727
+00:36:15,125 --> 00:36:16,500
+If you have three
+coins, then you
+
+728
+00:36:16,500 --> 00:36:19,060
+can either have one node
+that votes three times,
+
+729
+00:36:19,060 --> 00:36:21,873
+or you can have three
+nodes that each vote once.
+
+730
+00:36:21,873 --> 00:36:23,540
+But it would be bad
+if you had one coin,
+
+731
+00:36:23,540 --> 00:36:25,460
+and you get to vote three times.
+
+732
+00:36:25,460 --> 00:36:27,020
+That would be bad.
+
+733
+00:36:27,020 --> 00:36:30,860
+That's in a
+proof-of-stake setting.
+
+734
+00:36:30,860 --> 00:36:33,020
+Good, more questions?
+
+735
+00:36:33,020 --> 00:36:34,680
+Keep the questions coming.
+
+736
+00:36:34,680 --> 00:36:37,220
+[LAUGHS]
+
+737
+00:36:37,220 --> 00:36:40,740
+So then we can look at examples.
+
+738
+00:36:40,740 --> 00:36:44,520
+So I have three
+examples of protocols.
+
+739
+00:36:44,520 --> 00:36:50,320
+So far, we have seen the
+lay of the land in terms of,
+
+740
+00:36:50,320 --> 00:36:52,420
+what is the problem
+we're trying to solve?
+
+741
+00:36:52,420 --> 00:36:55,040
+It's this SMR problem
+where there's transactions,
+
+742
+00:36:55,040 --> 00:36:57,960
+they come into nodes,
+there are bad nodes,
+
+743
+00:36:57,960 --> 00:37:00,780
+there's network delay,
+and then every honest node
+
+744
+00:37:00,780 --> 00:37:02,440
+declares these output logs.
+
+745
+00:37:02,440 --> 00:37:05,700
+And we want these output
+logs to have the safety
+
+746
+00:37:05,700 --> 00:37:07,180
+and the liveness property.
+
+747
+00:37:07,180 --> 00:37:09,140
+That's the general setup.
+
+748
+00:37:09,140 --> 00:37:11,760
+And then we've also seen
+that of this general setup,
+
+749
+00:37:11,760 --> 00:37:14,340
+there's different flavors
+of this problem that
+
+750
+00:37:14,340 --> 00:37:18,780
+depends on what assumptions
+you make about who
+
+751
+00:37:18,780 --> 00:37:20,000
+gets to play in the system?
+
+752
+00:37:20,000 --> 00:37:22,460
+Who are the nodes?
+
+753
+00:37:22,460 --> 00:37:25,780
+How do the adversary
+parties behave,
+
+754
+00:37:25,780 --> 00:37:29,800
+and what assumptions do
+you make about the network?
+
+755
+00:37:29,800 --> 00:37:32,680
+And this is the interface side.
+
+756
+00:37:32,680 --> 00:37:35,520
+Now, we're going to look
+at what's in the box.
+
+757
+00:37:35,520 --> 00:37:38,720
+How do we implement this?
+
+758
+00:37:38,720 --> 00:37:41,940
+How do we fill that
+definition with protocols
+
+759
+00:37:41,940 --> 00:37:44,140
+that actually satisfy this?
+
+760
+00:37:44,140 --> 00:37:46,000
+We're going to look
+at three examples.
+
+761
+00:37:46,000 --> 00:37:49,600
+The first one is proof-of-work
+Nakamoto Consensus,
+
+762
+00:37:49,600 --> 00:37:53,900
+which is the protocol
+that runs Bitcoin.
+
+763
+00:37:53,900 --> 00:37:56,340
+Important to distinguish
+here proof of work
+
+764
+00:37:56,340 --> 00:37:58,580
+is the Sybil
+resistance mechanism.
+
+765
+00:37:58,580 --> 00:38:01,940
+And Nakamoto Consensus is the
+structure of the protocol.
+
+766
+00:38:01,940 --> 00:38:05,540
+You'll see in a moment,
+we can have a protocol
+
+767
+00:38:05,540 --> 00:38:08,180
+like Nakamoto Consensus, this
+protocol you guys are probably
+
+768
+00:38:08,180 --> 00:38:10,700
+a bit familiar with,
+the longest chain
+
+769
+00:38:10,700 --> 00:38:13,700
+and extending the longest
+chain, but with a different
+
+770
+00:38:13,700 --> 00:38:15,700
+Sybil-resistance mechanism.
+
+771
+00:38:15,700 --> 00:38:18,360
+You can implement that
+protocol with proof of space,
+
+772
+00:38:18,360 --> 00:38:21,660
+for example, or
+with proof of stake.
+
+773
+00:38:21,660 --> 00:38:24,482
+But we'll mostly work in
+the proof-of-work setting.
+
+774
+00:38:24,482 --> 00:38:25,940
+So in the proof-of-work
+setting, we
+
+775
+00:38:25,940 --> 00:38:31,140
+make the assumption that every
+node has one unit of hash power.
+
+776
+00:38:31,140 --> 00:38:34,780
+In particular, there is the
+rate at which the adversary can
+
+777
+00:38:34,780 --> 00:38:38,500
+compute hashes, Qa, and there is
+a rate at which the honest nodes
+
+778
+00:38:38,500 --> 00:38:39,980
+can compute hashes, Qh.
+
+779
+00:38:42,620 --> 00:38:45,820
+And then we assume that there
+is a Byzantine adversary.
+
+780
+00:38:45,820 --> 00:38:49,780
+And we assume that the
+network is synchronous,
+
+781
+00:38:49,780 --> 00:38:53,020
+so there exists some delay
+bound capital delta, which
+
+782
+00:38:53,020 --> 00:38:54,460
+the protocol knows.
+
+783
+00:38:54,460 --> 00:38:56,380
+We, as protocol
+designers, know we
+
+784
+00:38:56,380 --> 00:38:57,880
+can tune our protocol to that.
+
+785
+00:38:57,880 --> 00:38:59,320
+That's what that really means.
+
+786
+00:38:59,320 --> 00:39:01,020
+And you will see.
+
+787
+00:39:01,020 --> 00:39:03,180
+I'll give a preview of that.
+
+788
+00:39:03,180 --> 00:39:06,420
+We will have to tune our
+mining rate in the protocol
+
+789
+00:39:06,420 --> 00:39:10,100
+so that it works with
+the network delay.
+
+790
+00:39:10,100 --> 00:39:12,900
+That's how we will
+make use of that.
+
+791
+00:39:12,900 --> 00:39:15,180
+But yeah, as I
+said, there is a way
+
+792
+00:39:15,180 --> 00:39:17,040
+to instantiate
+this, for example,
+
+793
+00:39:17,040 --> 00:39:20,720
+in the permission setting, where
+instead of having hash power,
+
+794
+00:39:20,720 --> 00:39:24,860
+everybody has a
+private-public key pair.
+
+795
+00:39:24,860 --> 00:39:26,540
+And there, we would
+say, OK, there's
+
+796
+00:39:26,540 --> 00:39:27,760
+cryptographic identities.
+
+797
+00:39:27,760 --> 00:39:29,180
+There's n nodes in total.
+
+798
+00:39:29,180 --> 00:39:34,140
+f of them are adversary,
+and n minus f are honest.
+
+799
+00:39:34,140 --> 00:39:35,120
+That also works.
+
+800
+00:39:35,120 --> 00:39:37,780
+And in some sense, there
+is a proof-of-stake version
+
+801
+00:39:37,780 --> 00:39:42,340
+of this, which you find,
+for example, in Cardano.
+
+802
+00:39:42,340 --> 00:39:45,000
+So let's talk
+about the protocol.
+
+803
+00:39:48,580 --> 00:39:49,800
+Here's the protocol.
+
+804
+00:39:49,800 --> 00:39:51,180
+This is our setup.
+
+805
+00:39:51,180 --> 00:39:52,320
+Here's the protocol.
+
+806
+00:39:52,320 --> 00:39:56,060
+It looks longer than it is.
+
+807
+00:39:56,060 --> 00:39:57,960
+Let's walk through it slowly.
+
+808
+00:39:57,960 --> 00:39:59,960
+The protocol has two parameters.
+
+809
+00:39:59,960 --> 00:40:06,120
+One is the difficulty, and one
+is the confirmation depth, k.
+
+810
+00:40:06,120 --> 00:40:09,620
+And then the protocol
+is a big forever loop.
+
+811
+00:40:09,620 --> 00:40:12,320
+And you all know, there's
+going to be a Genesis block,
+
+812
+00:40:12,320 --> 00:40:14,460
+and we're going to
+build our blockchain
+
+813
+00:40:14,460 --> 00:40:17,800
+on the right-hand side
+How exactly does it work?
+
+814
+00:40:17,800 --> 00:40:20,240
+Let's just step through it.
+
+815
+00:40:20,240 --> 00:40:23,180
+So there's a big forever loop.
+
+816
+00:40:23,180 --> 00:40:26,157
+At the beginning of
+the loop, every node
+
+817
+00:40:26,157 --> 00:40:27,740
+looks at their block
+tree-- right now,
+
+818
+00:40:27,740 --> 00:40:30,420
+the block tree is empty
+there's only the Genesis block
+
+819
+00:40:30,420 --> 00:40:32,860
+--and finds the longest chain.
+
+820
+00:40:32,860 --> 00:40:36,060
+Well, the longest chain right
+now is just the Genesis block.
+
+821
+00:40:36,060 --> 00:40:41,640
+Then every node, does
+some confirmation.
+
+822
+00:40:41,640 --> 00:40:43,280
+We'll ignore that
+for the moment.
+
+823
+00:40:43,280 --> 00:40:44,660
+At the moment, this is empty.
+
+824
+00:40:44,660 --> 00:40:47,260
+We only have the Genesis
+block, so everybody outputs
+
+825
+00:40:47,260 --> 00:40:50,060
+empty log at the moment.
+
+826
+00:40:50,060 --> 00:40:52,500
+Then the nodes pick
+up some transaction,
+
+827
+00:40:52,500 --> 00:40:55,260
+and they start mining.
+
+828
+00:40:55,260 --> 00:40:57,660
+They take transactions,
+Input transactions
+
+829
+00:40:57,660 --> 00:41:00,300
+from the mempool, that
+are not yet confirmed.
+
+830
+00:41:00,300 --> 00:41:01,760
+And we now want to order them.
+
+831
+00:41:01,760 --> 00:41:04,400
+Our job is there's
+transactions coming in.
+
+832
+00:41:04,400 --> 00:41:08,500
+We want to agree on an output
+log of these transactions.
+
+833
+00:41:08,500 --> 00:41:09,560
+So we do mining.
+
+834
+00:41:09,560 --> 00:41:10,640
+What does that mean?
+
+835
+00:41:10,640 --> 00:41:12,700
+We have another
+loop in here, which
+
+836
+00:41:12,700 --> 00:41:15,420
+runs until a new block arrives.
+
+837
+00:41:15,420 --> 00:41:18,900
+And in that loop, we come
+up with a random number.
+
+838
+00:41:18,900 --> 00:41:21,620
+We assemble a
+candidate block that
+
+839
+00:41:21,620 --> 00:41:24,900
+consists of a pointer
+to the previous block,
+
+840
+00:41:24,900 --> 00:41:27,870
+at the moment, that's just
+Genesis, some new transactions
+
+841
+00:41:27,870 --> 00:41:29,620
+that we picked from
+the mempool that we're
+
+842
+00:41:29,620 --> 00:41:33,480
+trying to extend there,
+and then our random value.
+
+843
+00:41:33,480 --> 00:41:37,680
+So every node has a candidate
+block in their head.
+
+844
+00:41:37,680 --> 00:41:40,860
+That's why this is
+slightly transparent here.
+
+845
+00:41:40,860 --> 00:41:44,760
+And maybe some node pick
+the orange transaction,
+
+846
+00:41:44,760 --> 00:41:46,960
+some node pick the blue
+transaction, some other node
+
+847
+00:41:46,960 --> 00:41:51,020
+also pick the blue
+transaction as their payload.
+
+848
+00:41:51,020 --> 00:41:52,460
+And then they do mining.
+
+849
+00:41:52,460 --> 00:41:56,580
+So they basically take
+a hash off that block
+
+850
+00:41:56,580 --> 00:41:59,567
+and check whether
+the hash is small.
+
+851
+00:41:59,567 --> 00:42:00,400
+What does that mean?
+
+852
+00:42:00,400 --> 00:42:04,020
+So I think you've also seen
+this in the last lecture.
+
+853
+00:42:04,020 --> 00:42:05,680
+The hash just takes
+an input string
+
+854
+00:42:05,680 --> 00:42:11,860
+and maps that to a number
+between 1 and 2 to the 256.
+
+855
+00:42:11,860 --> 00:42:16,360
+And we assume that the
+output of the hash is random.
+
+856
+00:42:16,360 --> 00:42:19,120
+And this is where our
+conserved quantity comes in.
+
+857
+00:42:19,120 --> 00:42:22,420
+The assumption is the nodes
+cannot run this arbitrarily
+
+858
+00:42:22,420 --> 00:42:23,340
+fast.
+
+859
+00:42:23,340 --> 00:42:28,320
+The adversary can run Qa
+of these per unit of time.
+
+860
+00:42:28,320 --> 00:42:33,460
+And the honest nodes can run
+Qh of these per unit of time.
+
+861
+00:42:33,460 --> 00:42:39,240
+So depending on what
+the difficulty is,
+
+862
+00:42:39,240 --> 00:42:41,100
+this gives us a certain
+block production
+
+863
+00:42:41,100 --> 00:42:43,900
+rate for the adversary nodes,
+and a certain block production
+
+864
+00:42:43,900 --> 00:42:46,460
+rate for the honest nodes.
+
+865
+00:42:46,460 --> 00:42:49,620
+d is just a number
+between 0 and 1.
+
+866
+00:42:49,620 --> 00:42:55,380
+And it indicates the fraction
+of hashing attempts that
+
+867
+00:42:55,380 --> 00:42:57,940
+actually lead to a new block.
+
+868
+00:42:57,940 --> 00:43:02,340
+So that fraction
+times my hash rate
+
+869
+00:43:02,340 --> 00:43:04,100
+gives me my block
+production rate.
+
+870
+00:43:07,220 --> 00:43:10,340
+Everybody happy so far?
+
+871
+00:43:10,340 --> 00:43:11,040
+OK, good.
+
+872
+00:43:11,040 --> 00:43:13,560
+So this is the context of that.
+
+873
+00:43:13,560 --> 00:43:16,120
+And so then if, for
+example, in this case,
+
+874
+00:43:16,120 --> 00:43:18,500
+let's say some node has
+been able to come up
+
+875
+00:43:18,500 --> 00:43:20,700
+with a new block,
+meaning they were
+
+876
+00:43:20,700 --> 00:43:26,700
+able to draw a random nonce such
+that this hash here checks out.
+
+877
+00:43:26,700 --> 00:43:28,695
+Then they will just
+broadcast that new block,
+
+878
+00:43:28,695 --> 00:43:30,820
+and everybody will agree,
+yes, this is a good block
+
+879
+00:43:30,820 --> 00:43:33,680
+because the hash is small.
+
+880
+00:43:33,680 --> 00:43:36,620
+So then they
+broadcast that block.
+
+881
+00:43:36,620 --> 00:43:39,640
+Now we'll make the assumption
+that network delay--
+
+882
+00:43:39,640 --> 00:43:42,180
+for the moment, let's assume
+network delay is zero.
+
+883
+00:43:42,180 --> 00:43:44,700
+We'll relax that in a moment,
+but this will be easier
+
+884
+00:43:44,700 --> 00:43:46,500
+to see what's going on.
+
+885
+00:43:46,500 --> 00:43:48,400
+So let's say delta is 0.
+
+886
+00:43:48,400 --> 00:43:51,158
+So honest nodes see
+the same blocks.
+
+887
+00:43:51,158 --> 00:43:52,700
+Whenever an honest
+node sees a block,
+
+888
+00:43:52,700 --> 00:43:55,220
+then all other honest
+nodes also see the block.
+
+889
+00:43:55,220 --> 00:43:58,100
+They automatically relay
+this to each other.
+
+890
+00:43:58,100 --> 00:44:00,820
+So what's important to
+understand here-- so now
+
+891
+00:44:00,820 --> 00:44:02,900
+this new block was created.
+
+892
+00:44:02,900 --> 00:44:06,060
+The node that produced
+it broadcasts it.
+
+893
+00:44:06,060 --> 00:44:09,940
+And for everybody now this
+condition here to exit the loop
+
+894
+00:44:09,940 --> 00:44:10,720
+is satisfied.
+
+895
+00:44:10,720 --> 00:44:14,920
+So everybody leaves the loop,
+and we have our new block.
+
+896
+00:44:14,920 --> 00:44:17,100
+And then the whole
+thing starts over.
+
+897
+00:44:17,100 --> 00:44:21,820
+Now everybody runs this
+longest chain thing again--
+
+898
+00:44:21,820 --> 00:44:23,660
+goes and finds
+the longest chain.
+
+899
+00:44:23,660 --> 00:44:26,580
+That will now be this chain.
+
+900
+00:44:26,580 --> 00:44:30,760
+Everybody tries
+to confirm stuff,
+
+901
+00:44:30,760 --> 00:44:32,380
+we'll ignore that
+for a moment, takes
+
+902
+00:44:32,380 --> 00:44:34,580
+a bunch of pending
+transactions, tries
+
+903
+00:44:34,580 --> 00:44:38,220
+to find a nonce such that this
+hash condition is satisfied,
+
+904
+00:44:38,220 --> 00:44:40,580
+and then broadcasts a block.
+
+905
+00:44:40,580 --> 00:44:44,900
+And so the blockchain
+keeps increasing.
+
+906
+00:44:44,900 --> 00:44:47,440
+Eventually, the
+blockchain has grown,
+
+907
+00:44:47,440 --> 00:44:50,640
+let's say, up to a certain
+depth, three blocks here.
+
+908
+00:44:50,640 --> 00:44:52,480
+And let's say k is 2.
+
+909
+00:44:52,480 --> 00:44:55,640
+I want to explain what this
+confirmation parameter does.
+
+910
+00:44:55,640 --> 00:44:59,180
+Now, what happens is there
+are these three blocks.
+
+911
+00:44:59,180 --> 00:45:02,200
+And now this line suddenly
+does something interesting,
+
+912
+00:45:02,200 --> 00:45:05,100
+which is when we obtain
+the longest chain,
+
+913
+00:45:05,100 --> 00:45:07,680
+it'll be this chain tip here.
+
+914
+00:45:07,680 --> 00:45:09,300
+It'll be this chain.
+
+915
+00:45:09,300 --> 00:45:13,140
+And then we confirm
+transactions that are k deep.
+
+916
+00:45:13,140 --> 00:45:16,540
+So in this case here,
+we'll chop off, basically,
+
+917
+00:45:16,540 --> 00:45:18,340
+the last k blocks.
+
+918
+00:45:18,340 --> 00:45:21,840
+And then we take
+the remaining chain,
+
+919
+00:45:21,840 --> 00:45:26,280
+and we'll output all the
+transaction on that chain.
+
+920
+00:45:26,280 --> 00:45:29,280
+So in this case, this
+means now finally,
+
+921
+00:45:29,280 --> 00:45:31,660
+the nodes are outputting
+the blue transaction.
+
+922
+00:45:36,180 --> 00:45:38,180
+This make sense?
+
+923
+00:45:38,180 --> 00:45:42,880
+So one more step and then
+we'll take a few questions.
+
+924
+00:45:42,880 --> 00:45:46,040
+So this has happened now,
+a couple of times more.
+
+925
+00:45:46,040 --> 00:45:47,660
+Two new blocks here.
+
+926
+00:45:47,660 --> 00:45:51,720
+And now the output log has
+grown to be blue, green,
+
+927
+00:45:51,720 --> 00:45:56,140
+and orange transaction.
+
+928
+00:45:56,140 --> 00:45:59,180
+One thing I want to say is,
+when we made this assumption
+
+929
+00:45:59,180 --> 00:46:01,820
+that delta is 0, and we
+said honest nodes see
+
+930
+00:46:01,820 --> 00:46:03,660
+the same blocks,
+the key thing here
+
+931
+00:46:03,660 --> 00:46:07,620
+is, well, they see whenever
+an honest node broadcasts
+
+932
+00:46:07,620 --> 00:46:08,980
+a block to them.
+
+933
+00:46:08,980 --> 00:46:12,240
+But there could be blocks
+that are adversary blocks.
+
+934
+00:46:12,240 --> 00:46:14,580
+The adversary can
+withhold its blocks.
+
+935
+00:46:14,580 --> 00:46:16,200
+When the adversary
+produces a block,
+
+936
+00:46:16,200 --> 00:46:18,400
+the adversary doesn't have
+to follow this protocol.
+
+937
+00:46:18,400 --> 00:46:20,240
+It can just create blocks.
+
+938
+00:46:20,240 --> 00:46:22,660
+It is subject to the rate
+constraint on how often it
+
+939
+00:46:22,660 --> 00:46:24,260
+can hash things.
+
+940
+00:46:24,260 --> 00:46:27,220
+But it can create blocks and
+not show them to anybody.
+
+941
+00:46:27,220 --> 00:46:30,000
+So this doesn't mean that
+honest nodes see all the blocks.
+
+942
+00:46:30,000 --> 00:46:31,580
+They just see if
+there is a block
+
+943
+00:46:31,580 --> 00:46:34,860
+that some honest node sees, then
+all honest nodes see that block.
+
+944
+00:46:34,860 --> 00:46:37,100
+That is what this
+assumption means.
+
+945
+00:46:37,100 --> 00:46:40,300
+Is the protocol clear?
+
+946
+00:46:40,300 --> 00:46:43,340
+I guess you guys have-- yeah.
+
+947
+00:46:43,340 --> 00:46:50,100
+AUDIENCE: So when a
+node broadcasts a chain,
+
+948
+00:46:50,100 --> 00:46:55,980
+other nodes can only
+confirm the chain up
+
+949
+00:46:55,980 --> 00:46:58,760
+to the length of
+the chain minus k?
+
+950
+00:46:58,760 --> 00:47:00,380
+JOACHIM NEU: Yes,
+that's right, yes.
+
+951
+00:47:00,380 --> 00:47:04,700
+So this holds for all the nodes.
+
+952
+00:47:04,700 --> 00:47:07,140
+Even the node that
+broadcasts that chain,
+
+953
+00:47:07,140 --> 00:47:12,420
+at any point in time, an honest
+node will look at all the blocks
+
+954
+00:47:12,420 --> 00:47:14,780
+that it sees, all the
+chains that it sees.
+
+955
+00:47:14,780 --> 00:47:16,940
+It'll pick the longest chain.
+
+956
+00:47:16,940 --> 00:47:18,980
+But then in terms
+of what transaction
+
+957
+00:47:18,980 --> 00:47:23,480
+it considers stable
+and irreversible,
+
+958
+00:47:23,480 --> 00:47:30,300
+it'll only consider transaction
+irreversible that are k deep
+
+959
+00:47:30,300 --> 00:47:33,660
+So you can ask, why
+are we doing this?
+
+960
+00:47:33,660 --> 00:47:35,440
+So what is going on here?
+
+961
+00:47:35,440 --> 00:47:36,480
+Why do we care?
+
+962
+00:47:36,480 --> 00:47:42,300
+Because a transaction that is
+near the tip, that transaction,
+
+963
+00:47:42,300 --> 00:47:44,420
+at the moment it's in,
+maybe in the future,
+
+964
+00:47:44,420 --> 00:47:46,100
+it can be kicked out.
+
+965
+00:47:46,100 --> 00:47:49,060
+We'll see in a moment,
+the security analysis
+
+966
+00:47:49,060 --> 00:47:51,780
+tells us that the transactions
+that are near the tip,
+
+967
+00:47:51,780 --> 00:47:53,872
+they could be kicked out.
+
+968
+00:47:53,872 --> 00:47:56,080
+So now you could say, well,
+why do I care about that?
+
+969
+00:47:56,080 --> 00:48:03,790
+If I send tokens to my
+friend, if my transaction gets
+
+970
+00:48:03,790 --> 00:48:05,660
+deconfirmed, then
+the transaction
+
+971
+00:48:05,660 --> 00:48:06,840
+goes back to the mempool.
+
+972
+00:48:06,840 --> 00:48:08,700
+Eventually it'll happen again.
+
+973
+00:48:08,700 --> 00:48:10,520
+And then my friend
+gets the token then.
+
+974
+00:48:10,520 --> 00:48:13,980
+But the problem is always
+this double-spend problem.
+
+975
+00:48:13,980 --> 00:48:18,020
+The problem is always if you're
+the merchant, somebody comes
+
+976
+00:48:18,020 --> 00:48:21,900
+to you, gives you this coin,
+you want to bring it to the bank
+
+977
+00:48:21,900 --> 00:48:23,980
+in order to claim your balance.
+
+978
+00:48:23,980 --> 00:48:26,860
+The question is, can the
+bank revert its opinion?
+
+979
+00:48:26,860 --> 00:48:30,680
+Will this decision of
+the bank be settled?
+
+980
+00:48:30,680 --> 00:48:32,600
+Will this transaction
+have taken place?
+
+981
+00:48:32,600 --> 00:48:36,552
+So as a merchant, somebody comes
+and buys something from you,
+
+982
+00:48:36,552 --> 00:48:38,260
+the question is, at
+what point should you
+
+983
+00:48:38,260 --> 00:48:41,398
+be willing to give
+them the merchandise?
+
+984
+00:48:41,398 --> 00:48:43,940
+Because the moment you give them
+the merchandise, they leave,
+
+985
+00:48:43,940 --> 00:48:46,073
+and the merchandise is gone.
+
+986
+00:48:46,073 --> 00:48:47,740
+And if now the
+transaction reverts, then
+
+987
+00:48:47,740 --> 00:48:50,460
+you have a problem because now
+you don't have the merchandise,
+
+988
+00:48:50,460 --> 00:48:51,780
+and you don't have the money.
+
+989
+00:48:51,780 --> 00:48:53,220
+You don't have the payment.
+
+990
+00:48:53,220 --> 00:48:57,260
+So that's why it's important
+to think of this in a setting
+
+991
+00:48:57,260 --> 00:49:01,260
+where the transaction comes
+from a malicious spender.
+
+992
+00:49:01,260 --> 00:49:04,740
+And the person sending
+the money could
+
+993
+00:49:04,740 --> 00:49:08,180
+have an interest in trying to
+claw the money back and then
+
+994
+00:49:08,180 --> 00:49:10,100
+use it on somebody else.
+
+995
+00:49:10,100 --> 00:49:12,640
+Somebody comes in your store,
+they buy something from you.
+
+996
+00:49:12,640 --> 00:49:14,560
+They say, here's my Bitcoin.
+
+997
+00:49:14,560 --> 00:49:17,300
+You say, fantastic,
+here's your car.
+
+998
+00:49:17,300 --> 00:49:18,700
+They drive off the lot.
+
+999
+00:49:18,700 --> 00:49:20,273
+They go to the next car shop.
+
+1000
+00:49:20,273 --> 00:49:21,440
+They revert the transaction.
+
+1001
+00:49:21,440 --> 00:49:25,260
+They go to the next car shop
+and spend the same money again.
+
+1002
+00:49:25,260 --> 00:49:26,820
+That would be a problem.
+
+1003
+00:49:26,820 --> 00:49:29,500
+And so that's why it's important
+that we want this safety
+
+1004
+00:49:29,500 --> 00:49:30,000
+property.
+
+1005
+00:49:30,000 --> 00:49:32,920
+If something is decided,
+it should remain decided.
+
+1006
+00:49:32,920 --> 00:49:36,220
+At least nothing conflicting
+should be decided in the future.
+
+1007
+00:49:36,220 --> 00:49:37,680
+And in the
+longest-chain protocol,
+
+1008
+00:49:37,680 --> 00:49:40,740
+we can only do that if we
+respect this k-deep rule.
+
+1009
+00:49:40,740 --> 00:49:42,060
+Yes.
+
+1010
+00:49:42,060 --> 00:49:44,540
+AUDIENCE: What goes
+into determining
+
+1011
+00:49:44,540 --> 00:49:47,220
+whether k is sufficiently safe?
+
+1012
+00:49:47,220 --> 00:49:50,220
+JOACHIM NEU: Yes, that's
+a very good question.
+
+1013
+00:49:50,220 --> 00:49:53,760
+What goes into determining what
+is the right k, in some sense?
+
+1014
+00:49:53,760 --> 00:49:57,840
+So there's a couple
+ways to answer this.
+
+1015
+00:49:57,840 --> 00:49:59,320
+One is the following
+observation.
+
+1016
+00:49:59,320 --> 00:50:04,800
+In longest-chain protocol, every
+user can choose their own k.
+
+1017
+00:50:04,800 --> 00:50:07,600
+You can choose it on a
+per-transaction basis.
+
+1018
+00:50:07,600 --> 00:50:12,140
+In Bitcoin, for example, if
+somebody pays you $5 for coffee,
+
+1019
+00:50:12,140 --> 00:50:13,640
+it's probably fine.
+
+1020
+00:50:13,640 --> 00:50:15,340
+If somebody pays
+you for a house,
+
+1021
+00:50:15,340 --> 00:50:19,020
+maybe you want to
+wait a few k deep.
+
+1022
+00:50:19,020 --> 00:50:22,380
+That has to do with the fact
+that we can control that error
+
+1023
+00:50:22,380 --> 00:50:23,580
+probability.
+
+1024
+00:50:23,580 --> 00:50:27,090
+The probability that a
+transaction will be reversed
+
+1025
+00:50:27,090 --> 00:50:31,610
+or can be reversed,
+decays exponentially in k.
+
+1026
+00:50:31,610 --> 00:50:35,530
+So we know that as we make k
+larger and larger and larger,
+
+1027
+00:50:35,530 --> 00:50:38,050
+the probability that the
+transaction can be reversed
+
+1028
+00:50:38,050 --> 00:50:39,730
+goes down.
+
+1029
+00:50:39,730 --> 00:50:42,910
+That still doesn't answer how
+exactly you choose your k,
+
+1030
+00:50:42,910 --> 00:50:46,370
+but it gives you an intuition
+that, yeah, everybody
+
+1031
+00:50:46,370 --> 00:50:47,570
+can choose their own k.
+
+1032
+00:50:47,570 --> 00:50:49,810
+Probably, it depends
+on the value that's
+
+1033
+00:50:49,810 --> 00:50:52,810
+at risk in your application.
+
+1034
+00:50:52,810 --> 00:50:54,210
+And there is some scaling.
+
+1035
+00:50:54,210 --> 00:50:58,030
+There are some concrete
+bounds where you can say, OK,
+
+1036
+00:50:58,030 --> 00:51:02,530
+if I assume that 10% of the
+hash rate is with the adversary,
+
+1037
+00:51:02,530 --> 00:51:06,630
+then k equals 3 gives me
+this and this probability.
+
+1038
+00:51:06,630 --> 00:51:08,930
+And now I know that
+if I double the k,
+
+1039
+00:51:08,930 --> 00:51:12,210
+then the probability starts
+going down exponentially,
+
+1040
+00:51:12,210 --> 00:51:15,610
+so that is roughly
+the intuition.
+
+1041
+00:51:15,610 --> 00:51:17,270
+AUDIENCE: I have
+another question.
+
+1042
+00:51:17,270 --> 00:51:22,090
+So if each node can
+choose a different thing,
+
+1043
+00:51:22,090 --> 00:51:24,650
+couldn't there be
+a point in time
+
+1044
+00:51:24,650 --> 00:51:28,300
+where they log different
+lengths of the block?
+
+1045
+00:51:28,300 --> 00:51:30,050
+JOACHIM NEU: Yes,
+perfect, so the question
+
+1046
+00:51:30,050 --> 00:51:32,690
+is, if every node
+chooses their own k,
+
+1047
+00:51:32,690 --> 00:51:35,650
+can the output logs be
+of different length?
+
+1048
+00:51:35,650 --> 00:51:37,610
+That is the case, yes.
+
+1049
+00:51:37,610 --> 00:51:39,140
+And that's OK.
+
+1050
+00:51:39,140 --> 00:51:40,890
+Just because they're
+of different lengths,
+
+1051
+00:51:40,890 --> 00:51:42,930
+doesn't mean they disagree.
+
+1052
+00:51:42,930 --> 00:51:45,970
+For example, if this node
+down here only confirmed
+
+1053
+00:51:45,970 --> 00:51:49,730
+the blue transaction,
+there is no conflict.
+
+1054
+00:51:49,730 --> 00:51:52,010
+The node down here,
+hasn't agreed yet
+
+1055
+00:51:52,010 --> 00:51:54,970
+that green and
+orange are settled,
+
+1056
+00:51:54,970 --> 00:51:57,710
+but it agrees that blue
+is in the first position.
+
+1057
+00:51:57,710 --> 00:52:00,420
+And it's open to the
+possibility that green
+
+1058
+00:52:00,420 --> 00:52:02,170
+will be in the second
+position, and orange
+
+1059
+00:52:02,170 --> 00:52:03,670
+will be in the third position.
+
+1060
+00:52:03,670 --> 00:52:05,970
+And now, if we just
+wait a little longer,
+
+1061
+00:52:05,970 --> 00:52:07,150
+well, there's two options.
+
+1062
+00:52:07,150 --> 00:52:09,970
+Either the other guys
+are wrong, and there
+
+1063
+00:52:09,970 --> 00:52:11,930
+was an adversary,
+and the adversary,
+
+1064
+00:52:11,930 --> 00:52:14,970
+maybe the k that they
+chose wasn't high enough,
+
+1065
+00:52:14,970 --> 00:52:17,530
+then this will change.
+
+1066
+00:52:17,530 --> 00:52:19,250
+They will see a safety problem.
+
+1067
+00:52:19,250 --> 00:52:20,945
+Or maybe the other
+guys were correct.
+
+1068
+00:52:20,945 --> 00:52:22,570
+There was no problem,
+and then this guy
+
+1069
+00:52:22,570 --> 00:52:26,610
+will eventually catch up.
+
+1070
+00:52:26,610 --> 00:52:32,730
+So differing in output length
+doesn't mean a safety problem,
+
+1071
+00:52:32,730 --> 00:52:34,450
+just yet.
+
+1072
+00:52:34,450 --> 00:52:36,890
+And the liveness property
+basically drives it
+
+1073
+00:52:36,890 --> 00:52:40,370
+such that whatever somebody
+has confirmed here, eventually
+
+1074
+00:52:40,370 --> 00:52:46,410
+everybody will come with it
+and will come around to it,
+
+1075
+00:52:46,410 --> 00:52:47,730
+very good.
+
+1076
+00:52:47,730 --> 00:52:52,090
+Let's quickly look at
+the security proof.
+
+1077
+00:52:52,090 --> 00:52:55,090
+So what can the adversary do?
+
+1078
+00:52:55,090 --> 00:52:56,710
+How could this not be secure?
+
+1079
+00:52:56,710 --> 00:52:59,250
+That should really
+be the question.
+
+1080
+00:52:59,250 --> 00:53:00,630
+What does it mean?
+
+1081
+00:53:00,630 --> 00:53:02,870
+We know now what it
+means to be secure.
+
+1082
+00:53:02,870 --> 00:53:05,870
+It means that this protocol
+implements safety and liveness,
+
+1083
+00:53:05,870 --> 00:53:08,190
+these two properties that
+we've seen in the beginning.
+
+1084
+00:53:08,190 --> 00:53:10,850
+And the question is, well,
+how could these properties
+
+1085
+00:53:10,850 --> 00:53:11,830
+be broken?
+
+1086
+00:53:11,830 --> 00:53:15,130
+How could it be that, for
+example, the consistency
+
+1087
+00:53:15,130 --> 00:53:17,690
+property is violated?
+
+1088
+00:53:17,690 --> 00:53:18,670
+Here is an example.
+
+1089
+00:53:18,670 --> 00:53:22,570
+If the adversaries hash power
+is greater than the honest hash
+
+1090
+00:53:22,570 --> 00:53:25,930
+power, then it means that the
+adversary block production
+
+1091
+00:53:25,930 --> 00:53:28,957
+rate is greater than the
+honest block production rate.
+
+1092
+00:53:28,957 --> 00:53:29,790
+What does that mean?
+
+1093
+00:53:29,790 --> 00:53:32,050
+That means, everybody
+has confirmed up
+
+1094
+00:53:32,050 --> 00:53:36,490
+to this orange transaction
+here, at the moment,
+
+1095
+00:53:36,490 --> 00:53:39,990
+but the adversary produces more
+blocks than the honest nodes.
+
+1096
+00:53:39,990 --> 00:53:43,210
+And the honest nodes' protocol
+is, well, take the longest chain
+
+1097
+00:53:43,210 --> 00:53:46,670
+and then confirm stuff,
+based on the longest chain.
+
+1098
+00:53:46,670 --> 00:53:50,570
+So if the adversary cannot can
+come up with a longer chain,
+
+1099
+00:53:50,570 --> 00:53:53,690
+then honest nodes will
+abandon this chain.
+
+1100
+00:53:53,690 --> 00:53:55,930
+And if the adversary can
+produce blocks faster
+
+1101
+00:53:55,930 --> 00:53:59,570
+than the honest nodes, then
+the adversary can do that.
+
+1102
+00:53:59,570 --> 00:54:02,650
+So if this condition is so, then
+the adversary just goes back
+
+1103
+00:54:02,650 --> 00:54:05,130
+in time, basically, goes
+back to the Genesis block
+
+1104
+00:54:05,130 --> 00:54:07,930
+and comes up with a
+conflicting block.
+
+1105
+00:54:07,930 --> 00:54:09,570
+That's no problem
+for our protocol
+
+1106
+00:54:09,570 --> 00:54:12,050
+yet because this is
+still the longest chain,
+
+1107
+00:54:12,050 --> 00:54:13,890
+everything stays put.
+
+1108
+00:54:13,890 --> 00:54:17,570
+But this chain is
+growing, slowly, though.
+
+1109
+00:54:17,570 --> 00:54:20,650
+This adversary chain is
+growing rather fast, though.
+
+1110
+00:54:20,650 --> 00:54:23,050
+And the adversary puts
+in transactions that are
+
+1111
+00:54:23,050 --> 00:54:26,910
+incompatible with quote
+unquote, "the honest chain,"
+
+1112
+00:54:26,910 --> 00:54:29,250
+the previously seen chain.
+
+1113
+00:54:29,250 --> 00:54:31,350
+For example, removes
+the blue transaction,
+
+1114
+00:54:31,350 --> 00:54:33,690
+puts the red
+transaction, or it swaps
+
+1115
+00:54:33,690 --> 00:54:36,830
+the order of the orange
+and the green transaction.
+
+1116
+00:54:36,830 --> 00:54:41,210
+And eventually, the adversary
+will outrun the honest chain.
+
+1117
+00:54:41,210 --> 00:54:42,850
+And at that point,
+the honest nodes
+
+1118
+00:54:42,850 --> 00:54:45,450
+will switch over
+to the other chain.
+
+1119
+00:54:45,450 --> 00:54:48,210
+They will abandon
+this old output log,
+
+1120
+00:54:48,210 --> 00:54:50,810
+and they'll output something
+that is conflicting.
+
+1121
+00:54:50,810 --> 00:54:53,850
+Now we have a safety violation.
+
+1122
+00:54:53,850 --> 00:54:57,250
+Now there are two points
+in time, before the attack
+
+1123
+00:54:57,250 --> 00:55:01,110
+and after the attack, and
+there are honest nodes,
+
+1124
+00:55:01,110 --> 00:55:04,770
+in particular any one honest
+node, pick any honest node,
+
+1125
+00:55:04,770 --> 00:55:08,210
+and its output log at the time
+is inconsistent with its output
+
+1126
+00:55:08,210 --> 00:55:12,170
+log now, so that's bad.
+
+1127
+00:55:12,170 --> 00:55:14,410
+That's a safety violation.
+
+1128
+00:55:14,410 --> 00:55:16,250
+This is called
+the private attack
+
+1129
+00:55:16,250 --> 00:55:22,090
+because the adversary doesn't
+need any honest contributions
+
+1130
+00:55:22,090 --> 00:55:25,450
+on its chain, just because it
+can produce blocks so fast,
+
+1131
+00:55:25,450 --> 00:55:28,250
+that it does that on its own.
+
+1132
+00:55:28,250 --> 00:55:31,858
+And we know by now, for Nakamoto
+analysis, that in some sense,
+
+1133
+00:55:31,858 --> 00:55:33,650
+in some technical sense,
+the private attack
+
+1134
+00:55:33,650 --> 00:55:35,710
+is the worst-case attack.
+
+1135
+00:55:35,710 --> 00:55:37,650
+And that's why we
+look at this attack
+
+1136
+00:55:37,650 --> 00:55:41,770
+now to understand the
+security of the protocol.
+
+1137
+00:55:41,770 --> 00:55:46,810
+So for proof-of-work Nakamoto
+Consensus, we get a theorem now.
+
+1138
+00:55:46,810 --> 00:55:51,850
+We get the following statement,
+which is, if delta is 0,
+
+1139
+00:55:51,850 --> 00:55:54,050
+then proof-of-work
+Nakamoto consensus is
+
+1140
+00:55:54,050 --> 00:55:58,890
+safe and live if and only if
+the adversaries' hash rate is
+
+1141
+00:55:58,890 --> 00:56:02,050
+less than the honest hash rate.
+
+1142
+00:56:02,050 --> 00:56:03,642
+But not unconditionally.
+
+1143
+00:56:03,642 --> 00:56:05,850
+It's under the condition
+that the network is actually
+
+1144
+00:56:05,850 --> 00:56:07,450
+synchronous.
+
+1145
+00:56:07,450 --> 00:56:12,090
+And it is with a
+certain caveat in terms
+
+1146
+00:56:12,090 --> 00:56:14,050
+of an error probability.
+
+1147
+00:56:14,050 --> 00:56:15,690
+So there is a
+certain probability
+
+1148
+00:56:15,690 --> 00:56:18,610
+with which this is true.
+
+1149
+00:56:18,610 --> 00:56:20,530
+And there is a
+certain probability
+
+1150
+00:56:20,530 --> 00:56:25,810
+where there could be a
+safety or aliveness failure.
+
+1151
+00:56:25,810 --> 00:56:28,730
+It's a little bit like--
+you guys might have seen
+
+1152
+00:56:28,730 --> 00:56:31,370
+this in a cryptography class.
+
+1153
+00:56:31,370 --> 00:56:33,790
+Even in a digital
+signature scheme,
+
+1154
+00:56:33,790 --> 00:56:35,770
+there is a very, very
+small probability
+
+1155
+00:56:35,770 --> 00:56:39,670
+that somehow the adversary
+is able to forge a signature,
+
+1156
+00:56:39,670 --> 00:56:41,390
+just by guessing
+a random string.
+
+1157
+00:56:41,390 --> 00:56:46,570
+And there's a very, very small
+probability that is actually
+
+1158
+00:56:46,570 --> 00:56:47,910
+somebody else's signature.
+
+1159
+00:56:47,910 --> 00:56:51,970
+And this, in spirit, the
+same behavior we get here.
+
+1160
+00:56:51,970 --> 00:56:55,130
+There's a security
+parameter k that we
+
+1161
+00:56:55,130 --> 00:56:56,530
+can change in the protocol.
+
+1162
+00:56:56,530 --> 00:56:59,370
+And then as we increase
+it, the probability
+
+1163
+00:56:59,370 --> 00:57:04,970
+of violating the security
+properties decays exponentially.
+
+1164
+00:57:04,970 --> 00:57:09,470
+So how does the security
+argument work here?
+
+1165
+00:57:13,870 --> 00:57:17,170
+So the key thing is
+that it's enough to look
+
+1166
+00:57:17,170 --> 00:57:19,610
+at private attacks.
+
+1167
+00:57:19,610 --> 00:57:23,630
+So we have an honest longest
+chain kind of growing.
+
+1168
+00:57:23,630 --> 00:57:27,430
+And it's racing against
+an adversary chain.
+
+1169
+00:57:27,430 --> 00:57:30,350
+And the longest chain,
+because delta is 0,
+
+1170
+00:57:30,350 --> 00:57:33,010
+every time an honest
+node produces a block,
+
+1171
+00:57:33,010 --> 00:57:34,990
+that block gets
+known to everybody.
+
+1172
+00:57:34,990 --> 00:57:36,270
+We'll relax that in a moment.
+
+1173
+00:57:36,270 --> 00:57:38,410
+But that block gets
+known to everybody.
+
+1174
+00:57:38,410 --> 00:57:41,130
+And so the result is that
+on every block height,
+
+1175
+00:57:41,130 --> 00:57:43,890
+honest nodes only
+produce one block.
+
+1176
+00:57:43,890 --> 00:57:46,150
+If I'm on height 10,
+I'm an honest node.
+
+1177
+00:57:46,150 --> 00:57:47,250
+I produce a block.
+
+1178
+00:57:47,250 --> 00:57:49,250
+Immediately, that block
+gets known to everybody,
+
+1179
+00:57:49,250 --> 00:57:51,970
+and then everybody starts
+mining on height 11.
+
+1180
+00:57:51,970 --> 00:57:54,890
+The only way the adversary
+can get me off my chain,
+
+1181
+00:57:54,890 --> 00:57:56,630
+is showing me an
+even longer chain.
+
+1182
+00:57:56,630 --> 00:58:01,290
+But it can never make me go back
+to mining on block height 9.
+
+1183
+00:58:01,290 --> 00:58:05,170
+And so because of this, the rate
+at which the longest chain is
+
+1184
+00:58:05,170 --> 00:58:10,690
+growing, is the production, the
+honest block production rate.
+
+1185
+00:58:10,690 --> 00:58:13,050
+On the other hand, the rate
+at which the adversary chain
+
+1186
+00:58:13,050 --> 00:58:16,330
+is growing, well, the adversary
+could be stupid and waste
+
+1187
+00:58:16,330 --> 00:58:19,050
+its hash power, but if
+it's not, then it's,
+
+1188
+00:58:19,050 --> 00:58:23,090
+at most, the adversary
+block production rate.
+
+1189
+00:58:23,090 --> 00:58:25,610
+We've already seen, if the
+adversary block production
+
+1190
+00:58:25,610 --> 00:58:27,990
+rate exceeds the honest
+block production rate,
+
+1191
+00:58:27,990 --> 00:58:30,990
+then the honest guys can choose
+their k as large as they want.
+
+1192
+00:58:30,990 --> 00:58:32,470
+They will always have a problem.
+
+1193
+00:58:32,470 --> 00:58:35,210
+The adversary, in the long
+run, can always outrun them.
+
+1194
+00:58:35,210 --> 00:58:37,290
+But if the honest
+block production
+
+1195
+00:58:37,290 --> 00:58:40,135
+rate is less than the--
+
+1196
+00:58:40,135 --> 00:58:42,010
+sorry, if the adversary
+block production rate
+
+1197
+00:58:42,010 --> 00:58:43,677
+is less than the
+honest block production
+
+1198
+00:58:43,677 --> 00:58:49,130
+rate, which is the chain growth
+rate, then we get security.
+
+1199
+00:58:49,130 --> 00:58:49,630
+Why?
+
+1200
+00:58:49,630 --> 00:58:51,490
+Because well, the longest
+chain grows faster
+
+1201
+00:58:51,490 --> 00:58:53,250
+than the adversary chain.
+
+1202
+00:58:53,250 --> 00:58:57,130
+A safety violation requires that
+an adversary chain catches up
+
+1203
+00:58:57,130 --> 00:59:01,490
+with the longest chain at a
+certain height that is at least
+
+1204
+00:59:01,490 --> 00:59:04,315
+k, or k plus 1, or k plus 2.
+
+1205
+00:59:04,315 --> 00:59:05,690
+So there is a
+certain point where
+
+1206
+00:59:05,690 --> 00:59:07,210
+the chains start diverging.
+
+1207
+00:59:07,210 --> 00:59:08,550
+There's a transaction here.
+
+1208
+00:59:08,550 --> 00:59:11,050
+The adversary tries
+to kick that out.
+
+1209
+00:59:11,050 --> 00:59:13,210
+The adversary doesn't
+win if the adversary has
+
+1210
+00:59:13,210 --> 00:59:15,052
+two blocks before
+the honest chain has
+
+1211
+00:59:15,052 --> 00:59:17,510
+two blocks because if the honest
+chain only has two blocks,
+
+1212
+00:59:17,510 --> 00:59:20,130
+then this transaction
+isn't confirmed.
+
+1213
+00:59:20,130 --> 00:59:23,690
+Only after the honest
+chain reaches k deep,
+
+1214
+00:59:23,690 --> 00:59:25,752
+now the adversary
+has to take over,
+
+1215
+00:59:25,752 --> 00:59:27,210
+which means the
+adversary chain has
+
+1216
+00:59:27,210 --> 00:59:33,330
+to either reach k deep first,
+or k plus 1 deep first,
+
+1217
+00:59:33,330 --> 00:59:37,050
+or k plus 2 deep
+first, and so forth.
+
+1218
+00:59:37,050 --> 00:59:40,230
+And that probability
+decays exponentially in k
+
+1219
+00:59:40,230 --> 00:59:42,290
+because the adversaries'
+block production rate
+
+1220
+00:59:42,290 --> 00:59:43,550
+is less than the honest one.
+
+1221
+00:59:43,550 --> 00:59:46,010
+And the longer this
+process drags out,
+
+1222
+00:59:46,010 --> 00:59:49,090
+the more this
+probabilistic system
+
+1223
+00:59:49,090 --> 00:59:54,770
+behaves close to what
+happens in expectation.
+
+1224
+00:59:54,770 --> 00:59:56,850
+So that gives you the safety.
+
+1225
+00:59:56,850 --> 00:59:58,530
+[CHUCKLES]
+
+1226
+00:59:58,530 --> 01:00:02,650
+In terms of the liveness,
+well, the longest chain
+
+1227
+01:00:02,650 --> 01:00:04,730
+grows at a certain rate.
+
+1228
+01:00:04,730 --> 01:00:08,390
+That rate is greater than the
+adversary block production rate.
+
+1229
+01:00:08,390 --> 01:00:11,530
+So it cannot be that the longest
+chain only has adversary blocks.
+
+1230
+01:00:11,530 --> 01:00:14,130
+There just aren't enough
+blocks, adversary blocks,
+
+1231
+01:00:14,130 --> 01:00:16,750
+for all those longest chain
+blocks to be adversary blocks,
+
+1232
+01:00:16,750 --> 01:00:19,010
+so there must be
+honestly produced
+
+1233
+01:00:19,010 --> 01:00:21,210
+blocks on the longest chain.
+
+1234
+01:00:21,210 --> 01:00:23,690
+And they will bring
+in new transactions,
+
+1235
+01:00:23,690 --> 01:00:25,850
+and they will be confirmed.
+
+1236
+01:00:25,850 --> 01:00:29,990
+And so that gives
+us the liveness.
+
+1237
+01:00:29,990 --> 01:00:30,490
+Good?
+
+1238
+01:00:33,370 --> 01:00:34,070
+Yes.
+
+1239
+01:00:34,070 --> 01:00:36,210
+AUDIENCE: So for the
+permissioned blockchain
+
+1240
+01:00:36,210 --> 01:00:40,890
+with Nakamoto Consensus, we
+could do this same proof,
+
+1241
+01:00:40,890 --> 01:00:48,090
+but the hash power would
+switch to now how likely you
+
+1242
+01:00:48,090 --> 01:00:49,790
+are to win the lottery?
+
+1243
+01:00:49,790 --> 01:00:53,970
+JOACHIM NEU: Exactly, exactly,
+so what you're pointing out
+
+1244
+01:00:53,970 --> 01:00:59,010
+is that for a permissioned
+version of this, pretty much
+
+1245
+01:00:59,010 --> 01:01:02,610
+the same argument goes through,
+just that these rates come
+
+1246
+01:01:02,610 --> 01:01:07,030
+from different underlying
+processes, Correct, yep.
+
+1247
+01:01:09,690 --> 01:01:13,590
+Awesome, now there's
+one little caveat,
+
+1248
+01:01:13,590 --> 01:01:14,850
+and then we'll take a break.
+
+1249
+01:01:14,850 --> 01:01:16,350
+One little thing
+we have to resolve,
+
+1250
+01:01:16,350 --> 01:01:18,810
+which is, what if delta
+is greater than zero?
+
+1251
+01:01:18,810 --> 01:01:21,550
+So far we've made the
+assumption that delta is zero.
+
+1252
+01:01:21,550 --> 01:01:23,470
+And I've already
+hinted at the fact,
+
+1253
+01:01:23,470 --> 01:01:26,010
+this has something
+to do with the fact
+
+1254
+01:01:26,010 --> 01:01:29,930
+that the chain growth rate here
+is the honest block production
+
+1255
+01:01:29,930 --> 01:01:35,210
+rate because honest nodes
+never produce multiple blocks
+
+1256
+01:01:35,210 --> 01:01:36,650
+on the same height.
+
+1257
+01:01:36,650 --> 01:01:41,230
+So what happens if delta
+is greater than zero?
+
+1258
+01:01:41,230 --> 01:01:42,930
+Let's look into the view.
+
+1259
+01:01:42,930 --> 01:01:45,050
+So this is now the blockchain
+from the perspective
+
+1260
+01:01:45,050 --> 01:01:47,030
+of two honest nodes.
+
+1261
+01:01:47,030 --> 01:01:51,330
+Both of them are mining on top
+of this blue block, the block
+
+1262
+01:01:51,330 --> 01:01:53,330
+with a blue transaction.
+
+1263
+01:01:53,330 --> 01:01:55,090
+And at some point,
+let's say this node
+
+1264
+01:01:55,090 --> 01:01:58,690
+gets lucky and puts out a block
+with an orange transaction.
+
+1265
+01:01:58,690 --> 01:02:00,770
+That block is now settled.
+
+1266
+01:02:00,770 --> 01:02:03,970
+It's no longer transparent.
+
+1267
+01:02:03,970 --> 01:02:07,370
+And they broadcast this
+immediately to everybody.
+
+1268
+01:02:07,370 --> 01:02:11,570
+But now it takes some
+time for that to arrive.
+
+1269
+01:02:11,570 --> 01:02:14,970
+OK, this node has
+produced this block
+
+1270
+01:02:14,970 --> 01:02:16,190
+with the orange transaction.
+
+1271
+01:02:16,190 --> 01:02:18,730
+It starts mining on
+top of that block.
+
+1272
+01:02:18,730 --> 01:02:23,590
+But it's no longer true that
+honest nodes see the same block.
+
+1273
+01:02:23,590 --> 01:02:26,770
+In particular, for
+some time delta,
+
+1274
+01:02:26,770 --> 01:02:29,210
+it takes some time delta
+for that orange block
+
+1275
+01:02:29,210 --> 01:02:32,150
+to propagate over to
+that other honest node.
+
+1276
+01:02:32,150 --> 01:02:34,570
+And during that time, that
+honest node over here,
+
+1277
+01:02:34,570 --> 01:02:38,410
+will still be mining, trying
+to come up with its green block
+
+1278
+01:02:38,410 --> 01:02:39,690
+here.
+
+1279
+01:02:39,690 --> 01:02:44,690
+And it can happen
+that it is successful.
+
+1280
+01:02:44,690 --> 01:02:49,810
+Then it produces a green
+block here during the time
+
+1281
+01:02:49,810 --> 01:02:51,770
+in which this orange
+block is already
+
+1282
+01:02:51,770 --> 01:02:53,770
+mined by another
+honest node but hasn't
+
+1283
+01:02:53,770 --> 01:02:55,850
+been seen by everybody yet.
+
+1284
+01:02:55,850 --> 01:03:01,790
+And now we're violating this
+observation that we had earlier.
+
+1285
+01:03:01,790 --> 01:03:04,410
+Now we have two
+honestly produced blocks
+
+1286
+01:03:04,410 --> 01:03:07,130
+on the same height.
+
+1287
+01:03:07,130 --> 01:03:10,290
+So eventually, delta is over.
+
+1288
+01:03:10,290 --> 01:03:12,390
+The orange block now
+propagates to that node.
+
+1289
+01:03:12,390 --> 01:03:14,570
+And shortly after,
+the green block
+
+1290
+01:03:14,570 --> 01:03:17,650
+propagates to the
+left-hand side node.
+
+1291
+01:03:17,650 --> 01:03:18,750
+Is this a problem?
+
+1292
+01:03:18,750 --> 01:03:21,250
+No, it's not a problem from
+our security perspective
+
+1293
+01:03:21,250 --> 01:03:25,410
+just yet because well,
+so far, maybe we only
+
+1294
+01:03:25,410 --> 01:03:29,210
+can consider the
+blue block confirmed.
+
+1295
+01:03:29,210 --> 01:03:32,930
+These blocks are near
+the tip of the chain,
+
+1296
+01:03:32,930 --> 01:03:35,070
+the k-deep tip of the chain.
+
+1297
+01:03:35,070 --> 01:03:38,090
+And we know that the chain
+is unstable down here,
+
+1298
+01:03:38,090 --> 01:03:39,510
+and we wouldn't confirm that.
+
+1299
+01:03:42,667 --> 01:03:43,750
+So this is called forking.
+
+1300
+01:03:43,750 --> 01:03:46,490
+So there are multiple
+blocks on the same height.
+
+1301
+01:03:46,490 --> 01:03:50,530
+And that's a problem because
+this lowers the chain growth
+
+1302
+01:03:50,530 --> 01:03:52,690
+rate of the longest chain.
+
+1303
+01:03:52,690 --> 01:03:55,770
+And we've seen earlier that
+the security argument depends
+
+1304
+01:03:55,770 --> 01:03:58,710
+on the longest chain growing
+faster than the adversary chain.
+
+1305
+01:03:58,710 --> 01:04:02,250
+We've seen this comparison
+between the chain growth rate
+
+1306
+01:04:02,250 --> 01:04:04,730
+against the adversary
+block production rate.
+
+1307
+01:04:04,730 --> 01:04:06,650
+Now we lower the
+chain growth rate
+
+1308
+01:04:06,650 --> 01:04:11,730
+from the honest block production
+rate, down to this term.
+
+1309
+01:04:11,730 --> 01:04:14,550
+This term is a bit convoluted.
+
+1310
+01:04:14,550 --> 01:04:17,010
+It's basically the
+fraction of honest blocks
+
+1311
+01:04:17,010 --> 01:04:19,530
+that are not produced
+within delta time
+
+1312
+01:04:19,530 --> 01:04:23,090
+after some other honest block.
+
+1313
+01:04:23,090 --> 01:04:24,150
+What does this do?
+
+1314
+01:04:24,150 --> 01:04:29,090
+It calculates, basically, how
+many of these greenish blocks
+
+1315
+01:04:29,090 --> 01:04:33,090
+that are produced within
+delta of an honest block,
+
+1316
+01:04:33,090 --> 01:04:34,990
+and it basically
+subtracts them out.
+
+1317
+01:04:38,890 --> 01:04:42,930
+Yeah, the key thing
+to read this is just,
+
+1318
+01:04:42,930 --> 01:04:46,370
+it's lambda h, which is
+the honest block production
+
+1319
+01:04:46,370 --> 01:04:49,570
+rate, times some fraction.
+
+1320
+01:04:49,570 --> 01:04:50,710
+And the fraction is what?
+
+1321
+01:04:50,710 --> 01:04:55,090
+Well, we only count the blocks
+that contribute to chain growth.
+
+1322
+01:04:55,090 --> 01:04:55,810
+And that is what?
+
+1323
+01:04:55,810 --> 01:05:01,410
+That is one block per
+every 1 plus lambda h
+
+1324
+01:05:01,410 --> 01:05:02,430
+times delta blocks.
+
+1325
+01:05:02,430 --> 01:05:03,030
+Why is that?
+
+1326
+01:05:03,030 --> 01:05:05,290
+Well, this is the
+average number of blocks
+
+1327
+01:05:05,290 --> 01:05:08,990
+produced within delta time.
+
+1328
+01:05:08,990 --> 01:05:11,090
+And so if you look
+at this pattern here,
+
+1329
+01:05:11,090 --> 01:05:12,490
+there is one block.
+
+1330
+01:05:12,490 --> 01:05:14,770
+That is the one that
+contributes to chain growth.
+
+1331
+01:05:14,770 --> 01:05:18,770
+And then there will be delta
+times lambda h other blocks
+
+1332
+01:05:18,770 --> 01:05:21,330
+produced during this time
+delta And those don't
+
+1333
+01:05:21,330 --> 01:05:23,450
+count into the chain growth.
+
+1334
+01:05:23,450 --> 01:05:27,930
+And that is where
+this term comes from.
+
+1335
+01:05:27,930 --> 01:05:30,470
+And it turns out that's it.
+
+1336
+01:05:30,470 --> 01:05:33,290
+So we can go back to
+our security theorem
+
+1337
+01:05:33,290 --> 01:05:34,190
+that we saw earlier.
+
+1338
+01:05:34,190 --> 01:05:37,330
+Now we remove this assumption
+on delta being zero.
+
+1339
+01:05:37,330 --> 01:05:38,910
+And we get to say proof-of-work.
+
+1340
+01:05:38,910 --> 01:05:41,610
+Nakamoto consensus
+with difficulty d
+
+1341
+01:05:41,610 --> 01:05:47,730
+is safe and live if the
+adversary hash rate is less
+
+1342
+01:05:47,730 --> 01:05:50,610
+than the honest hash
+rate, discounted
+
+1343
+01:05:50,610 --> 01:05:54,850
+by this factor of effectively
+lost hash rate because
+
+1344
+01:05:54,850 --> 01:05:56,290
+of forking.
+
+1345
+01:05:56,290 --> 01:05:58,870
+And the last hash rate
+is exactly 1 over 1
+
+1346
+01:05:58,870 --> 01:06:01,650
+plus the honest hash rate
+times the difficulty,
+
+1347
+01:06:01,650 --> 01:06:05,450
+this is lambda h, times delta.
+
+1348
+01:06:05,450 --> 01:06:09,290
+Again, under synchrony,
+except with probability
+
+1349
+01:06:09,290 --> 01:06:12,610
+decaying exponentially in k.
+
+1350
+01:06:12,610 --> 01:06:15,710
+This ends our example, one.
+
+1351
+01:06:15,710 --> 01:06:16,210
+[LAUGHTER]
+
+1352
+01:06:16,210 --> 01:06:20,650
+So my proposal would be,
+are there any questions,
+
+1353
+01:06:20,650 --> 01:06:22,450
+then we'll take a
+brief break, and then
+
+1354
+01:06:22,450 --> 01:06:23,630
+we'll go to example two.
+
+1355
+01:06:29,075 --> 01:06:30,450
+PROFESSOR: So what
+happens if you
+
+1356
+01:06:30,450 --> 01:06:34,030
+choose k equals 0 Where
+does that show up in here?
+
+1357
+01:06:34,030 --> 01:06:36,670
+JOACHIM NEU: Good, what happens
+if you choose k equal to 0?
+
+1358
+01:06:36,670 --> 01:06:39,347
+Then you get high
+probability of error.
+
+1359
+01:06:39,347 --> 01:06:39,930
+PROFESSOR: OK.
+
+1360
+01:06:39,930 --> 01:06:40,890
+JOACHIM NEU: Yeah.
+
+1361
+01:06:40,890 --> 01:06:43,410
+PROFESSOR: But this
+the tail will be--
+
+1362
+01:06:43,410 --> 01:06:46,190
+that's where it shows up.
+
+1363
+01:06:46,190 --> 01:06:50,450
+JOACHIM NEU: Yes, that's
+where it shows up.
+
+1364
+01:06:50,450 --> 01:06:51,210
+Yes.
+
+1365
+01:06:51,210 --> 01:06:56,510
+AUDIENCE: Whenever there's a
+fork, if you're another node,
+
+1366
+01:06:56,510 --> 01:06:58,922
+which one do you choose
+to build the block upon?
+
+1367
+01:06:58,922 --> 01:07:00,130
+JOACHIM NEU: The longest one.
+
+1368
+01:07:00,130 --> 01:07:01,730
+AUDIENCE: But if it's a tie?
+
+1369
+01:07:01,730 --> 01:07:04,470
+JOACHIM NEU: Oh, very good,
+that depends a little bit.
+
+1370
+01:07:07,370 --> 01:07:08,650
+There's two answers to this.
+
+1371
+01:07:08,650 --> 01:07:11,270
+From a security
+analysis perspective,
+
+1372
+01:07:11,270 --> 01:07:14,130
+you would typically
+try to not make
+
+1373
+01:07:14,130 --> 01:07:17,530
+the security property
+depend too critically on how
+
+1374
+01:07:17,530 --> 01:07:18,950
+you do the tie breaking.
+
+1375
+01:07:18,950 --> 01:07:20,450
+So you would typically
+say something
+
+1376
+01:07:20,450 --> 01:07:23,570
+like, oh, we'll assume that if
+there is a tie to be broken,
+
+1377
+01:07:23,570 --> 01:07:27,490
+it goes in favor of what
+the adversary wants.
+
+1378
+01:07:27,490 --> 01:07:30,490
+You could deterministically
+tie break this.
+
+1379
+01:07:30,490 --> 01:07:32,090
+You could try and
+say, OK, I'm going
+
+1380
+01:07:32,090 --> 01:07:33,970
+to take the one with
+the smaller hash.
+
+1381
+01:07:33,970 --> 01:07:36,610
+You could say, I
+take the first one.
+
+1382
+01:07:36,610 --> 01:07:39,410
+The idea here, in this
+protocol specifically,
+
+1383
+01:07:39,410 --> 01:07:41,530
+is it shouldn't really
+matter because it's
+
+1384
+01:07:41,530 --> 01:07:43,630
+a very temporary occurrence.
+
+1385
+01:07:43,630 --> 01:07:48,450
+Once there is a fork,
+let's say this node decides
+
+1386
+01:07:48,450 --> 01:07:52,530
+to prefer its own block, and
+it mines on the orange one,
+
+1387
+01:07:52,530 --> 01:07:54,750
+and this node prefers
+its own block,
+
+1388
+01:07:54,750 --> 01:07:56,370
+so it mines on the green one.
+
+1389
+01:07:56,370 --> 01:07:59,110
+One of them will get
+the next block first,
+
+1390
+01:07:59,110 --> 01:08:01,710
+and then that just breaks the
+tie because at this point,
+
+1391
+01:08:01,710 --> 01:08:02,550
+there's no more tie.
+
+1392
+01:08:02,550 --> 01:08:07,450
+Now everybody goes
+with the longest chain.
+
+1393
+01:08:07,450 --> 01:08:09,810
+AUDIENCE: Why would
+that be an adversary
+
+1394
+01:08:09,810 --> 01:08:12,290
+node at the very
+beginning starting
+
+1395
+01:08:12,290 --> 01:08:15,410
+to compete with the honest one?
+
+1396
+01:08:15,410 --> 01:08:17,865
+JOACHIM NEU: You're asking
+whether this fork here?
+
+1397
+01:08:17,865 --> 01:08:18,490
+AUDIENCE: Yeah,
+
+1398
+01:08:18,490 --> 01:08:20,490
+JOACHIM NEU: This
+fork could come
+
+1399
+01:08:20,490 --> 01:08:23,609
+from-- it could be that one
+of the blocks is adversary.
+
+1400
+01:08:23,609 --> 01:08:26,310
+But there's two things to say.
+
+1401
+01:08:26,310 --> 01:08:29,689
+One is, you can't really
+tell because this block looks
+
+1402
+01:08:29,689 --> 01:08:30,710
+like every other block.
+
+1403
+01:08:30,710 --> 01:08:32,710
+It looks like an
+honestly produced block.
+
+1404
+01:08:32,710 --> 01:08:35,810
+So you can't say oh,
+let's ignore that block.
+
+1405
+01:08:35,810 --> 01:08:38,649
+And the other thing is,
+it's OK to have an adversary
+
+1406
+01:08:38,649 --> 01:08:39,890
+block in your chain.
+
+1407
+01:08:39,890 --> 01:08:42,729
+That doesn't do any
+harm to your chain
+
+1408
+01:08:42,729 --> 01:08:44,529
+because the adversary
+can still not
+
+1409
+01:08:44,529 --> 01:08:46,649
+forge transaction
+signatures, for example.
+
+1410
+01:08:46,649 --> 01:08:48,790
+So it cannot steal
+other people's money.
+
+1411
+01:08:48,790 --> 01:08:51,890
+It cannot create money out of
+thin air because everybody would
+
+1412
+01:08:51,890 --> 01:08:54,990
+agree that that's an invalid
+block, outright invalid.
+
+1413
+01:08:54,990 --> 01:08:58,689
+So if there is an
+adversary produced block,
+
+1414
+01:08:58,689 --> 01:09:00,569
+and for a short
+time, the adversary
+
+1415
+01:09:00,569 --> 01:09:04,090
+is able to produce a bunch
+of blocks at a height
+
+1416
+01:09:04,090 --> 01:09:06,910
+that nobody has reached yet
+and gets them in, that's OK.
+
+1417
+01:09:09,850 --> 01:09:12,689
+This is all near the tip.
+
+1418
+01:09:12,689 --> 01:09:15,130
+And near the tip,
+we haven't confirmed
+
+1419
+01:09:15,130 --> 01:09:17,050
+anything yet because of k deep.
+
+1420
+01:09:17,050 --> 01:09:20,930
+And the idea is, because
+this is a random process,
+
+1421
+01:09:20,930 --> 01:09:23,250
+once we reach the
+depth of k deep,
+
+1422
+01:09:23,250 --> 01:09:27,170
+the system will have
+averaged out these kind
+
+1423
+01:09:27,170 --> 01:09:28,770
+of random fluctuations.
+
+1424
+01:09:28,770 --> 01:09:31,310
+So it can happen that
+an adversary who has,
+
+1425
+01:09:31,310 --> 01:09:35,250
+say, a 25% hash power, could
+get two or three blocks
+
+1426
+01:09:35,250 --> 01:09:38,189
+in a row or something like that,
+with reasonable probability.
+
+1427
+01:09:38,189 --> 01:09:42,170
+And so if your k is
+3, you have a problem.
+
+1428
+01:09:42,170 --> 01:09:45,370
+But if your k is
+larger, in the long run,
+
+1429
+01:09:45,370 --> 01:09:49,635
+the adversary will not be able
+to build competing chains.
+
+1430
+01:09:49,635 --> 01:09:51,010
+PROFESSOR: So for
+clarity, you're
+
+1431
+01:09:51,010 --> 01:09:53,729
+saying there is a scenario
+in which the green could
+
+1432
+01:09:53,729 --> 01:09:55,490
+come after--
+
+1433
+01:09:55,490 --> 01:09:57,490
+or could come
+before in the block
+
+1434
+01:09:57,490 --> 01:09:59,337
+because it's within
+that delta window?
+
+1435
+01:09:59,337 --> 01:10:01,170
+Or, sorry, it could
+come before in the chain
+
+1436
+01:10:01,170 --> 01:10:05,017
+because it's been
+in the delta window?
+
+1437
+01:10:05,017 --> 01:10:07,350
+JOACHIM NEU: The green could
+become before in the chain.
+
+1438
+01:10:07,350 --> 01:10:10,092
+So what could happen is that
+when both of these are--
+
+1439
+01:10:10,092 --> 01:10:12,550
+PROFESSOR: If these are right
+side, the right chain, maybe.
+
+1440
+01:10:12,550 --> 01:10:14,210
+JOACHIM NEU: Yeah,
+so what could happen
+
+1441
+01:10:14,210 --> 01:10:18,970
+is that both of these nodes
+see both of these blocks.
+
+1442
+01:10:18,970 --> 01:10:22,810
+And now this node decides
+to mine on top of green,
+
+1443
+01:10:22,810 --> 01:10:25,890
+and that node decides to
+mine on top of orange.
+
+1444
+01:10:25,890 --> 01:10:29,210
+And it could happen that this
+node wins first the block.
+
+1445
+01:10:29,210 --> 01:10:31,810
+Then the orange node
+would abandon this mining,
+
+1446
+01:10:31,810 --> 01:10:34,290
+and would switch over
+to the green block.
+
+1447
+01:10:34,290 --> 01:10:36,970
+PROFESSOR: And so there's
+just like some degree of quote
+
+1448
+01:10:36,970 --> 01:10:39,050
+unquote, "incorrect."
+
+1449
+01:10:39,050 --> 01:10:41,850
+JOACHIM NEU: Oh, very good, yes,
+this is a very good question,
+
+1450
+01:10:41,850 --> 01:10:42,810
+yes, very good.
+
+1451
+01:10:42,810 --> 01:10:44,810
+So this goes back to one
+of these little bubbles
+
+1452
+01:10:44,810 --> 01:10:46,640
+that I had in one of
+my earlier slides.
+
+1453
+01:10:46,640 --> 01:10:51,040
+Remember, there's no
+ground truth here.
+
+1454
+01:10:51,040 --> 01:10:53,640
+I think it's very natural,
+and I think recently,
+
+1455
+01:10:53,640 --> 01:10:57,120
+people go and try and make
+sense of these intuitions
+
+1456
+01:10:57,120 --> 01:10:58,940
+in a more formal sense.
+
+1457
+01:10:58,940 --> 01:11:01,740
+But in this very simple scenario
+that we're considering here,
+
+1458
+01:11:01,740 --> 01:11:05,360
+there is no really
+first transaction
+
+1459
+01:11:05,360 --> 01:11:07,700
+or really second transaction.
+
+1460
+01:11:07,700 --> 01:11:09,980
+It just so happens,
+for whatever reason,
+
+1461
+01:11:09,980 --> 01:11:12,760
+this node picked the orange
+one to put into the block
+
+1462
+01:11:12,760 --> 01:11:14,000
+that they're mining.
+
+1463
+01:11:14,000 --> 01:11:16,120
+And this node picked
+the green one.
+
+1464
+01:11:16,120 --> 01:11:21,740
+And even though this node
+produces blocks slightly later,
+
+1465
+01:11:21,740 --> 01:11:25,700
+which, only we know because we
+see the system from the outside.
+
+1466
+01:11:25,700 --> 01:11:27,340
+You see this diagram here.
+
+1467
+01:11:27,340 --> 01:11:30,380
+But to this node, this
+node doesn't know.
+
+1468
+01:11:30,380 --> 01:11:32,160
+They have their own block.
+
+1469
+01:11:32,160 --> 01:11:34,640
+The orange block arrived
+after their green block,
+
+1470
+01:11:34,640 --> 01:11:37,160
+for all they know.
+
+1471
+01:11:37,160 --> 01:11:41,410
+PROFESSOR: What if the two
+transactions are related?
+
+1472
+01:11:41,410 --> 01:11:43,660
+JOACHIM NEU: What if the two
+transactions are related?
+
+1473
+01:11:43,660 --> 01:11:46,700
+Yeah, so it depends
+a little bit.
+
+1474
+01:11:46,700 --> 01:11:52,520
+So maybe not both
+of these orderings
+
+1475
+01:11:52,520 --> 01:11:55,013
+are valid is what
+you're pointing out.
+
+1476
+01:11:55,013 --> 01:11:56,680
+PROFESSOR: Yeah, I
+guess that's what I'm
+
+1477
+01:11:56,680 --> 01:12:00,800
+trying to wrap my mind around.
+
+1478
+01:12:00,800 --> 01:12:03,280
+There's situations in
+which the order is actually
+
+1479
+01:12:03,280 --> 01:12:05,080
+highly relevant even.
+
+1480
+01:12:05,080 --> 01:12:08,600
+JOACHIM NEU: Yes, that's
+a very good point, yes.
+
+1481
+01:12:08,600 --> 01:12:10,960
+Yeah, there's no
+good answer for this.
+
+1482
+01:12:10,960 --> 01:12:13,920
+So for example, if
+the orange transaction
+
+1483
+01:12:13,920 --> 01:12:16,080
+is a payment from
+Alice to Bob, and then
+
+1484
+01:12:16,080 --> 01:12:19,600
+the green transaction is
+paying from Bob to Charlie,
+
+1485
+01:12:19,600 --> 01:12:23,720
+but Bob doesn't have money to
+pay to Charlie before Alice pays
+
+1486
+01:12:23,720 --> 01:12:26,800
+them, then it would not
+be possible to produce
+
+1487
+01:12:26,800 --> 01:12:30,020
+first the green block and
+then the orange block on top.
+
+1488
+01:12:30,020 --> 01:12:35,960
+That would be an
+invalid block, yeah.
+
+1489
+01:12:35,960 --> 01:12:38,680
+AUDIENCE: So we said that k
+was dangerous at low numbers
+
+1490
+01:12:38,680 --> 01:12:40,800
+like 2, 3.
+
+1491
+01:12:40,800 --> 01:12:43,400
+But as k gets very
+large, the entire network
+
+1492
+01:12:43,400 --> 01:12:44,757
+knows the value of k.
+
+1493
+01:12:44,757 --> 01:12:47,340
+I think, because it's public,
+and they all have the algorithm.
+
+1494
+01:12:47,340 --> 01:12:49,120
+And so why doesn't
+an attacker just
+
+1495
+01:12:49,120 --> 01:12:51,400
+attack at k equals 2
+million or whatever
+
+1496
+01:12:51,400 --> 01:12:54,840
+the closest is to the end of the
+chain they start their attacks?
+
+1497
+01:12:54,840 --> 01:12:56,640
+Because it's
+practically k equals
+
+1498
+01:12:56,640 --> 01:12:58,520
+1 k equals 2 at that point.
+
+1499
+01:12:58,520 --> 01:13:02,880
+JOACHIM NEU: Oh, good, OK, so
+we need to clarify this part.
+
+1500
+01:13:02,880 --> 01:13:04,760
+Let me go back to here.
+
+1501
+01:13:04,760 --> 01:13:14,200
+So k does not mean
+you decide only
+
+1502
+01:13:14,200 --> 01:13:16,640
+once you reach a certain depth.
+
+1503
+01:13:16,640 --> 01:13:19,240
+K means whatever is
+your longest chain,
+
+1504
+01:13:19,240 --> 01:13:24,260
+you chop off the last k
+blocks, and then you confirm.
+
+1505
+01:13:24,260 --> 01:13:29,660
+So k is not say, like, 100.
+
+1506
+01:13:29,660 --> 01:13:31,760
+And then you confirm
+something once it
+
+1507
+01:13:31,760 --> 01:13:34,240
+reaches the height of 100.
+
+1508
+01:13:34,240 --> 01:13:36,800
+If k is, say, 10,
+for example, it
+
+1509
+01:13:36,800 --> 01:13:40,420
+means if your longest
+chain is like 500 blocks,
+
+1510
+01:13:40,420 --> 01:13:45,000
+you confirm everything
+up to height 490.
+
+1511
+01:13:45,000 --> 01:13:52,920
+if your chain is 1,000, you
+confirm everything up to 990.
+
+1512
+01:13:52,920 --> 01:13:54,840
+PROFESSOR: Maybe it
+helps to understand
+
+1513
+01:13:54,840 --> 01:13:58,667
+k is not exactly public
+and known to everyone.
+
+1514
+01:13:58,667 --> 01:14:00,500
+JOACHIM NEU: Everybody
+can choose their own.
+
+1515
+01:14:00,500 --> 01:14:02,125
+PROFESSOR: Everyone
+choose their own k.
+
+1516
+01:14:02,125 --> 01:14:07,480
+It's like an internal
+choice of how much turn you
+
+1517
+01:14:07,480 --> 01:14:09,340
+want to tolerate at the end.
+
+1518
+01:14:09,340 --> 01:14:10,120
+JOACHIM NEU: Yes.
+
+1519
+01:14:10,120 --> 01:14:13,800
+PROFESSOR: To be fair,
+in systems like Bitcoin,
+
+1520
+01:14:13,800 --> 01:14:16,040
+the magic number for k is 6.
+
+1521
+01:14:16,040 --> 01:14:18,800
+That people say you
+should choose k equals 6.
+
+1522
+01:14:18,800 --> 01:14:23,400
+And so for something like
+Bitcoin, a lot of exchanges
+
+1523
+01:14:23,400 --> 01:14:25,320
+do publicize their k.
+
+1524
+01:14:25,320 --> 01:14:27,620
+And they say, our k is 6.
+
+1525
+01:14:27,620 --> 01:14:29,840
+So we're not going to
+mark your transaction was
+
+1526
+01:14:29,840 --> 01:14:33,660
+confirmed until we see
+it's buried 6 blocks deep.
+
+1527
+01:14:33,660 --> 01:14:35,940
+That's how we describe
+it. buried 6 blocks deep.
+
+1528
+01:14:35,940 --> 01:14:39,000
+So you chop off the end, and
+then you see the transaction.
+
+1529
+01:14:39,000 --> 01:14:42,400
+JOACHIM NEU: Yes, exactly.
+
+1530
+01:14:42,400 --> 01:14:44,120
+AUDIENCE: I have a similar.
+
+1531
+01:14:44,120 --> 01:14:47,920
+So you could strategically--
+
+1532
+01:14:47,920 --> 01:14:50,840
+you can't do it because
+it's not public.
+
+1533
+01:14:50,840 --> 01:14:53,200
+Strategically try
+to attack based
+
+1534
+01:14:53,200 --> 01:14:57,640
+on the k of what people choose.
+
+1535
+01:14:57,640 --> 01:15:01,680
+But is delta also a parameter?
+
+1536
+01:15:01,680 --> 01:15:04,120
+JOACHIM NEU: So delta
+is a parameter where--
+
+1537
+01:15:04,120 --> 01:15:05,420
+good, excellent.
+
+1538
+01:15:05,420 --> 01:15:08,440
+The question is, where
+does the delta come in?
+
+1539
+01:15:08,440 --> 01:15:10,600
+And that's what you
+see from this theorem
+
+1540
+01:15:10,600 --> 01:15:14,920
+here, dot, dot, dot, dot,
+dot, dot, sorry, here.
+
+1541
+01:15:14,920 --> 01:15:17,640
+This is where delta comes in.
+
+1542
+01:15:17,640 --> 01:15:19,740
+AUDIENCE: So who gives us delta?
+
+1543
+01:15:19,740 --> 01:15:20,980
+The network gives us delta?
+
+1544
+01:15:20,980 --> 01:15:24,540
+JOACHIM NEU: Oh, excellent, that
+is what you have to estimate,
+
+1545
+01:15:24,540 --> 01:15:25,160
+yes.
+
+1546
+01:15:25,160 --> 01:15:30,180
+So we look at the
+internet, and the way
+
+1547
+01:15:30,180 --> 01:15:37,640
+we read this sort of thing,
+is that the average time
+
+1548
+01:15:37,640 --> 01:15:43,340
+between blocks should
+probably be at least 10,
+
+1549
+01:15:43,340 --> 01:15:46,720
+like, ballpark 10 times
+longer than the typical time
+
+1550
+01:15:46,720 --> 01:15:49,160
+it takes for a
+block to propagate.
+
+1551
+01:15:49,160 --> 01:15:56,840
+Then this term
+will be close to 1.
+
+1552
+01:15:56,840 --> 01:15:59,600
+Yeah. then it means
+that this product here
+
+1553
+01:15:59,600 --> 01:16:03,200
+will be a number that is
+sufficiently smaller than 1
+
+1554
+01:16:03,200 --> 01:16:05,280
+so that this term
+will be roughly 1.
+
+1555
+01:16:05,280 --> 01:16:07,880
+And so it means we don't
+lose much of the honest block
+
+1556
+01:16:07,880 --> 01:16:11,680
+production rate to forking.
+
+1557
+01:16:11,680 --> 01:16:16,200
+And so if you look at the
+internet, and you ask yourself,
+
+1558
+01:16:16,200 --> 01:16:19,040
+Bitcoin blocks are four
+megabytes or something,
+
+1559
+01:16:19,040 --> 01:16:21,740
+how long does it take to
+propagate a block like this,
+
+1560
+01:16:21,740 --> 01:16:24,360
+maybe it's a minute,
+then you arrive
+
+1561
+01:16:24,360 --> 01:16:26,760
+at something like a
+typical block production
+
+1562
+01:16:26,760 --> 01:16:27,700
+rate of 10 minutes.
+
+1563
+01:16:27,700 --> 01:16:31,907
+AUDIENCE: Adversary can
+use that as well to attack?
+
+1564
+01:16:31,907 --> 01:16:33,740
+JOACHIM NEU: Yes, very
+good, so for example,
+
+1565
+01:16:33,740 --> 01:16:35,073
+what can you do as an adversary?
+
+1566
+01:16:35,073 --> 01:16:38,400
+You could try and drive
+up the network delay.
+
+1567
+01:16:38,400 --> 01:16:42,960
+If you were able to disturb
+the peer-to-peer network
+
+1568
+01:16:42,960 --> 01:16:45,080
+and drive up the network
+delay, it basically
+
+1569
+01:16:45,080 --> 01:16:50,640
+means honest nodes that
+are producing blocks, run
+
+1570
+01:16:50,640 --> 01:16:52,560
+into this forking all the time.
+
+1571
+01:16:52,560 --> 01:16:56,320
+And they override
+each other's mining.
+
+1572
+01:16:56,320 --> 01:17:00,060
+And now you as an adversary,
+with much less mining power,
+
+1573
+01:17:00,060 --> 01:17:05,520
+can produce a longer
+chain, exactly, very good.
+
+1574
+01:17:05,520 --> 01:17:08,320
+AUDIENCE: So it
+happens in real life
+
+1575
+01:17:08,320 --> 01:17:12,840
+when adversary kind of
+wins in certain situations?
+
+1576
+01:17:12,840 --> 01:17:15,400
+JOACHIM NEU: It
+happens in real life.
+
+1577
+01:17:15,400 --> 01:17:18,650
+I'm not aware of any long--
+
+1578
+01:17:18,650 --> 01:17:20,400
+AUDIENCE: It's happened
+with other chains.
+
+1579
+01:17:20,400 --> 01:17:22,780
+JOACHIM NEU: Bitcoin
+reorgs, yes, it does happen.
+
+1580
+01:17:22,780 --> 01:17:26,380
+It happens maybe not so
+much on Bitcoin main net,
+
+1581
+01:17:26,380 --> 01:17:28,640
+but it happens on
+smaller chains where
+
+1582
+01:17:28,640 --> 01:17:31,800
+it's easy to take over the
+majority of mining power,
+
+1583
+01:17:31,800 --> 01:17:33,800
+for example.
+
+1584
+01:17:33,800 --> 01:17:37,000
+You can do
+denial-of-service attempts
+
+1585
+01:17:37,000 --> 01:17:39,500
+to try and drive up delta.
+
+1586
+01:17:39,500 --> 01:17:42,382
+So you were asking
+this question,
+
+1587
+01:17:42,382 --> 01:17:43,340
+where does delta enter?
+
+1588
+01:17:43,340 --> 01:17:48,000
+Well, it enters basically in
+the choice of the difficulty.
+
+1589
+01:17:48,000 --> 01:17:52,580
+This is how the protocol makes
+use of this knowledge of delta
+
+1590
+01:17:52,580 --> 01:17:55,280
+Because the difficulty
+has to be adjusted such
+
+1591
+01:17:55,280 --> 01:18:00,520
+that with the mining rate you
+reach a overall block production
+
+1592
+01:18:00,520 --> 01:18:04,038
+rate that is much slower
+than the network latency.
+
+1593
+01:18:04,038 --> 01:18:05,580
+AUDIENCE: Maybe it's
+a dumb question,
+
+1594
+01:18:05,580 --> 01:18:06,955
+but similar to
+this, how would we
+
+1595
+01:18:06,955 --> 01:18:12,740
+know that the
+chain was attacked,
+
+1596
+01:18:12,740 --> 01:18:14,440
+or is the wrong chain now?
+
+1597
+01:18:14,440 --> 01:18:16,600
+Would we know?
+
+1598
+01:18:16,600 --> 01:18:18,680
+JOACHIM NEU: No,
+how would we know
+
+1599
+01:18:18,680 --> 01:18:19,900
+that the chain was attacked?
+
+1600
+01:18:19,900 --> 01:18:26,620
+So if we saw, for
+example, a very deep fork,
+
+1601
+01:18:26,620 --> 01:18:31,520
+like, two chains that are
+roughly the same height,
+
+1602
+01:18:31,520 --> 01:18:35,580
+but they diverge more than
+say, 10 blocks or something,
+
+1603
+01:18:35,580 --> 01:18:39,200
+that would make us
+quite suspicious.
+
+1604
+01:18:39,200 --> 01:18:41,640
+But the problem with
+many of these things
+
+1605
+01:18:41,640 --> 01:18:45,080
+is, you don't know
+until it breaks.
+
+1606
+01:18:45,080 --> 01:18:49,120
+For security, I think
+that is a key learning
+
+1607
+01:18:49,120 --> 01:18:52,320
+is it's hard to do
+that empirically.
+
+1608
+01:18:52,320 --> 01:18:55,600
+You can't run experiments
+to-- you can run experiments
+
+1609
+01:18:55,600 --> 01:18:57,500
+to estimate these parameters.
+
+1610
+01:18:57,500 --> 01:19:00,240
+You can try and stress
+test your network
+
+1611
+01:19:00,240 --> 01:19:02,880
+and try to attack
+yourself and try
+
+1612
+01:19:02,880 --> 01:19:06,760
+to find out how bad can the
+network be and then try and find
+
+1613
+01:19:06,760 --> 01:19:08,380
+conservative parameters.
+
+1614
+01:19:08,380 --> 01:19:10,520
+But ultimately, there
+is an assumption here,
+
+1615
+01:19:10,520 --> 01:19:13,840
+in terms of how many adversary
+mining power there is compared
+
+1616
+01:19:13,840 --> 01:19:15,320
+to honest mining power.
+
+1617
+01:19:15,320 --> 01:19:18,000
+And if the adversary is
+really, really sneaky,
+
+1618
+01:19:18,000 --> 01:19:22,040
+and it doesn't do public dry
+runs of its attacks and stuff,
+
+1619
+01:19:22,040 --> 01:19:26,000
+then the first time you know
+that the adversary violates
+
+1620
+01:19:26,000 --> 01:19:29,127
+your assumption, is
+when the system breaks.
+
+1621
+01:19:29,127 --> 01:19:30,960
+PROFESSOR: Maybe it's
+worth saying, as well,
+
+1622
+01:19:30,960 --> 01:19:35,080
+that Bitcoin chooses very
+conservative parameters.
+
+1623
+01:19:35,080 --> 01:19:37,060
+And this shows up
+in its block time.
+
+1624
+01:19:37,060 --> 01:19:39,460
+Blocks come out once
+every 10 minutes.
+
+1625
+01:19:39,460 --> 01:19:42,687
+And if you're trying to
+make a payment, waiting--
+
+1626
+01:19:42,687 --> 01:19:43,520
+JOACHIM NEU: 6 deep.
+
+1627
+01:19:43,520 --> 01:19:44,560
+PROFESSOR: But k times--
+
+1628
+01:19:44,560 --> 01:19:45,940
+JOACHIM NEU: K 6 times.
+
+1629
+01:19:45,940 --> 01:19:48,740
+PROFESSOR: But that's a lot
+of time to wait, 30 minutes,
+
+1630
+01:19:48,740 --> 01:19:49,800
+an hour.
+
+1631
+01:19:49,800 --> 01:19:53,060
+But you see that
+in the protocol.
+
+1632
+01:19:53,060 --> 01:19:55,360
+You see that it's
+trying to really make
+
+1633
+01:19:55,360 --> 01:20:00,040
+it hard for an adversary to
+create a long lived fork.
+
+1634
+01:20:00,040 --> 01:20:02,840
+And so they pay this
+cost of high latency.
+
+1635
+01:20:02,840 --> 01:20:04,390
+JOACHIM NEU: Yes.
