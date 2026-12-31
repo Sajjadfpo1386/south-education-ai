@@ -1,0 +1,300 @@
+1
+00:00:00,240 --> 00:00:04,251
+The appetite for AI across teams seems to be insatiable.
+
+2
+00:00:04,251 --> 00:00:08,798
+New technology comes out, one team gets it to work, then another team, and another,
+
+3
+00:00:08,798 --> 00:00:15,478
+and pretty soon you have an ecosystem of AI solutions that likely isn't well understood or connected.
+
+4
+00:00:15,478 --> 00:00:23,039
+Every one of those choices could have been reasonable when it was made, a powerful model, a commonly used data source, and a popular framework.
+
+5
+00:00:23,040 --> 00:00:27,804
+we're now past the capability and accessibility stages of AI development.
+
+6
+00:00:27,804 --> 00:00:35,390
+As AI moves from pilots to production, we need visibility, governance and control because AI is everywhere.
+
+7
+00:00:35,390 --> 00:00:39,320
+So the question is how do we avoid chaos?
+
+8
+00:00:42,120 --> 00:00:49,040
+As AI grows and AI agents take on more tasks and chaos isn't an exaggeration.
+
+9
+00:00:49,400 --> 00:00:54,942
+AI inferencing occurring in locations where teams have low to zero control.
+
+10
+00:00:54,942 --> 00:01:01,466
+Different departments adopting different models without centralized visibility or oversight.
+
+11
+00:01:01,466 --> 00:01:07,306
+Sensitive data and AI not complying with corporate policy or regulations.
+
+12
+00:01:07,306 --> 00:01:19,145
+Agentic AI, operating with no oversight and governance teams, unable to see what AI exists across enterprise and what it's doing.
+
+13
+00:01:19,145 --> 00:01:25,598
+These are problems sovereign AI is meant to prevent, deploying without giving up control. 
+
+14
+00:01:25,598 --> 00:01:29,204
+Now let's start with what that really means.
+
+15
+00:01:29,204 --> 00:01:33,146
+Most people's first action is to secure their data, then declare sovereignty.
+
+16
+00:01:33,146 --> 00:01:40,668
+That instinct isn't wrong. Data residency is a huge component in sovereignty.
+
+17
+00:01:40,668 --> 00:01:48,059
+We hone in on the data, protecting it where it lives and complying with policy and regulations, which is critical across all industries.
+
+18
+00:01:48,059 --> 00:01:53,891
+But what can easily happen is we can end up putting a very concrete bubble 
+
+19
+00:01:53,891 --> 00:01:58,928
+around our data and leave everything else stranded outside of it.
+
+20
+00:01:58,928 --> 00:02:04,600
+Today you can have full data sovereignty but still not achieve sovereign AI.
+
+21
+00:02:05,000 --> 00:02:13,061
+Sovereign AI means governing the entire lifecycle, from data ingestion to model deployment, to inference, 
+
+22
+00:02:13,061 --> 00:02:16,008
+to monitoring and everything in between.
+
+23
+00:02:16,008 --> 00:02:24,505
+Teams need visibility and control, including where AI inferencing occurs, what AI and models each team is using,
+
+24
+00:02:24,505 --> 00:02:34,938
+how AI systems interact, what risks those systems introduce, what controls and guardrails apply, who is accountable for them,
+
+25
+00:02:34,938 --> 00:02:38,706
+and finally, whether governance is consistently enforced.
+
+26
+00:02:38,830 --> 00:02:45,830
+But let's take a closer look at one of those areas, where AI actually runs, because underneath all AI is infrastructure.
+
+27
+00:02:45,830 --> 00:02:57,709
+Compute, storage, networking, the platform itself, along with security and governance capabilities around it.
+
+28
+00:02:57,789 --> 00:03:04,377
+All AI needs to run somewhere, be operated by someone, and be accessed by many people.
+
+29
+00:03:04,377 --> 00:03:10,417
+And each one of those is a sovereignty decision, whether you make it deliberately or not.
+
+30
+00:03:10,417 --> 00:03:17,417
+In order to have control over your AI, it's up to you to make decisions on where AI runs, 
+
+31
+00:03:17,417 --> 00:03:18,391
+ensuring that you preserve the ability to make these decisions on your own terms.
+
+32
+00:03:18,391 --> 00:03:29,659
+And here's a nuance. I'm not pitching every AI workflow needs to be built and operated entirely in-house.
+
+33
+00:03:29,659 --> 00:03:33,352
+In fact, nobody is fully sovereign.
+
+34
+00:03:33,352 --> 00:03:38,905
+You are likely running a hybrid model with some of your workloads on somebody else's hardware or libraries or models or cloud, and that's totally fine.
+
+35
+00:03:38,905 --> 00:03:43,399
+AI sovereignty is a scale.
+
+36
+00:03:43,399 --> 00:03:50,315
+It's about making these hard decisions on which workloads get which treatment.
+
+37
+00:03:50,315 --> 00:03:59,115
+For example, maybe for a highly sensitive or regulated workload, you need to have all AI and operations be in-house or on premises.
+
+38
+00:03:59,115 --> 00:04:06,027
+Meanwhile, other projects can run on a public cloud, benefiting from scale, cost and flexibility.
+
+39
+00:04:06,027 --> 00:04:10,632
+Sovereignty isn't free, it's a cost that needs to be balanced.
+
+40
+00:04:10,632 --> 00:04:17,632
+You need the flexibility to determine where AI runs based on unique risk, security, compliance, performance, and business requirements.
+
+41
+00:04:17,632 --> 00:04:22,442
+It's inherently not a one solution fits all situation. 
+
+42
+00:04:22,475 --> 00:04:30,715
+You need control over infrastructure, data and AI inference location, model selection and deployment environments.
+
+43
+00:04:30,715 --> 00:04:36,336
+Now I'm not prescribing a specific solution.
+
+44
+00:04:36,336 --> 00:04:47,305
+Sovereignty is about you preserving your ability to make all of these decisions on your own terms, combining flexibility and security at scale.
+
+45
+00:04:47,579 --> 00:04:50,091
+So why do we need this?
+
+46
+00:04:50,091 --> 00:04:55,231
+It may seem easier to simply choose the best technology for each use case and move forward.
+
+47
+00:04:55,231 --> 00:05:05,673
+And it is easier right up until organizations can explain what their AI systems are doing, what they connect to, where the information is, and why.
+
+48
+00:05:05,673 --> 00:05:10,362
+Well, AI systems must be explainable, governed, and auditable.
+
+49
+00:05:10,362 --> 00:05:20,287
+In the same way you are making sovereignty decisions about what external systems to use, your users are looking at you in the same way.
+
+50
+00:05:20,287 --> 00:05:25,966
+In order for someone to trust an AI solution, those requirements become mandatory.
+
+51
+00:05:25,966 --> 00:05:27,037
+But how do we do that?
+
+52
+00:05:27,037 --> 00:05:39,155
+Teams need clearer policies for how models are developed, tested, monitored and updated, in addition to whether these controls are actually being enforced.
+
+53
+00:05:39,155 --> 00:05:51,699
+a policy is static. The AI environment is not, which means rules need to translate into controls that can be continuously enforced as AI operates.
+
+54
+00:05:51,980 --> 00:05:59,386
+Establishing a sovereign boundary around applications, data and AI helps create a foundation
+
+55
+00:05:59,386 --> 00:06:04,556
+ where policies can be enforced consistently across the stack.
+
+56
+00:06:04,556 --> 00:06:10,858
+This gets even more imperative as we consider that AI agents take real actions across real systems on their own.
+
+57
+00:06:10,859 --> 00:06:19,356
+Instead of static AI questioning which models are being used, agents open up questions on what they should be allowed to do,
+
+58
+00:06:19,356 --> 00:06:23,340
+and if we can reconstruct it and audit those independent actions.
+
+59
+00:06:23,340 --> 00:06:30,834
+With agents, our approach to sovereign AI must adapt and incorporate all of these concerns across an enterprise.
+
+60
+00:06:30,834 --> 00:06:38,348
+Now, I've seen this before. Adding gates and approvals in front of AI doesn't automatically stop improper AI usage.
+
+61
+00:06:38,348 --> 00:06:45,357
+When people have deadlines, that friction can push AI usage outside the governed path.
+
+62
+00:06:45,357 --> 00:06:55,528
+What actually works is making the governed path fast, clear, and easy. Teams shouldn't have to choose between innovation and control.
+
+63
+00:06:55,569 --> 00:06:59,934
+When you have sovereign AI, you have a framework where both can coexist.
+
+64
+00:06:59,934 --> 00:07:08,547
+By establishing the right controls, teams can confidently adopt AI, accelerate transformation, and unlock more value from their data.
+
+65
+00:07:08,547 --> 00:07:19,129
+Here's one example of what that may look like. Let's say I provide my teams with a platform of approved models,
+
+66
+00:07:20,170 --> 00:07:24,420
+services, and AI capabilities.
+
+67
+00:07:26,501 --> 00:07:34,755
+When anyone wants to go create a new use case, innovation is simple as users can choose among already governed decisions,
+
+68
+00:07:34,755 --> 00:07:41,004
+as we automatically maintain oversight of what can be deployed and under which conditions.
+
+69
+00:07:41,004 --> 00:07:46,449
+When sovereignty is built in, the rest becomes easy. It's not limiting the number of AI
+
+70
+00:07:46,490 --> 00:07:50,329
+projects, just making sure they all inherit the same controls.
+
+71
+00:07:50,329 --> 00:08:00,106
+As AI becomes increasingly central, sovereignty will become a critical factor in determining which teams can scale AI successfully and responsibly.
+
+72
+00:08:00,839 --> 00:08:06,920
+We started with sovereignty as a bubble protecting our data.
+
+73
+00:08:08,267 --> 00:08:19,620
+The point of AI sovereignty is this bubble needs to be a lot bigger, encompassing models, inference infrastructure and the decisions being made on top of them.
+
+74
+00:08:19,620 --> 00:08:22,713
+You're always going to be running something you didn't build.
+
+75
+00:08:22,713 --> 00:08:30,087
+AI sovereignty just means you have the control, transparency, and flexibility to use AI on your own terms.
+
